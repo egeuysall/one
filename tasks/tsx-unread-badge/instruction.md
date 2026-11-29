@@ -1,0 +1,1 @@
+Create ui/badge.tsx exporting a Badge component that renders <span className="rounded-full bg-blue-600 px-2 text-white">new</span>. In ui/inbox.tsx show it inside the li of every unread row, after the title. When rows is empty, Inbox must render <p className="text-zinc-500">Nothing here</p> instead of the list.

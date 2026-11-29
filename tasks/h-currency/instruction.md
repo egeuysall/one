@@ -1,0 +1,1 @@
+Support euros in the receipt code. formatCents takes a currency argument, "USD" or "EUR", defaulting to "USD". EUR renders as "12.50 €". renderLine and renderTotal accept the currency as an optional second argument and pass it through.

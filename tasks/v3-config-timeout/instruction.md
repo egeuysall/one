@@ -1,0 +1,1 @@
+Requests time out too early. In net/options.ts change the default timeoutMs to 10000 and add a new option retryOn, a list of HTTP status codes, defaulting to [429, 503]. shouldRetry must use retryOn instead of its hard coded check.

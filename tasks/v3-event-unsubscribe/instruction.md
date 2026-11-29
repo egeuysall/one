@@ -1,0 +1,1 @@
+Emitter in core/emitter.ts has no way to stop listening. Make on() return a function that removes that listener. Calling the returned function twice must be harmless. Also add a count() method that returns the number of active listeners.

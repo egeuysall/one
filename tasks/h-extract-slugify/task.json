@@ -1,0 +1,16 @@
+{
+  "id": "h-extract-slugify",
+  "repo": "repo",
+  "sha": "5b21721e728c543ddf9d47b2e9d206ee7395abfe",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "multi-file"
+}

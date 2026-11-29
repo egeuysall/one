@@ -1,0 +1,16 @@
+{
+  "id": "config-backoff",
+  "repo": "repo",
+  "sha": "887e2dbe69fbd65facfefbf188b32b877ae31e53",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "dev",
+  "category": "config"
+}

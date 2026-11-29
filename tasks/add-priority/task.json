@@ -1,0 +1,16 @@
+{
+  "id": "add-priority",
+  "repo": "repo",
+  "sha": "87d02bd2a9e355393748682e2d187881ee2c4b08",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "dev",
+  "category": "multi-file"
+}

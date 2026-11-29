@@ -1,0 +1,1 @@
+In ui/table.tsx add an optional `loading` prop. While loading, Table renders <div className="animate-pulse text-zinc-400">Loading</div> instead of the table. In the table, change every cell class "p-2" to "px-3" and add the class "even:bg-zinc-50" to each row.

@@ -1,0 +1,1 @@
+invoice() and refund() both round money with the same expression. Move it into a new file billing/round.ts that exports roundMoney(value: number): number, and use it from both. roundMoney must return 0 for values that are not finite.

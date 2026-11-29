@@ -1,0 +1,1 @@
+label() and route() build the same slug. Move that logic into a new file text/slug.ts that exports slugify(input: string): string, and use it from both. slugify must also remove leading and trailing hyphens.

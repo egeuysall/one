@@ -1,0 +1,1 @@
+In ui/button.tsx add a "danger" variant with classes "bg-red-600 text-white". Also add an optional `disabled` prop: when true the button element gets the disabled attribute and the class "opacity-50". All variants must use "px-6" instead of "px-4".

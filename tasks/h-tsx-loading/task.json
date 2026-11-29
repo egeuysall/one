@@ -1,0 +1,16 @@
+{
+  "id": "h-tsx-loading",
+  "repo": "repo",
+  "sha": "6d498524c10832fabeb6dacf5f69138c46ee1cda",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "tsx-tailwind"
+}

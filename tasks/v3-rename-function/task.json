@@ -1,0 +1,16 @@
+{
+  "id": "v3-rename-function",
+  "repo": "repo",
+  "sha": "eaf8cb5315ffa3e39af073e2a159cdd4c46bdf5e",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "rename"
+}

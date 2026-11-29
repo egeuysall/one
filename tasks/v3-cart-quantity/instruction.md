@@ -1,0 +1,1 @@
+Cart items need a quantity. Add a required number property `quantity` to Item in shop/item.ts. makeItem takes it as an optional third argument that defaults to 1. cartTotal must multiply each price by its quantity.

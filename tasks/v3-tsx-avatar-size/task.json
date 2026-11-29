@@ -1,0 +1,16 @@
+{
+  "id": "v3-tsx-avatar-size",
+  "repo": "repo",
+  "sha": "0731b433d2c704da0e6d4efcee8dc08befe15cfa",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "tsx-tailwind"
+}

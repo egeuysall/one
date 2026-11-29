@@ -1,0 +1,1 @@
+Cache in store/cache.ts grows without limit. Make the constructor accept a maximum size (default 100). When a set() of a new key would pass the limit, remove the key that was set longest ago. Setting an existing key again counts as setting it now.

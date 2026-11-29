@@ -1,0 +1,16 @@
+{
+  "id": "v3-word-count",
+  "repo": "repo",
+  "sha": "23872ed04c13fbf66c957f2caecf3cb4bd857f9b",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "single-file"
+}

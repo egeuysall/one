@@ -1,0 +1,16 @@
+{
+  "id": "v3-validate-signup",
+  "repo": "repo",
+  "sha": "0f92b6598e0760c9d3dd0ad84a391e88660fc849",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "multi-file"
+}

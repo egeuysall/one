@@ -1,0 +1,16 @@
+{
+  "id": "v3-cart-quantity",
+  "repo": "repo",
+  "sha": "990c82f3dbc7fcfb5938b50bd8d037a3da6652da",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "multi-file"
+}

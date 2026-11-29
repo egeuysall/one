@@ -1,0 +1,1 @@
+Queue in jobs/queue.ts returns items last in, first out. Make pop() return the oldest item, add a peek() method that returns the oldest item without removing it, and make push() ignore an item that is already waiting.

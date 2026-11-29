@@ -1,0 +1,1 @@
+Add a priority to todos. Todo gets `priority: "low" | "high"`. createTodo takes an optional second argument for it, default "low". openTodos must return high priority todos before low ones, keeping the original order within each group.

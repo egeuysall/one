@@ -1,0 +1,16 @@
+{
+  "id": "rename-across-packages",
+  "repo": "repo",
+  "sha": "e14496c4371d05f8d9665efff5c7fa3670eeb19b",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "dev",
+  "category": "rename"
+}

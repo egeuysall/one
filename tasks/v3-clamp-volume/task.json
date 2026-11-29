@@ -1,0 +1,16 @@
+{
+  "id": "v3-clamp-volume",
+  "repo": "repo",
+  "sha": "33a4f47f8c91e3e445e89dd0111d0a2550e00e53",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "single-file"
+}

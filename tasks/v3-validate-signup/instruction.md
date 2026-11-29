@@ -1,0 +1,1 @@
+validate() in forms/signup.ts only checks the email. Also require a password of at least 8 characters, and add the error "password too short" after any email error. errorText() in forms/message.ts must join all errors with "; " instead of showing only the first.

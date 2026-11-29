@@ -1,0 +1,16 @@
+{
+  "id": "tsx-unread-badge",
+  "repo": "repo",
+  "sha": "6c3cad535ecefa629f7d15bcc1c024f0c587bfdb",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "dev",
+  "category": "tsx-tailwind"
+}

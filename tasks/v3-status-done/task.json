@@ -1,0 +1,16 @@
+{
+  "id": "v3-status-done",
+  "repo": "repo",
+  "sha": "82de7a71d1e2fe21e8ec599556ff7620fbb18859",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "multi-file"
+}

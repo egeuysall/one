@@ -1,0 +1,1 @@
+countWords in text/stats.ts counts empty strings as words when the text has extra spaces, tabs or newlines. Fix it. An empty or blank text has 0 words. Also export a function longestWord(text: string): string that returns the first longest word, or an empty string.

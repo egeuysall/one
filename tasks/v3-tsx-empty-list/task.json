@@ -1,0 +1,16 @@
+{
+  "id": "v3-tsx-empty-list",
+  "repo": "repo",
+  "sha": "000c681cfe4bd6c123c408ca508abb441cf2f5c1",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "tsx-tailwind"
+}

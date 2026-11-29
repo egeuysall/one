@@ -1,0 +1,1 @@
+Change the settings: 3 retries, a 5000 ms timeout and linear backoff. With linear backoff, delays() in net/retry.ts must return 100, 200, 300 and so on, one entry per retry. With no backoff it returns zeros.

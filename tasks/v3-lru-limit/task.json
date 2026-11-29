@@ -1,0 +1,16 @@
+{
+  "id": "v3-lru-limit",
+  "repo": "repo",
+  "sha": "4274aa574d6e5517aa5ea4228da1dbac14ed3860",
+  "instruction": "instruction.md",
+  "hiddenTests": "hidden",
+  "referencePatch": "reference",
+  "allowlist": {
+    "test": [
+      "bun",
+      "test"
+    ]
+  },
+  "split": "heldout",
+  "category": "single-file"
+}

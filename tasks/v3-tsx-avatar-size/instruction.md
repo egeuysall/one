@@ -1,0 +1,1 @@
+In ui/avatar.tsx add an optional `size` prop, "sm" or "lg", defaulting to "sm". "sm" uses the classes "h-8 w-8" and "lg" uses "h-12 w-12". Both keep "rounded-full". Also add an alt attribute to the img with the value of the name prop.
