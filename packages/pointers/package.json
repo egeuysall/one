@@ -1,0 +1,7 @@
+{
+  "name": "@repo/pointers",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@repo/ts": "workspace:*" }
+}

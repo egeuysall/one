@@ -1,0 +1,7 @@
+{
+  "name": "@repo/ts",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@repo/config": "workspace:*", "typescript": "6.0.3" }
+}
