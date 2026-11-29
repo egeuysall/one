@@ -1,0 +1,260 @@
+{
+ "model": "gemma4:latest",
+ "replies": "constrained",
+ "tasks": 12,
+ "bySplit": {
+  "dev": {
+   "tasks": 6,
+   "solved": {
+    "text/transcript": "4/18",
+    "full/transcript": "3/18",
+    "map-only/transcript": "5/18",
+    "actions-only/transcript": "7/18",
+    "full/state": "9/18",
+    "text/state": "4/18"
+   },
+   "gateC": {
+    "tasks": 6,
+    "costRatio": 0.6818170727599118,
+    "costRatioCi": [
+     0.28625735979641936,
+     null
+    ],
+    "successDiffPoints": -5.555555555555555,
+    "successLowerBoundPoints": -27.77777777777778,
+    "medianWallRatio": 0.25066229603976664,
+    "verdict": "fail"
+   }
+  },
+  "heldout": {
+   "tasks": 6,
+   "solved": {
+    "text/transcript": "1/18",
+    "full/transcript": "5/18",
+    "map-only/transcript": "3/18",
+    "actions-only/transcript": "2/18",
+    "full/state": "6/18",
+    "text/state": "1/18"
+   },
+   "gateC": {
+    "tasks": 6,
+    "costRatio": 0.06914223709757822,
+    "costRatioCi": [
+     0,
+     null
+    ],
+    "successDiffPoints": 22.222222222222225,
+    "successLowerBoundPoints": -5.555555555555555,
+    "medianWallRatio": 0.3413239457023161,
+    "verdict": "inconclusive"
+   }
+  }
+ },
+ "note": "pilot: tasks written by the same author as the harness; cost is a hypothetical hosted price on local tokens",
+ "table": [
+  {
+   "arm": "text",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 5,
+   "hypotheticalCostPerSolvedUsd": 0.011183,
+   "meanSteps": 9.36,
+   "meanRejected": 0,
+   "meanInputTokens": 11459,
+   "meanNewInputTokens": 2133,
+   "meanOutputTokens": 2009,
+   "meanWallSeconds": 44.6
+  },
+  {
+   "arm": "full",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 8,
+   "hypotheticalCostPerSolvedUsd": 0.002978,
+   "meanSteps": 7.28,
+   "meanRejected": 0.03,
+   "meanInputTokens": 7766,
+   "meanNewInputTokens": 1366,
+   "meanOutputTokens": 729,
+   "meanWallSeconds": 16.5
+  },
+  {
+   "arm": "map-only",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 8,
+   "hypotheticalCostPerSolvedUsd": 0.006039,
+   "meanSteps": 9.25,
+   "meanRejected": 0.03,
+   "meanInputTokens": 10957,
+   "meanNewInputTokens": 1962,
+   "meanOutputTokens": 1701,
+   "meanWallSeconds": 37.8
+  },
+  {
+   "arm": "actions-only",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 9,
+   "hypotheticalCostPerSolvedUsd": 0.003868,
+   "meanSteps": 7.42,
+   "meanRejected": 0.03,
+   "meanInputTokens": 8194,
+   "meanNewInputTokens": 1635,
+   "meanOutputTokens": 1170,
+   "meanWallSeconds": 26.9
+  },
+  {
+   "arm": "full",
+   "history": "state",
+   "runs": 36,
+   "solved": 15,
+   "hypotheticalCostPerSolvedUsd": 0.002625,
+   "meanSteps": 9.83,
+   "meanRejected": 0,
+   "meanInputTokens": 7579,
+   "meanNewInputTokens": 2559,
+   "meanOutputTokens": 1158,
+   "meanWallSeconds": 28.2
+  },
+  {
+   "arm": "text",
+   "history": "state",
+   "runs": 36,
+   "solved": 5,
+   "hypotheticalCostPerSolvedUsd": 0.008882,
+   "meanSteps": 9.92,
+   "meanRejected": 0,
+   "meanInputTokens": 4419,
+   "meanNewInputTokens": 1103,
+   "meanOutputTokens": 1764,
+   "meanWallSeconds": 40.2
+  }
+ ],
+ "gateC": {
+  "tasks": 12,
+  "costRatio": 0.26630610988239345,
+  "costRatioCi": [
+   0.04613683835306722,
+   1.2985047949784254
+  ],
+  "successDiffPoints": 8.333333333333332,
+  "successLowerBoundPoints": -11.11111111111111,
+  "medianWallRatio": 0.28051551707896205,
+  "verdict": "inconclusive"
+ },
+ "solvedByTask": {
+  "add-priority": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 0,
+   "text/state": 0
+  },
+  "config-backoff": {
+   "text/transcript": 2,
+   "full/transcript": 0,
+   "map-only/transcript": 3,
+   "actions-only/transcript": 1,
+   "full/state": 2,
+   "text/state": 2
+  },
+  "fix-pagination": {
+   "text/transcript": 2,
+   "full/transcript": 3,
+   "map-only/transcript": 2,
+   "actions-only/transcript": 3,
+   "full/state": 3,
+   "text/state": 2
+  },
+  "h-currency": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 2,
+   "text/state": 0
+  },
+  "h-extract-slugify": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 0,
+   "text/state": 0
+  },
+  "h-fifo": {
+   "text/transcript": 0,
+   "full/transcript": 3,
+   "map-only/transcript": 3,
+   "actions-only/transcript": 2,
+   "full/state": 2,
+   "text/state": 0
+  },
+  "h-range-overlap": {
+   "text/transcript": 1,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 0,
+   "text/state": 1
+  },
+  "h-rename-property": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 0,
+   "text/state": 0
+  },
+  "h-tsx-loading": {
+   "text/transcript": 0,
+   "full/transcript": 2,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 2,
+   "text/state": 0
+  },
+  "rename-across-packages": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 3,
+   "full/state": 2,
+   "text/state": 0
+  },
+  "tsx-danger-button": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 2,
+   "text/state": 0
+  },
+  "tsx-unread-badge": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0,
+   "full/state": 0,
+   "text/state": 0
+  }
+ },
+ "e1": {
+  "full": {
+   "successTranscript": 0.2222222222222222,
+   "successState": 0.4166666666666667,
+   "stepsTranscript": 7.277777777777778,
+   "stepsState": 9.833333333333334,
+   "verdict": "killed"
+  },
+  "text": {
+   "successTranscript": 0.1388888888888889,
+   "successState": 0.1388888888888889,
+   "stepsTranscript": 9.36111111111111,
+   "stepsState": 9.916666666666666,
+   "verdict": "not killed"
+  }
+ }
+}

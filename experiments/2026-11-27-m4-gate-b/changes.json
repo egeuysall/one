@@ -1,0 +1,126 @@
+{
+ "candidates": 64,
+ "eligible": 35,
+ "chosen": [
+  {
+   "id": "uncommitted:apps/web/src/app/app/playground/lib.ts",
+   "modifiedShare": 0.94,
+   "beforeSha256": "6e4427537bd1e5af",
+   "afterSha256": "63a12284f1979ee4"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/cli.tsx",
+   "modifiedShare": 1,
+   "beforeSha256": "65ae2be389776ad5",
+   "afterSha256": "e5dd0388085e142c"
+  },
+  {
+   "id": "uncommitted:convex/http.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "1df72abb69226990",
+   "afterSha256": "4a25162fe3c6fadd"
+  },
+  {
+   "id": "uncommitted:apps/web/src/app/app/memories-view.tsx",
+   "modifiedShare": 0.76,
+   "beforeSha256": "54f74229f2ea2a22",
+   "afterSha256": "3820bf6d4e269017"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/lib/update.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "9d8f1d934fab883b",
+   "afterSha256": "9750ee61827ac616"
+  },
+  {
+   "id": "03435c2:apps/web/src/app/api/terminal/route.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "3ea800ca5c747c24",
+   "afterSha256": "2873639a92218018"
+  },
+  {
+   "id": "uncommitted:convex/schema.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "1c6f5a867466ae5e",
+   "afterSha256": "8ad1de7f7114315f"
+  },
+  {
+   "id": "02aae79:apps/web/src/app/app/explain-view.tsx",
+   "modifiedShare": 1,
+   "beforeSha256": "c4f4c5c2710fc955",
+   "afterSha256": "f76fbe0230894869"
+  },
+  {
+   "id": "uncommitted:apps/web/src/app/app/playground/playground.tsx",
+   "modifiedShare": 0.77,
+   "beforeSha256": "29570d026c5b58b1",
+   "afterSha256": "a8fc3d52f70ced3f"
+  },
+  {
+   "id": "f12e6fb:convex/lib/recallModel.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "5c74e93ddc957361",
+   "afterSha256": "4f6c830531070364"
+  },
+  {
+   "id": "uncommitted:packages/cli/src/commands/completion.tsx",
+   "modifiedShare": 1,
+   "beforeSha256": "8e62efad3f87dcd0",
+   "afterSha256": "b90a7d4b46734c01"
+  },
+  {
+   "id": "f12e6fb:apps/web/src/lib/install-script.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "e3eef671245ddd8d",
+   "afterSha256": "0df773e7b6e7b454"
+  },
+  {
+   "id": "uncommitted:packages/schema/src/projects.ts",
+   "modifiedShare": 0.94,
+   "beforeSha256": "3765dbc9d527cc99",
+   "afterSha256": "1422f945175dbdc3"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/commands/export.tsx",
+   "modifiedShare": 0.73,
+   "beforeSha256": "9a4cee22354ba649",
+   "afterSha256": "f8b0a2c3b41c3aa4"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/core/commands.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "8f55eaf74ce8dc4e",
+   "afterSha256": "851a311cc77a81a9"
+  },
+  {
+   "id": "uncommitted:convex/lib/http.ts",
+   "modifiedShare": 0.84,
+   "beforeSha256": "5057dc2e3da9aeea",
+   "afterSha256": "e92a33a2a151cf51"
+  },
+  {
+   "id": "uncommitted:packages/cli/src/core/commands.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "851a311cc77a81a9",
+   "afterSha256": "108dcb29e729f337"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/commands/completion.tsx",
+   "modifiedShare": 1,
+   "beforeSha256": "598ad17b9e655ba2",
+   "afterSha256": "8e62efad3f87dcd0"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/components/ui/code.tsx",
+   "modifiedShare": 0.82,
+   "beforeSha256": "362b0bc49fdfe890",
+   "afterSha256": "27bf13c9de668374"
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/core/commands.test.ts",
+   "modifiedShare": 1,
+   "beforeSha256": "5a0c395387462d01",
+   "afterSha256": "9fa54242b054942f"
+  }
+ ]
+}

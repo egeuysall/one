@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-'); \\n  // Remove leading and trailing hyphens\\n  slug = slug.replace(/^-+|-$/g, '');\\n  return slug;\\n}\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"slugify(name: string): string\",\"new\":\"slugify(name: string): string\"},\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"slugify(title: string): string\",\"new\":\"slugify(title: string): string\"}\n]}",
+   "observation": "error noMatch @1 (action 2): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"export fn label: (name: string) => string\",\"new\":\"import { slugify } from './slug';\\nexport const label = (name: string) => slugify(name);\" },\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export fn route: (title: string) => string\",\"new\":\"import { slugify } from './slug';\\nexport const route = (title: string) => slugify(title);\" }\n]}",
+   "observation": "error noMatch @1 (action 2): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string {\\n  let slug = input.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-').trim();\\n  // Remove leading and trailing hyphens\\n  if (slug.startsWith('-')) {\\n    slug = slug.substring(1);\\n  }\\n  if (slug.endsWith('-')) {\\n    slug = slug.substring(0, slug.length - 1);\\n  }\\n  return slug;\\n}\"},{\"do\":\"sub\",\"target\":\"@1\",\"old\":\"export fn label: (name: string) => string\",\"new\":\"import { slugify } from './slug';\\nexport const label = (name: string): string => slugify(name);\\n\"},{\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export fn route: (title: string) => string\",\"new\":\"import { slugify } from './slug';\\nexport const route = (title: string): string => slugify(title);\\n\"}]}",
+   "observation": "error noMatch @1 (action 2): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"},{\"do\":\"sub\",\"target\":\"@1\",\"old\":\"export const label = (name: string) => name.toLowerCase().replace(/\\\\s+/g, '-');\",\"new\":\"import { slugify } from './slug';\\nexport const label = (name: string) => slugify(name);\"},{\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export const route = (title: string) => title.toLowerCase().replace(/\\\\s+/g, '-');\",\"new\":\"import { slugify } from './slug';\\nexport const route = (title: string) => slugify(title);\"}]}",
+   "observation": "error noMatch @1 (action 2): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string {\\n  let slug = input.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-').replace(/-+/g, '-');\\n  return slug.replace(/^-+|-$/g, '');\\n}\"},{\"do\":\"sub\",\"target\":\"@1\",\"old\":\"const label = (name: string) => name.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-').replace(/-+/g, '-').replace(/^-+|-$/g, '');\",\"new\":\"import { slugify } from './slug';\\nexport const label = (name: string) => slugify(name);\"},{\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export const route = (title: string) => title.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-').replace(/-+/g, '-').replace(/^-+|-$/g, '');\",\"new\":\"import { slugify } from './slug';\\nexport const route = (title: string) => slugify(title);\"}]}",
+   "observation": "error noMatch @1 (action 2): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"}\n]}",
+   "observation": "applied: text/slug.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"start\",\"target\":\"@1\",\"code\":\"export function slugify(input: string): string {\\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"}\n]}",
+   "observation": "applied: text/label.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"const label = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\",\"new\":\"import { slugify } from './slug';\\nexport const label = (name: string) => slugify(name);\"},\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"const route = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\",\"new\":\"import { slugify } from './slug';\\nexport const route = (title: string) => slugify(title);\"}\n]}",
+   "observation": "error notAllowed (action 1): file already exists\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9\\\\s-]/g, '').replace(/\\\\s+/g, '-'); \\n  return slug.replace(/^-+|-$/g, ''); \\n} \\n\"}\n]}",
+   "observation": "error notAllowed (action 1): file already exists\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"create\",\"path\":\"text/slug.ts\",\"content\":\"export function slugify(input: string): string { \\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}\"},{\"do\":\"sub\",\"target\":\"@1\",\"old\":\"slugify(name)\", \"new\":\"slugify(name)\"},{\"do\":\"sub\",\"target\":\"@3\",\"old\":\"slugify(title)\", \"new\":\"slugify(title)\"}\n]}",
+   "observation": "error notAllowed (action 1): file already exists\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n 5 | import { slugify } from \"../text/slug\";\n 6 | test(\"shared slug\", () => {\n 7 |   expect(slugify(\" - Hello  World - \")).toBe(\"hello-world\");\n 8 |   expect(label(\"A B\")).toBe(\"tag:a-b\");\n 9 |   expect(route(\"A B\")).toBe(\"/posts/a-b\");\n10 |   for (const f of [\"text/label.ts\", \"text/route.ts\"]) expect(readFileSync(f, \"utf8\")).not.toContain(\"toLowerCase\");\n                                                                                               ^\nerror: expect(received).not.toContain(expected)\n\nExpected to not contain: \"toLowerCase\"\nReceived: \"export function slugify(input: string): string {\\n  let slug = input.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-$/g, '');\\n  return slug;\\n}export function label(name: string): string {\\n  const slug = name.trim().toLowerCase().replace(/\\\\s+/g, \\\"-\\\");\\n  return `tag:${slug}`;\\n}\\n\"\n\n      at <anonymous> (/work/hidden/hidden.test.ts:10:91)\n(fail) shared slug [1.37ms]\n\n 0 pass\n 1 fail\n 4 expect() calls\nRan 1 test across 1 file. [17.00ms]\n"
+ }
+}

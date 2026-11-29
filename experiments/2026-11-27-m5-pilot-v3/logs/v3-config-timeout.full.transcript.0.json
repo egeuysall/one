@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @6 PropertySignature timeoutMs: timeoutMs: number;\n  @7 PropertySignature retries: retries: number;\n  @8 FirstStatement: export const defaultOptions: Options = {\n  @3 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"timeoutMs: 1000,\",\"new\":\"timeoutMs: 10000,\"},\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"export type Options = {\",\"new\":\"export type Options = { timeoutMs: number; retries: number; retryOn?: number[]; \"},\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"timeoutMs: number;\",\"new\":\"timeoutMs: number;\"},\n  {\"do\":\"sub\",\"target\":\"@7\",\"old\":\"retries: number;\",\"new\":\"retries: number;\"}\n]}",
+   "observation": "error typeCheck (action 4): net/options.ts: TS2300 Duplicate identifier 'timeoutMs'.\nerror typeCheck (action 4): net/options.ts: TS2300 Duplicate identifier 'retries'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @6 PropertySignature timeoutMs: timeoutMs: number;\n  @7 PropertySignature retries: retries: number;\n  @8 FirstStatement: export const defaultOptions: Options = {\n  @3 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"export type Options = { timeoutMs: number; retries: number; retryOn?: number[]; };\"},\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"timeoutMs: 10000, retries: 2, retryOn: [429, 503],\"},\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@2\",\"code\":\"\"}\n]}",
+   "observation": "error typeCheck (action 3): net/options.ts: TS1155 'const' declarations must be initialized.\nerror typeCheck (action 3): net/options.ts: TS1009 Trailing comma not allowed.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @6 PropertySignature timeoutMs: timeoutMs: number;\n  @7 PropertySignature retries: retries: number;\n  @8 FirstStatement: export const defaultOptions: Options = {\n  @3 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"export type Options = { timeoutMs: number; retries: number; retryOn?: number[]; };\"},\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"timeoutMs: 10000, retries: 2, retryOn: [429, 503],\"}\n]}",
+   "observation": "error typeCheck (action 2): net/options.ts: TS1155 'const' declarations must be initialized.\nerror typeCheck (action 2): net/options.ts: TS1009 Trailing comma not allowed.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @6 PropertySignature timeoutMs: timeoutMs: number;\n  @7 PropertySignature retries: retries: number;\n  @8 FirstStatement: export const defaultOptions: Options = {\n  @3 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"export type Options = { timeoutMs: number; retries: number; retryOn?: number[]; };\"},\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"timeoutMs: 10000, retries: 2, retryOn: [429, 503]\"}\n]}",
+   "observation": "error typeCheck (action 2): net/options.ts: TS1155 'const' declarations must be initialized.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@4\"}\n]}",
+   "observation": "@4 (net/retry.ts)\nimport type { Options } from \"./options\";\n\nexport function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  return status === 503 && attempt < options.retries;\n}\n\nparts:\n  @9 ImportDeclaration: import type { Options } from \"./options\";\n  @10 ImportSpecifier: Options\n  @5 FunctionDeclaration shouldRetry: export function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  @11 Parameter: status: number\n  @12 Parameter: attempt: number\n  @13 Parameter: options: Options\n  @14 Block: {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@5\",\"code\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean { \\n  const retryOn = options.retryOn || [429, 503];\\n  if (retryOn.includes(status) && attempt < options.retries) {\\n    return true;\\n  }\\n  return false;\\n}\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2339 Property 'retryOn' does not exist on type 'Options'.\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n1 | import { expect, test } from \"bun:test\";\n2 | import { defaultOptions } from \"../net/options\";\n3 | import { shouldRetry } from \"../net/retry\";\n4 | test(\"retry\", () => {\n5 |   expect(defaultOptions as any).toEqual({ timeoutMs: 10000, retries: 2, retryOn: [429, 503] });\n                                    ^\nerror: expect(received).toEqual(expected)\n\n  {\n    \"retries\": 2,\n-   \"retryOn\": [\n-     429,\n-     503,\n-   ],\n-   \"timeoutMs\": 10000,\n+   \"timeoutMs\": 1000,\n  }\n\n- Expected  - 5\n+ Received  + 1\n\n      at <anonymous> (/work/hidden/hidden.test.ts:5:33)\n(fail) retry [0.21ms]\n\n 0 pass\n 1 fail\n 1 expect() calls\nRan 1 test across 1 file. [6.00ms]\n"
+ }
+}

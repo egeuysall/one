@@ -1,0 +1,13 @@
+{
+ "log": [
+  {
+   "reply": "write \"ui/badge.tsx\" <<~\nimport { h } from \"./h\";\n\nexport const Badge = ({ text = \"new\" }: { text?: string }) => {\n  return h(\"span\", { className: \"rounded-full bg-blue-600 px-2 text-white\" }, text);\n};\n~\ndone \"created Badge component\"\n",
+   "observation": "applied: ui/badge.tsx"
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n3 | test(\"badge and empty state\", () => {\n4 |   const tree: any = Inbox({ rows: [{ id: \"1\", title: \"a\", unread: true }, { id: \"2\", title: \"b\", unread: false }] });\n5 |   expect(tree.tag).toBe(\"ul\");\n6 |   const [first, second] = tree.children as any[];\n7 |   expect(first.children[0]).toBe(\"a\");\n8 |   expect(first.children[1]).toMatchObject({ tag: \"span\", props: { className: \"rounded-full bg-blue-600 px-2 text-white\" }, children: [\"new\"] });\n                                ^\nerror: expect(received).toMatchObject(expected)\n\nMatcher error: received value must be a non-null object\n\n      at <anonymous> (/work/hidden/hidden.test.ts:8:29)\n(fail) badge and empty state [0.26ms]\n\n 0 pass\n 1 fail\n 3 expect() calls\nRan 1 test across 1 file. [5.00ms]\n"
+ }
+}

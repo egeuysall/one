@@ -1,0 +1,17 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export class Queue { \\n  private items: string[] = [];\\n\\n  /**\\n   * Adds an item to the queue (if it's not already present).\\n   * @param item The item to add.\\n   */\\n  push(item: string): void {\\n    if (!this.items.includes(item)) {\\n      this.items.push(item);\\n    }\\n  }\\n\\n  /**\\n   * Removes and returns the oldest item from the queue (FIFO).\\n   * @returns The oldest item, or undefined if the queue is empty.\\n   */\\n  pop(): string | undefined {\\n    if (this.items.length === 0) {\\n      return undefined;\\n    }\\n    // For FIFO, we remove from the beginning (index 0)\\n    const item = this.items.shift();\\n    return item as string | undefined;\\n  }\\n\\n  /**\\n   * Returns the oldest item from the queue without removing it.\\n   * @returns The oldest item, or undefined if the queue is empty.\\n   */\\n  peek(): string | undefined {\\n    if (this.items.length === 0) {\\n      return undefined;\\n    }\\n    // The oldest item is at index 0\\n    return this.items[0];\\n  }\\n\\n  /**\\n   * Gets the number of items in the queue.\\n   */\\n  get size(): number {\\n    return this.items.length;\\n  }\\n}\"\n  }\n]\n}",
+   "observation": "applied: jobs/queue.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"done\",\"summary\":\"Updated jobs/queue.ts to implement FIFO behavior for pop(), added a peek() method for the oldest item, and modified push() to ignore duplicates.\"}\n]}",
+   "observation": "applied: no file changes"
+  }
+ ],
+ "grade": {
+  "passed": true,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n(pass) fifo [0.42ms]\n\n 1 pass\n 0 fail\n 1 expect() calls\nRan 1 test across 1 file. [8.00ms]\n"
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "chosen20": {
+  "changes": 20,
+  "reproduced": 19,
+  "tokens": {
+   "actions": 1248,
+   "searchReplace": 1572,
+   "searchReplaceWithSameOps": 1454
+  },
+  "savingVsSearchReplace": 0.2061,
+  "savingVsSearchReplaceWithSameOps": 0.1417,
+  "verbs": {
+   "insert": 4,
+   "delete": 3,
+   "sub": 23,
+   "cut": 19
+  },
+  "failures": [
+   "76d5589e9b:src/middleware/cors/index.ts: no candidate combination reproduced the file"
+  ],
+  "bar": "below the Gate B bar"
+ },
+ "perChange": [
+  {
+   "id": "859e2c2bd0:runtime-tests/bun/index.test.tsx",
+   "ok": true,
+   "sr": 73,
+   "sr2": 63,
+   "actions": 35
+  },
+  {
+   "id": "a194628797:src/router/linear-router/router.ts",
+   "ok": true,
+   "sr": 116,
+   "sr2": 116,
+   "actions": 112
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/jwt/jwt.ts",
+   "ok": true,
+   "sr": 59,
+   "sr2": 50,
+   "actions": 36
+  },
+  {
+   "id": "859e2c2bd0:build/remove-private-fields.ts",
+   "ok": true,
+   "sr": 52,
+   "sr2": 51,
+   "actions": 25
+  },
+  {
+   "id": "8a103aa59b:src/router/reg-exp-router/trie.ts",
+   "ok": true,
+   "sr": 164,
+   "sr2": 155,
+   "actions": 153
+  },
+  {
+   "id": "64d4cd2234:adapters/lambda-edge/src/handler.ts",
+   "ok": true,
+   "sr": 62,
+   "sr2": 61,
+   "actions": 44
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/jwk/jwk.ts",
+   "ok": true,
+   "sr": 59,
+   "sr2": 51,
+   "actions": 36
+  },
+  {
+   "id": "5fc8aadf7a:src/context.ts",
+   "ok": true,
+   "sr": 35,
+   "sr2": 35,
+   "actions": 29
+  },
+  {
+   "id": "fd7a3305af:src/utils/cookie.ts",
+   "ok": true,
+   "sr": 25,
+   "sr2": 23,
+   "actions": 13
+  },
+  {
+   "id": "76d5589e9b:src/middleware/cors/index.ts",
+   "ok": false,
+   "sr": 67,
+   "sr2": 61,
+   "actions": 0
+  },
+  {
+   "id": "3362244401:src/helper/testing/index.ts",
+   "ok": true,
+   "sr": 34,
+   "sr2": 34,
+   "actions": 28
+  },
+  {
+   "id": "0809e48947:src/middleware/serve-static/index.test.ts",
+   "ok": true,
+   "sr": 107,
+   "sr2": 84,
+   "actions": 54
+  },
+  {
+   "id": "cd31bc196e:src/utils/stream.ts",
+   "ok": true,
+   "sr": 52,
+   "sr2": 52,
+   "actions": 51
+  },
+  {
+   "id": "28e7498e88:src/middleware/timing/timing.ts",
+   "ok": true,
+   "sr": 105,
+   "sr2": 105,
+   "actions": 101
+  },
+  {
+   "id": "1e1207cabf:src/middleware/serve-static/index.test.ts",
+   "ok": true,
+   "sr": 28,
+   "sr2": 28,
+   "actions": 9
+  },
+  {
+   "id": "a48c8bf248:src/middleware/cache/index.ts",
+   "ok": true,
+   "sr": 81,
+   "sr2": 81,
+   "actions": 74
+  },
+  {
+   "id": "90d02fb164:src/context.ts",
+   "ok": true,
+   "sr": 35,
+   "sr2": 31,
+   "actions": 29
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/trailing-slash/index.test.ts",
+   "ok": true,
+   "sr": 45,
+   "sr2": 45,
+   "actions": 26
+  },
+  {
+   "id": "e9c01079a9:src/hono-base.ts",
+   "ok": true,
+   "sr": 421,
+   "sr2": 372,
+   "actions": 383
+  },
+  {
+   "id": "329b6f4686:src/client/client.ts",
+   "ok": true,
+   "sr": 19,
+   "sr2": 17,
+   "actions": 10
+  }
+ ]
+}

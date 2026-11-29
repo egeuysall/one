@@ -1,0 +1,25 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (core/emitter.ts)\nexport type Listener = (value: string) => void;\n\nexport class Emitter {\n  private listeners: Listener[] = [];\n\n  on(listener: Listener): void {\n    this.listeners.push(listener);\n  }\n\n  emit(value: string): void {\n    for (const l of this.listeners) l(value);\n  }\n}\n\nparts:\n  @2 TypeAliasDeclaration Listener: export type Listener = (value: string) => void;\n  @5 Parameter: value: string\n  @6 ClassDeclaration Emitter: export class Emitter {\n  @7 PropertyDeclaration: private listeners: Listener[] = [];\n  @3 MethodDeclaration on: on(listener: Listener): void {\n  @4 MethodDeclaration emit: emit(value: string): void {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"on(listener: Listener): () => void { \\n    this.listeners.push(listener);\\n    return () => { \\n        const index = this.listeners.indexOf(listener);\\n        if (index > -1) {\\n            this.listeners.splice(index, 1);\\n        }\\n    };\\n}\"}\n]}",
+   "observation": "applied: core/emitter.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@4\",\"code\":\"count(): number { \\n    return this.listeners.length;\\n}\"}\n]}",
+   "observation": "applied: core/emitter.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"done\",\"summary\":\"Modified Emitter.on to return an unsubscribe function, and added a count() method to Emitter.\"}\n]}",
+   "observation": "applied: no file changes"
+  }
+ ],
+ "grade": {
+  "passed": true,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n(pass) unsubscribe [0.31ms]\n\n 1 pass\n 0 fail\n 1 expect() calls\nRan 1 test across 1 file. [6.00ms]\n"
+ }
+}

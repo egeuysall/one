@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"find\",\"query\":\"net/options.ts\"}\n]}",
+   "observation": "@1 file net/options.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"defaultTimeoutMs: 5000\",\"new\":\"defaultTimeoutMs: 10000\"}\n]}",
+   "observation": "error unseen: net/options.ts had not been shown to you, so nothing was changed. Current code:\n@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @3 PropertySignature timeoutMs: timeoutMs: number;\n  @4 PropertySignature retries: retries: number;\n  @5 FirstStatement: export const defaultOptions: Options = {\n  @6 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"export type Options = {\",\"new\":\"export type Options = {\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"timeoutMs: number;\",\"new\":\"timeoutMs: number;\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"retries: number;\",\"new\":\"retries: number;\"},\n  {\"do\":\"sub\",\"target\":\"@5\",\"old\":\"export const defaultOptions: Options = {\",\"new\":\"export const defaultOptions: Options & { retryOn?: number[] } = {\"},\n  {\"do\":\"sub\",\"target\":\"@5\",\"old\":\"timeoutMs: 1000,\",\"new\":\"timeoutMs: 10000, \"},\n  {\"do\":\"insert\",\"position\":\"end\",\"target\":\"@5\",\"code\":\"retryOn: [429, 503],\"\n  }\n]}",
+   "observation": "applied: net/options.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"find\",\"query\":\"net/retry.ts\"}\n]}",
+   "observation": "@7 file net/retry.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@7\",\"code\":\"import { Options } from './options';\\n\\nexport function shouldRetry(status: number, options: Options): boolean {\\n  if (options.retryOn && options.retryOn.includes(status)) {\\n    return true;\\n  }\\n  return false;\\n}\"}\n]}",
+   "observation": "error unseen: net/retry.ts had not been shown to you, so nothing was changed. Current code:\n@7 (net/retry.ts)\nimport type { Options } from \"./options\";\n\nexport function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  return status === 503 && attempt < options.retries;\n}\n\nparts:\n  @8 ImportDeclaration: import type { Options } from \"./options\";\n  @9 ImportSpecifier: Options\n  @10 FunctionDeclaration shouldRetry: export function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  @11 Parameter: status: number\n  @12 Parameter: attempt: number\n  @13 Parameter: options: Options\n  @14 Block: {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@10\",\"code\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\\n  if (options.retryOn && options.retryOn.includes(status)) {\\n    return true;\\n  }\\n  return false;\\n}\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2339 Property 'retryOn' does not exist on type 'Options'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@8\",\"old\":\"import type { Options } from \\\"./options\\\";\",\"new\":\"import type { Options } from \\\"./options\\\";\\n\\nexport type Options = { timeoutMs: number; retries: number; retryOn?: number[] };\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2440 Import declaration conflicts with local declaration of 'Options'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"delete\",\"target\":\"@8\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2304 Cannot find name 'Options'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"start\",\"target\":\"@7\",\"code\":\"import type { Options } from './options';\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2300 Duplicate identifier 'Options'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@10\",\"code\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\\n  if (options.retryOn && options.retryOn.includes(status)) {\\n    return true;\\n  }\\n  return false;\\n}\"}\n]}",
+   "observation": "error typeCheck (action 1): net/retry.ts: TS2339 Property 'retryOn' does not exist on type 'Options'.\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n2 | import { defaultOptions } from \"../net/options\";\n3 | import { shouldRetry } from \"../net/retry\";\n4 | test(\"retry\", () => {\n5 |   expect(defaultOptions as any).toEqual({ timeoutMs: 10000, retries: 2, retryOn: [429, 503] });\n6 |   const o: any = { ...defaultOptions, retryOn: [500] };\n7 |   expect([shouldRetry(429, 0, defaultOptions), shouldRetry(503, 2, defaultOptions), shouldRetry(500, 0, o), shouldRetry(503, 0, o)]).toEqual([true, false, true, false]);\n                                                                                                                                         ^\nerror: expect(received).toEqual(expected)\n\n  [\n-   true,\n+   false,\n+   false,\n    false,\n    true,\n-   false,\n  ]\n\n- Expected  - 2\n+ Received  + 2\n\n      at <anonymous> (/work/hidden/hidden.test.ts:7:134)\n(fail) retry [0.34ms]\n\n 0 pass\n 1 fail\n 2 expect() calls\nRan 1 test across 1 file. [7.00ms]\n"
+ }
+}

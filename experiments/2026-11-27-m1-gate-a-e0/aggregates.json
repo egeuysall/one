@@ -1,0 +1,252 @@
+{
+ "files": 77,
+ "sessions": 74,
+ "unparsedLines": 0,
+ "gateA": {
+  "deepseek": {
+   "sheet": "deepseek-v4.1-flash off-peak 2026-11-27",
+   "rows": [
+    {
+     "category": "cachedInput",
+     "measurability": "measured",
+     "costShare": 0.46706898237801814,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "uncachedInput",
+     "measurability": "measured",
+     "costShare": 0.2699801011080272,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "output",
+     "measurability": "measured",
+     "costShare": 0.2629509165139574,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "unchangedReread",
+     "measurability": "heuristic",
+     "costShare": 0.0000016143347987939638,
+     "timeShare": null,
+     "ceilingSaving": 0.0000016143347987939638,
+     "realisticSaving": 0.000001291467839035171,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "changedReread",
+     "measurability": "heuristic",
+     "costShare": 0.00011670792458565052,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "lowUseLargeRead",
+     "measurability": "heuristic",
+     "costShare": 0.005916854010708223,
+     "timeShare": null,
+     "ceilingSaving": 0.005916854010708223,
+     "realisticSaving": 0.0029584270053541117,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "search",
+     "measurability": "heuristic",
+     "costShare": 0.010785933759456261,
+     "timeShare": null,
+     "ceilingSaving": 0.010785933759456261,
+     "realisticSaving": 0.0032357801278368784,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "failedEditRetry",
+     "measurability": "heuristic",
+     "costShare": 0,
+     "timeShare": null,
+     "ceilingSaving": 0,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "repeatedFailedFix",
+     "measurability": "heuristic",
+     "costShare": 0,
+     "timeShare": null,
+     "ceilingSaving": 0,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "toolAndTestTime",
+     "measurability": "unmeasurable",
+     "costShare": null,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "choiceStep",
+     "measurability": "heuristic",
+     "costShare": 0.029747690185862152,
+     "timeShare": null,
+     "ceilingSaving": 0.029747690185862152,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    }
+   ],
+   "steps": 7399,
+   "totalCostUsd": 16.695421557,
+   "allToolResultsCeilingShare": 0.11721844736406066,
+   "realisticShareAllHeuristics": 0.006195498601030025,
+   "verdict": "fail",
+   "toolHours": 23.614808611111112,
+   "testHours": 4.120734722222222
+  },
+  "frontier": {
+   "sheet": "claude-sonnet-5.5 list 2026-11-27 (https://platform.claude.com/docs/en/about-claude/pricing)",
+   "rows": [
+    {
+     "category": "cachedInput",
+     "measurability": "measured",
+     "costShare": 0.6367490982672974,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "uncachedInput",
+     "measurability": "measured",
+     "costShare": 0.1840121112157685,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "output",
+     "measurability": "measured",
+     "costShare": 0.17923879051693167,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "unchangedReread",
+     "measurability": "heuristic",
+     "costShare": 0.0000017353605855541988,
+     "timeShare": null,
+     "ceilingSaving": 0.0000017353605855541988,
+     "realisticSaving": 0.000001388288468443359,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "changedReread",
+     "measurability": "heuristic",
+     "costShare": 0.00011037593935541232,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": null,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "lowUseLargeRead",
+     "measurability": "heuristic",
+     "costShare": 0.00586032641568203,
+     "timeShare": null,
+     "ceilingSaving": 0.00586032641568203,
+     "realisticSaving": 0.002930163207841015,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "search",
+     "measurability": "heuristic",
+     "costShare": 0.01241937529172682,
+     "timeShare": null,
+     "ceilingSaving": 0.01241937529172682,
+     "realisticSaving": 0.0037258125875180457,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "failedEditRetry",
+     "measurability": "heuristic",
+     "costShare": 0,
+     "timeShare": null,
+     "ceilingSaving": 0,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "repeatedFailedFix",
+     "measurability": "heuristic",
+     "costShare": 0,
+     "timeShare": null,
+     "ceilingSaving": 0,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "toolAndTestTime",
+     "measurability": "unmeasurable",
+     "costShare": null,
+     "timeShare": null,
+     "ceilingSaving": null,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    },
+    {
+     "category": "choiceStep",
+     "measurability": "heuristic",
+     "costShare": 0.032376487221781894,
+     "timeShare": null,
+     "ceilingSaving": 0.032376487221781894,
+     "realisticSaving": 0,
+     "handCheckPrecision": null
+    }
+   ],
+   "steps": 7399,
+   "totalCostUsd": 408.21487240000204,
+   "allToolResultsCeilingShare": 0.1300529125454755,
+   "realisticShareAllHeuristics": 0.006657364083827505,
+   "verdict": "fail",
+   "toolHours": 23.614808611111112,
+   "testHours": 4.120734722222222
+  }
+ },
+ "e0": {
+  "uncachedTokens": {
+   "appendOnlyReal": 30049544,
+   "appendOnlyIdeal": 21969600,
+   "textViewReal": 30049440
+  },
+  "unattributedNewTokens": 16826510,
+  "toolResultTokens": 4857672,
+  "duplicateFileTokens": 76,
+  "unattributedIsFree": {
+   "compiledTokens": 5006355,
+   "reductionVsBetterBaseline": 6.002259138403641,
+   "reductionVsIdealCacheAppendOnly": 4.388342416788262,
+   "passes": true
+  },
+  "unattributedMustBeEncoded": {
+   "compiledTokens": 21832865,
+   "reductionVsBetterBaseline": 1.376339754257756,
+   "reductionVsIdealCacheAppendOnly": 1.0062628060953063,
+   "passes": false
+  },
+  "verdict": "inconclusive"
+ }
+}

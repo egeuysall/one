@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"variant: \\\"ghost\\\" | \\\"primary\\\"\",\"new\":\"variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"\"}\n]}",
+   "observation": "error noMatch @2 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"(props: { variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"; label: string;; }) => VNode\"}\n]}",
+   "observation": "error syntax (action 1): ui/button.tsx: Property or signature expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"(props: { variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"}; label: string; }) => VNode\",\"new\":\"(props: { variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"; label: string; disabled?: boolean; }) => VNode\"}\n]}",
+   "observation": "error noMatch @2 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"(props: { variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"; label: string; disabled?: boolean; }) => VNode\"}\n]}",
+   "observation": "error typeCheck (action 1): ui/button.tsx: TS2552 Cannot find name 'VNode'. Did you mean 'Node'?\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"VNode\",\"new\":\"VNode\"}\n]}",
+   "observation": "error noMatch @2 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"(props: { variant: \\\"ghost\\\" | \\\"primary\\\" | \\\"danger\\\"; label: string; disabled?: boolean; }) => VNode\"}\n]}",
+   "observation": "error typeCheck (action 1): ui/button.tsx: TS2552 Cannot find name 'VNode'. Did you mean 'Node'?\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@2\",\"code\":\"\"}\n]}",
+   "observation": "applied: ui/button.tsx"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"<button\",\"new\":\"\"},\n  {\"do\":\"sub\",\"target\":\"@1\",\"old\":\"</button>\",\"new\":\"\"}\n]}",
+   "observation": "error syntax (action 2): ui/button.tsx: Property assignment expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@1\",\"code\":\"<button\\n  className={`${baseClasses} ${variantClasses} ${disabled ? 'opacity-50' : ''}`}\\n  disabled={disabled}\\n>\\n  {label}\\n</button>\"}\n]}",
+   "observation": "error typeCheck (action 1): ui/button.tsx: TS2874 This JSX tag requires 'h' to be in scope, but it could not be found.\nerror typeCheck (action 1): ui/button.tsx: TS2304 Cannot find name 'baseClasses'.\nerror typeCheck (action 1): ui/button.tsx: TS2304 Cannot find name 'variantClasses'.\nerror typeCheck (action 1): ui/button.tsx: TS2304 Cannot find name 'disabled'.\nerror typeCheck (action 1): ui/button.tsx: TS2304 Cannot find name 'label'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"start\",\"target\":\"@1\",\"code\":\"const baseClasses = \\\"rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2\\\";\\nconst variantClasses = variant === \\\"ghost\\\" ? \\\"hover:bg-accent hover:text-accent-foreground\\\" : variant === \\\"primary\\\" ? \\\"bg-blue-600 text-white hover:bg-blue-700\\\" : \\\"bg-red-600 text-white hover:bg-red-700\\\";\\n\\n\\n\"}\n]}",
+   "observation": "error typeCheck (action 1): ui/button.tsx: TS2304 Cannot find name 'variant'.\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n1 | import { expect, test } from \"bun:test\";\n2 | import { Button } from \"../ui/button\";\n3 | const classes = (v: any) => String(v.props.className).split(/\\s+/).filter(Boolean);\n4 | test(\"danger and disabled\", () => {\n5 |   const d: any = Button({ variant: \"danger\", label: \"x\" });\n6 |   expect(classes(d)).toEqual(expect.arrayContaining([\"bg-red-600\", \"text-white\", \"px-6\", \"py-2\"]));\n                         ^\nerror: expect(received).toEqual(expected)\n\n- ExpectArrayContaining {}\n+ [\n+   \"rounded-md\",\n+   \"px-4\",\n+   \"py-2\",\n+   \"bg-transparent\",\n+   \"text-black\",\n+ ]\n\n- Expected  - 1\n+ Received  + 7\n\n      at <anonymous> (/work/hidden/hidden.test.ts:6:22)\n(fail) danger and disabled [0.48ms]\n\n 0 pass\n 1 fail\n 1 expect() calls\nRan 1 test across 1 file. [8.00ms]\n"
+ }
+}

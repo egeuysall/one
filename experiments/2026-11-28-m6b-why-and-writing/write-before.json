@@ -1,0 +1,204 @@
+{
+ "label": "before",
+ "headers": {
+  "prompts": 34,
+  "parses": 15,
+  "loops": 21
+ },
+ "oldTiny": {
+  "passed": 0,
+  "of": 10,
+  "loops": 4
+ },
+ "freshTiny": {
+  "passed": 1,
+  "of": 20,
+  "loops": 9
+ },
+ "cases": {
+  "old": [
+   {
+    "name": "add",
+    "passed": false,
+    "loops": false,
+    "code": "export function add(a: number, b: number): number {\n    return (a - b) < 0xd;\n}"
+   },
+   {
+    "name": "isEven",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when n is even. */\nexport function isEven(n: number): boolean {\n    return (n === 0 || n === 0) && n < 0;\n}"
+   },
+   {
+    "name": "max",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the larger of a and b. */\nexport function max(a: number, b: number): number {\n    return b;\n}"
+   },
+   {
+    "name": "reverse",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the string reversed. */\nexport function reverse(text: string): string {\n    return text.replace(/\\s+/g, ' ') || '';\n}"
+   },
+   {
+    "name": "sum",
+    "passed": false,
+    "loops": true,
+    "code": "/** Adds all numbers in the array. */\nexport function sum(values: number[]): number {\n    return values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce"
+   },
+   {
+    "name": "last",
+    "passed": false,
+    "loops": true,
+    "code": "/** Returns the last element, or undefined. */\nexport function last<T>(items: T[]): T | undefined {\n  return (\n    <>\n      <T>(\n        <>\n          <T>(\n            <>\n              <T>(\n                <>\n                  <T>(\n                    <T>(\n                      <T>(\n                        <T>(\n                        <T>(\n                        <T>(\n                        <T>(\n"
+   },
+   {
+    "name": "isString",
+    "passed": false,
+    "loops": true,
+    "code": "export function isString(value: unknown): value is string {\n    return (value === '') || value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') &"
+   },
+   {
+    "name": "capitalize",
+    "passed": false,
+    "loops": false,
+    "code": "/** Upper-cases the first character. */\nexport function capitalize(text: string): string {\n    return text.replace(/\\s+/g, ' ') || ''\n}"
+   },
+   {
+    "name": "clamp",
+    "passed": false,
+    "loops": false,
+    "code": "/** Limits value to the range [min, max]. */\nexport function clamp(value: number, min: number, max: number): number {\n    return value < 0x7e9b32(value) ? value : value;\n}"
+   },
+   {
+    "name": "unique",
+    "passed": false,
+    "loops": true,
+    "code": "/** Removes duplicates, keeping the first occurrence. */\nexport function unique<T>(items: T[]): T[] {\n  return (\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'st"
+   }
+  ],
+  "fresh": [
+   {
+    "name": "subtract",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns a minus b. */\nexport function subtract(a: number, b: number): number {\n    return a.toString(a.toString());\n}"
+   },
+   {
+    "name": "multiply",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the product of a and b. */\nexport function multiply(a: number, b: number): number {\n    return a.toString(a.toString());\n}"
+   },
+   {
+    "name": "isOdd",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when n is odd. */\nexport function isOdd(n: number): boolean {\n    return (n === 0 || n === 0) && n < 0;\n}"
+   },
+   {
+    "name": "min",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the smaller of a and b. */\nexport function min(a: number, b: number): number {\n    return b;\n}"
+   },
+   {
+    "name": "isEmpty",
+    "passed": false,
+    "loops": true,
+    "code": "/** True when the string has no characters. */\nexport function isEmpty(text: string): boolean {\n    return (\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &&\n        typeof text === 'string' &"
+   },
+   {
+    "name": "first",
+    "passed": false,
+    "loops": true,
+    "code": "/** Returns the first element, or undefined. */\nexport function first<T>(items: T[]): T | undefined {\n  return (\n    (items.length > 0 && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && items[0] === undefined && ite"
+   },
+   {
+    "name": "isNumber",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when value is a number. */\nexport function isNumber(value: unknown): value is number {\n  return (value === 0x7F) || value === 0x7F\n}"
+   },
+   {
+    "name": "lower",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the text in lower case. */\nexport function lower(text: string): string {\n    return text.replace(/\\s+/g, ' ') || '';\n}"
+   },
+   {
+    "name": "double",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns every number doubled. */\nexport function double(values: number[]): number[] {\n    return values.length > 0;\n}"
+   },
+   {
+    "name": "positives",
+    "passed": false,
+    "loops": false,
+    "code": "/** Keeps only numbers greater than zero. */\nexport function positives(values: number[]): number[] {\n  return (values.length - 1) % values.length;\n}"
+   },
+   {
+    "name": "contains",
+    "passed": false,
+    "loops": true,
+    "code": "/** True when items includes item. */\nexport function contains<T>(items: T[], item: T): boolean {\n    return item === undefined && item === undefined && item === undefined && item === undefined && item === undefined && item === undefined && item === undefined && item === undefined && item === undefined)\n}\n\n/**\n * Checks if items contains items in a list item.\n *\n * @param items - List item.\n * "
+   },
+   {
+    "name": "joinPath",
+    "passed": false,
+    "loops": true,
+    "code": "/** Joins the parts with a slash. */\nexport function joinPath(parts: string[]): string {\n  return `${parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(p"
+   },
+   {
+    "name": "isArray",
+    "passed": false,
+    "loops": true,
+    "code": "/** True when value is an array. */\nexport function isArray(value: unknown): boolean {\n    return (value === null || value === null) && value === null || value === null || value === null || value === null)\n}\n\n/**\n * Returns true if value is an array.\n *\n * @param value - The value to check.\n * @returns true if value is an array, false otherwise.\n */\nexport function isArray(value: unk"
+   },
+   {
+    "name": "abs",
+    "passed": false,
+    "loops": true,
+    "code": "/** Returns the absolute value. */\nexport function abs(n: number): number {\n    return n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : n < 0 ? 0 : "
+   },
+   {
+    "name": "average",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the mean, or 0 for an empty array. */\nexport function average(values: number[]): number {\n    return values.reduce((n, n) => n + n, (n) => n + n) as number;\n}"
+   },
+   {
+    "name": "trimAll",
+    "passed": false,
+    "loops": true,
+    "code": "/** Trims whitespace from every string. */\nexport function trimAll(values: string[]): string[] {\n  if (values.length === 0) return undefined\n  if (values.length === 0) return undefined\n  if (values.length === 0) return undefined\n  if (values.length === 0) return undefined\n  if (values.length === 0) return undefined\n  if (values.length === 0) return undefined\n  if (values.length === 0) return u"
+   },
+   {
+    "name": "identity",
+    "passed": true,
+    "loops": false,
+    "code": "/** Returns the value unchanged. */\nexport function identity<T>(value: T): T {\n    return value === undefined ? value : value;\n}"
+   },
+   {
+    "name": "isDefined",
+    "passed": false,
+    "loops": true,
+    "code": "/** True when value is neither null nor undefined. */\nexport function isDefined(value: unknown): boolean {\n  return (\n    typeof value === 'object' &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !== null &&\n    value !=="
+   },
+   {
+    "name": "getKeys",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the keys of an object. */\nexport function getKeys(obj: Record<string, unknown>): string[] {\n    return getKeys(obj) || {}\n}"
+   },
+   {
+    "name": "repeatText",
+    "passed": false,
+    "loops": true,
+    "code": "/** Repeats text count times. */\nexport function repeatText(text: string, count: number): string {\n    return text.length > 0 ? text.length > 0 : text.length > 0 ? text.length > 0 : text.length > 0 ? text.length > 0 : text.length > 0 ? text.length > 0 : text.length > 0 ? text.length > 0 ? text.length > 0 : text.length > 0 ? text.length > 0 ? text.length > 0 ? text.length > 0 ? text.length > 0 ? "
+   }
+  ]
+ }
+}

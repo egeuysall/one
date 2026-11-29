@@ -1,0 +1,46 @@
+{
+  "note": "Positive meanBits means the first one is worse. CI over 64 validation batches of 8 windows; one training seed.",
+  "swappedMinusFullLatents": {
+    "batches": 64,
+    "meanBits": 0.006026057107919203,
+    "ci95": [
+      0.00444414803226569,
+      0.007607966183572715
+    ]
+  },
+  "compiledMinusBaseNoContext": {
+    "batches": 64,
+    "meanBits": 0.6043905816765539,
+    "ci95": [
+      0.581572587432235,
+      0.6272085759208728
+    ]
+  },
+  "compiledMinusBaseFull": {
+    "batches": 64,
+    "meanBits": 1.3764321651182734,
+    "ci95": [
+      1.3245718310631869,
+      1.4282924991733599
+    ]
+  },
+  "baseNoContextMinusFull": {
+    "batches": 64,
+    "meanBits": 0.7720415834417194,
+    "ci95": [
+      0.7260047600272334,
+      0.8180784068562054
+    ]
+  },
+  "gflops": {
+    "baseFull": 24.649924608,
+    "baseNoContext": 5.860491264,
+    "compiled": 8.279031808,
+    "compiledIfLatentsCached": 2.944925696
+  },
+  "msPerBatchOf8": {
+    "baseFull": 82.5701668148949,
+    "baseNoContext": 16.655484835306805,
+    "compiled": 26.980311151534792
+  }
+}

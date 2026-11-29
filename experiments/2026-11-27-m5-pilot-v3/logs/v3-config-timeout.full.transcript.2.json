@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (net/options.ts)\nexport type Options = {\n  timeoutMs: number;\n  retries: number;\n};\n\nexport const defaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n};\n\nparts:\n  @2 TypeAliasDeclaration Options: export type Options = {\n  @6 PropertySignature timeoutMs: timeoutMs: number;\n  @7 PropertySignature retries: retries: number;\n  @8 FirstStatement: export const defaultOptions: Options = {\n  @3 VariableDeclaration defaultOptions: defaultOptions: Options = {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"timeoutMs: number;\",\"new\":\"timeoutMs: number;\"}\n]}",
+   "observation": "applied: net/options.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@8\",\"old\":\"timeoutMs: 1000,\",\"new\":\"timeoutMs: 10000,\"},\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"export type Options = {\",\"new\":\"export type Options = {\"},\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\";\\n  retries: number;\", \"new\":\";\\n  retries: number;\\n  retryOn?: number[];\"},\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export const defaultOptions: Options = {\",\"new\":\"export const defaultOptions: Options = {\"},\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@3\",\"code\": \"  retryOn: [429, 503],\"},\n  {\"do\":\"sub\",\"target\":\"@2\",\"old\":\"};\",\"new\":\"};\\n\\nexport const defaultOptions: Options = {  timeoutMs: 10000,  retries: 2,  retryOn: [429, 503] };\"}\n]}",
+   "observation": "error noMatch @3 (action 4): sub text not found in target\nNothing was changed.\n\nCurrent code:\n@3 (net/options.ts)\ndefaultOptions: Options = {\n  timeoutMs: 1000,\n  retries: 2,\n}\nparts:\n  @9 PropertyAssignment timeoutMs: timeoutMs: 1000\n  @10 PropertyAssignment retries: retries: 2"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@9\",\"old\":\"timeoutMs: 1000\",\"new\":\"timeoutMs: 10000\"},\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@10\",\"code\": \"  retryOn: [429, 503],\"}\n]}",
+   "observation": "error syntax (action 2): net/options.ts: ',' expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export const defaultOptions: Options = {\\n  timeoutMs: 10000,\\n  retries: 2,\\n  retryOn: [429, 503],\\n};\"}\n]}",
+   "observation": "error syntax (action 1): net/options.ts: 'export' is not allowed as a variable declaration name.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export const defaultOptions: Options = {\\n  timeoutMs: 10000,\\n  retries: 2,\\n  retryOn: [429, 503],\\n};\"}\n]}",
+   "observation": "error: this reply is identical to your last one, so it was not run. Do something different."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@4\"}\n]}",
+   "observation": "@4 (net/retry.ts)\nimport type { Options } from \"./options\";\n\nexport function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  return status === 503 && attempt < options.retries;\n}\n\nparts:\n  @11 ImportDeclaration: import type { Options } from \"./options\";\n  @12 ImportSpecifier: Options\n  @5 FunctionDeclaration shouldRetry: export function shouldRetry(status: number, attempt: number, options: Options): boolean {\n  @13 Parameter: status: number\n  @14 Parameter: attempt: number\n  @15 Parameter: options: Options\n  @16 Block: {"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@5\",\"code\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\"}\n]}",
+   "observation": "error syntax (action 1): net/retry.ts: '}' expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@5\",\"code\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\"}\n]}",
+   "observation": "error: this reply is identical to your last one, so it was not run. Do something different."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@5\",\"old\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\",\"new\":\"export function shouldRetry(status: number, attempt: number, options: Options): boolean {\"}\n]}",
+   "observation": "applied: net/retry.ts"
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n1 | import { expect, test } from \"bun:test\";\n2 | import { defaultOptions } from \"../net/options\";\n3 | import { shouldRetry } from \"../net/retry\";\n4 | test(\"retry\", () => {\n5 |   expect(defaultOptions as any).toEqual({ timeoutMs: 10000, retries: 2, retryOn: [429, 503] });\n                                    ^\nerror: expect(received).toEqual(expected)\n\n  {\n    \"retries\": 2,\n-   \"retryOn\": [\n-     429,\n-     503,\n-   ],\n-   \"timeoutMs\": 10000,\n+   \"timeoutMs\": 1000,\n  }\n\n- Expected  - 5\n+ Received  + 1\n\n      at <anonymous> (/work/hidden/hidden.test.ts:5:33)\n(fail) retry [0.87ms]\n\n 0 pass\n 1 fail\n 1 expect() calls\nRan 1 test across 1 file. [21.00ms]\n"
+ }
+}

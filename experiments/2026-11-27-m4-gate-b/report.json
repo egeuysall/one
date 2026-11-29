@@ -1,0 +1,259 @@
+{
+ "gateB": {
+  "changes": 20,
+  "reproduced": 20,
+  "tokens": {
+   "actions": 3712,
+   "searchReplace": 3872,
+   "wholeRewrite": 48594
+  },
+  "savingVsSearchReplace": 0.0413,
+  "savingVsRewrite": 0.9236,
+  "medianPerChangeSaving": 0.0769,
+  "fileLevelFallbackShare": 0.3343,
+  "failures": [],
+  "silentPointerErrors": "0 by construction check: every accepted program reproduced bytes exactly; see M3 property tests",
+  "verdict": "fail"
+ },
+ "unfiltered": {
+  "changes": 64,
+  "reproduced": 64,
+  "tokens": {
+   "actions": 13619,
+   "searchReplace": 13741,
+   "wholeRewrite": 155349
+  },
+  "savingVsSearchReplace": 0.0089,
+  "savingVsRewrite": 0.9123,
+  "medianPerChangeSaving": 0.0508,
+  "fileLevelFallbackShare": 0.2901,
+  "failures": []
+ },
+ "handleViewCost": {
+  "note": "rough input cost of labelling every item in the edited files, 3 tokens per label",
+  "labelTokens": 23853,
+  "fileTokens": 47497
+ },
+ "perChange": [
+  {
+   "id": "uncommitted:apps/web/src/app/app/playground/lib.ts",
+   "ok": true,
+   "sr": 441,
+   "rewrite": 4496,
+   "actions": 367,
+   "fileSub": 0,
+   "handles": 17,
+   "handleListingTokens": 1764,
+   "fileTokens": 4310
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/cli.tsx",
+   "ok": true,
+   "sr": 18,
+   "rewrite": 454,
+   "actions": 12,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 177,
+   "fileTokens": 441
+  },
+  {
+   "id": "uncommitted:convex/http.ts",
+   "ok": true,
+   "sr": 30,
+   "rewrite": 5515,
+   "actions": 34,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 2769,
+   "fileTokens": 5514
+  },
+  {
+   "id": "uncommitted:apps/web/src/app/app/memories-view.tsx",
+   "ok": true,
+   "sr": 356,
+   "rewrite": 3761,
+   "actions": 350,
+   "fileSub": 97,
+   "handles": 8,
+   "handleListingTokens": 2391,
+   "fileTokens": 3521
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/lib/update.ts",
+   "ok": true,
+   "sr": 26,
+   "rewrite": 1545,
+   "actions": 24,
+   "fileSub": 12,
+   "handles": 2,
+   "handleListingTokens": 675,
+   "fileTokens": 1534
+  },
+  {
+   "id": "03435c2:apps/web/src/app/api/terminal/route.ts",
+   "ok": true,
+   "sr": 1118,
+   "rewrite": 286,
+   "actions": 1058,
+   "fileSub": 667,
+   "handles": 4,
+   "handleListingTokens": 411,
+   "fileTokens": 960
+  },
+  {
+   "id": "uncommitted:convex/schema.ts",
+   "ok": true,
+   "sr": 256,
+   "rewrite": 3008,
+   "actions": 243,
+   "fileSub": 0,
+   "handles": 2,
+   "handleListingTokens": 1428,
+   "fileTokens": 2782
+  },
+  {
+   "id": "02aae79:apps/web/src/app/app/explain-view.tsx",
+   "ok": true,
+   "sr": 42,
+   "rewrite": 1523,
+   "actions": 32,
+   "fileSub": 0,
+   "handles": 2,
+   "handleListingTokens": 1047,
+   "fileTokens": 1503
+  },
+  {
+   "id": "uncommitted:apps/web/src/app/app/playground/playground.tsx",
+   "ok": true,
+   "sr": 241,
+   "rewrite": 8531,
+   "actions": 253,
+   "fileSub": 21,
+   "handles": 7,
+   "handleListingTokens": 5130,
+   "fileTokens": 8363
+  },
+  {
+   "id": "f12e6fb:convex/lib/recallModel.ts",
+   "ok": true,
+   "sr": 77,
+   "rewrite": 1113,
+   "actions": 86,
+   "fileSub": 86,
+   "handles": 1,
+   "handleListingTokens": 432,
+   "fileTokens": 1091
+  },
+  {
+   "id": "uncommitted:packages/cli/src/commands/completion.tsx",
+   "ok": true,
+   "sr": 24,
+   "rewrite": 627,
+   "actions": 17,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 168,
+   "fileTokens": 608
+  },
+  {
+   "id": "f12e6fb:apps/web/src/lib/install-script.ts",
+   "ok": true,
+   "sr": 17,
+   "rewrite": 892,
+   "actions": 12,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 15,
+   "fileTokens": 879
+  },
+  {
+   "id": "uncommitted:packages/schema/src/projects.ts",
+   "ok": true,
+   "sr": 365,
+   "rewrite": 540,
+   "actions": 372,
+   "fileSub": 254,
+   "handles": 3,
+   "handleListingTokens": 144,
+   "fileTokens": 235
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/commands/export.tsx",
+   "ok": true,
+   "sr": 230,
+   "rewrite": 687,
+   "actions": 229,
+   "fileSub": 33,
+   "handles": 7,
+   "handleListingTokens": 216,
+   "fileTokens": 539
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/core/commands.ts",
+   "ok": true,
+   "sr": 21,
+   "rewrite": 3732,
+   "actions": 14,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 1626,
+   "fileTokens": 3718
+  },
+  {
+   "id": "uncommitted:convex/lib/http.ts",
+   "ok": true,
+   "sr": 312,
+   "rewrite": 2246,
+   "actions": 309,
+   "fileSub": 71,
+   "handles": 4,
+   "handleListingTokens": 771,
+   "fileTokens": 1975
+  },
+  {
+   "id": "uncommitted:packages/cli/src/core/commands.ts",
+   "ok": true,
+   "sr": 19,
+   "rewrite": 3732,
+   "actions": 14,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 1626,
+   "fileTokens": 3718
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/commands/completion.tsx",
+   "ok": true,
+   "sr": 20,
+   "rewrite": 624,
+   "actions": 12,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 168,
+   "fileTokens": 609
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/components/ui/code.tsx",
+   "ok": true,
+   "sr": 239,
+   "rewrite": 1995,
+   "actions": 260,
+   "fileSub": 0,
+   "handles": 8,
+   "handleListingTokens": 1023,
+   "fileTokens": 1925
+  },
+  {
+   "id": "f12e6fb:packages/cli/src/core/commands.test.ts",
+   "ok": true,
+   "sr": 20,
+   "rewrite": 3287,
+   "actions": 14,
+   "fileSub": 0,
+   "handles": 1,
+   "handleListingTokens": 1872,
+   "fileTokens": 3272
+  }
+ ]
+}

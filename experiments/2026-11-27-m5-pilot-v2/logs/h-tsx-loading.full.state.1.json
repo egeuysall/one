@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@5\"}\n]}",
+   "observation": "@5 (ui/table.tsx)\nimport { h } from \"./h\";\n\nexport function Table(props: { rows: string[] }) {\n  return (\n    <table className=\"w-full text-sm\">\n      {props.rows.map((r) => (\n        <tr className=\"border-b\">\n          <td className=\"p-2\">{r}</td>\n        </tr>\n      ))}\n    </table>\n  );\n}\n\nparts:\n  @7 ImportDeclaration: import { h } from \"./h\";\n  @8 ImportSpecifier: h\n  @6 FunctionDeclaration Table: export function Table(props: { rows: string[] }) {\n  @9 Parameter: props: { rows: string[] }\n  @10 Block: {\n  @11 ClassItem w-full: w-full\n  @12 ClassItem text-sm: text-sm\n  @13 ClassItem border-b: border-b\n  @14 ClassItem p-2: p-2"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@6\",\"code\":\"export function Table(props: { rows: string[]; loading?: boolean }) {\"},\n  {\"do\":\"replace\",\"target\":\"@10\",\"code\":\"if (props.loading) {\"},\n  {\"do\":\"insert\",\"position\":\"end\",\"target\":\"@10\",\"code\":\"return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;\\n}\"},\n  {\"do\":\"replace\",\"target\":\"@10\",\"code\":\"  return (\\n    <table className=\\\"w-full text-sm\\\">\\n      {props.rows.map((r) => (\\n        <tr className=\\\"border-b even:bg-zinc-50\\\">\\n          <td className=\\\"px-3\\\">{r}</td>\\n        </tr>\\n      ))}\\n    </table>\\n  );\\n}\"}\n]}",
+   "observation": "error deadHandle @10 (action 2): deadHandle: @10\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@6\",\"code\":\"export function Table(props: { rows: string[]; loading?: boolean }) {  if (props.loading) {    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;  }  return (\\n    <table className=\\\"w-full text-sm\\\">\\n      {props.rows.map((r) => (\\n        <tr className=\\\"border-b even:bg-zinc-50\\\">\\n          <td className=\\\"px-3\\\">{r}</td>\\n        </tr>\\n      ))}\\n    </table>\\n  );\\n}\"}\n]}",
+   "observation": "applied: ui/table.tsx"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"export function Table(props: { rows: string[]; loading?: boolean }) {  if (props.loading) {    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;  }  return (    <table className=\\\"w-full text-sm\\\">      {props.rows.map((r) => (        <tr className=\\\"border-b even:bg-zinc-50\\\">          <td className=\\\"px-3\\\">{r}</td>        </tr>      ))}    </table>  ); }\",\"new\":\"export function Table(props: { rows: string[]; loading?: boolean }) {  if (props.loading) {    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;  }  return (    <table className=\\\"w-full text-sm\\\">      {props.rows.map((r) => (        <tr className=\\\"border-b even:bg-zinc-50\\\">          <td className=\\\"px-3\\\">{r}</td>        </tr>      ))}    </table>  ); }\"}\n]}",
+   "observation": "error noMatch @6 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"<td className=\\\"p-2\\\">\",\"new\":\"<td className=\\\"px-3\\\">\"},\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"<tr className=\\\"border-b\\\">\",\"new\":\"<tr className=\\\"border-b even:bg-zinc-50\\\">\"}\n]}",
+   "observation": "error noMatch @6 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"<td className=\\\"p-2\\\">\",\"new\":\"<td className=\\\"px-3\\\">\"},\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"<tr className=\\\"border-b\\\">\",\"new\":\"<tr className=\\\"border-b even:bg-zinc-50\\\">\"}\n]}",
+   "observation": "error noMatch @6 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@6\",\"code\":\"export function Table(props: { rows: string[]; loading?: boolean }) {  if (props.loading) {    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;  }  return (    <table className=\\\"w-full text-sm\\\">      {props.rows.map((r) => (        <tr className=\\\"border-b even:bg-zinc-50\\\">          <td className=\\\"px-3\\\">{r}</td>        </tr>      ))}    </table>  );}\"}\n]}",
+   "observation": "applied: ui/table.tsx"
+  },
+  {
+   "reply": "{\"commands\":[\n{\"do\":\"sub\",\"target\":\"@30\",\"old\":\"border-b\",\"new\":\"border-b\"}\n]}",
+   "observation": "applied: ui/table.tsx"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@6\",\"code\":\"export function Table(props: { rows: string[]; loading?: boolean }) {\\n  if (props.loading) {\\n    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;\\n  }\\n  return (\\n    <table className=\\\"w-full text-sm\\\">\\n      {props.rows.map((r) => (\\n        <tr className=\\\"border-b even:bg-zinc-50\\\">\\n          <td className=\\\"px-3\\\">{r}</td>\\n        </tr>\\n      ))}\\n    </table>\\n  );\\n}\"}\n]}",
+   "observation": "applied: ui/table.tsx"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@6\",\"old\":\"<div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>\",\"new\":\"\"},\n  {\"do\":\"replace\",\"target\":\"@6\",\"code\":\"  if (props.loading) {\\n    return <div className=\\\"animate-pulse text-zinc-400\\\">Loading</div>;\\n  }\\n  return (\"}\n]}",
+   "observation": "error syntax (action 2): ui/table.tsx: Expression expected.\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": true,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n(pass) loading and classes [0.93ms]\n\n 1 pass\n 0 fail\n 5 expect() calls\nRan 1 test across 1 file. [18.00ms]\n"
+ }
+}

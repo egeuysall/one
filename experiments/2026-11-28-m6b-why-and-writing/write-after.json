@@ -1,0 +1,204 @@
+{
+ "label": "after",
+ "headers": {
+  "prompts": 34,
+  "parses": 25,
+  "loops": 6
+ },
+ "oldTiny": {
+  "passed": 1,
+  "of": 10,
+  "loops": 1
+ },
+ "freshTiny": {
+  "passed": 5,
+  "of": 20,
+  "loops": 4
+ },
+ "cases": {
+  "old": [
+   {
+    "name": "add",
+    "passed": false,
+    "loops": false,
+    "code": "export function add(a: number, b: number): number {\n  return (a + b - b) ^ (addOutput(a)\n}"
+   },
+   {
+    "name": "isEven",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when n is even. */\nexport function isEven(n: number): boolean {\n  return n === 0;\n}"
+   },
+   {
+    "name": "max",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the larger of a and b. */\nexport function max(a: number, b: number): number {\n  return Math.max(a, b) + b\n}"
+   },
+   {
+    "name": "reverse",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the string reversed. */\nexport function reverse(text: string): string {\n  return text.replace(/\\s+/g, ' ').reverse()\n}"
+   },
+   {
+    "name": "sum",
+    "passed": false,
+    "loops": false,
+    "code": "/** Adds all numbers in the array. */\nexport function sum(values: number[]): number {\n  if (values.length < values.length) return -1\n  for (let i = 0; i < values.length; i++) {\n    const left = values[i]!\n    const right = values[i]!\n    if (left < values[i + 1]!) return right\n    if (right < values[i + 2]) return right\n    if (right < values[i + 2]) return right\n    if (right > values.length) return right\n  }\n  return 0\n}"
+   },
+   {
+    "name": "last",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the last element, or undefined. */\nexport function last<T>(items: T[]): T | undefined {\n  return items.length > 0 ? items[0] : undefined\n}"
+   },
+   {
+    "name": "isString",
+    "passed": true,
+    "loops": false,
+    "code": "export function isString(value: unknown): value is string {\n  return typeof value === 'string'\n}"
+   },
+   {
+    "name": "capitalize",
+    "passed": false,
+    "loops": false,
+    "code": "/** Upper-cases the first character. */\nexport function capitalize(text: string): string {\n  return text\n    .split('\\n')\n    .map((c) => c.toUpperCase() + c)\n    .join('\\n')\n}"
+   },
+   {
+    "name": "clamp",
+    "passed": false,
+    "loops": true,
+    "code": "/** Limits value to the range [min, max]. */\nexport function clamp(value: number, min: number, max: number): number {\n  if (value < min) return value\n  const len =\n    value > max ? value : value |\n    value - (len - 1) |\n    (value << (len - 2) |\n    (value << (len - 2) |\n    (value << (len - 2) |\n    (value << (len - 2) |\n    (value << (len - 2) |\n        (value << (len - 2) |\n        (value << (len - 2) |\n     "
+   },
+   {
+    "name": "unique",
+    "passed": false,
+    "loops": false,
+    "code": "/** Removes duplicates, keeping the first occurrence. */\nexport function unique<T>(items: T[]): T[] {\n  return Array.from(items, (Items) => {\n    const descriptor = Object.getOwnPropertyDescriptor(items, 'toString') as T['toString'];\n    if (descriptor) {\n      const descriptor = Object.getOwnPropertyDescriptor(items, 'toString');\n      return descriptor ? descriptor.toString() : items;\n    }\n    return Object.fromEntries(descriptor);\n  });\n}"
+   }
+  ],
+  "fresh": [
+   {
+    "name": "subtract",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns a minus b. */\nexport function subtract(a: number, b: number): number {\n  return a > b;\n}"
+   },
+   {
+    "name": "multiply",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the product of a and b. */\nexport function multiply(a: number, b: number): number {\n  return a > b - a >> BigInt(0);\n}"
+   },
+   {
+    "name": "isOdd",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when n is odd. */\nexport function isOdd(n: number): boolean {\n  return (n & 1) === 0;\n}"
+   },
+   {
+    "name": "min",
+    "passed": true,
+    "loops": false,
+    "code": "/** Returns the smaller of a and b. */\nexport function min(a: number, b: number): number {\n  return Math.min(a, b);\n}"
+   },
+   {
+    "name": "isEmpty",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when the string has no characters. */\nexport function isEmpty(text: string): boolean {\n  return text.length > 0 && text.startsWith(\"\\n\")\n}"
+   },
+   {
+    "name": "first",
+    "passed": true,
+    "loops": false,
+    "code": "/** Returns the first element, or undefined. */\nexport function first<T>(items: T[]): T | undefined {\n  return items.length > 0 ? items[0] : undefined\n}"
+   },
+   {
+    "name": "isNumber",
+    "passed": true,
+    "loops": false,
+    "code": "/** True when value is a number. */\nexport function isNumber(value: unknown): value is number {\n  return typeof value === 'number';\n}"
+   },
+   {
+    "name": "lower",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the text in lower case. */\nexport function lower(text: string): string {\n  return text\n    .split('\\n')\n    .map((segment, '\\\\',') => {\n      if (segment === '\\\\') {\n        return segment + text\n        .slice(0, segment + '\\\\', '\\\\',')\n        .trim().replace(/\\\\/g, '\\\\')\n    })\n    .join('')\n}"
+   },
+   {
+    "name": "double",
+    "passed": false,
+    "loops": true,
+    "code": "/** Returns every number doubled. */\nexport function double(values: number[]): number[] {\n  let bits = 0;\n  for (const value of values) {\n    for (let i = 0; i < values.length; i++) bits++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++; i++;"
+   },
+   {
+    "name": "positives",
+    "passed": false,
+    "loops": false,
+    "code": "/** Keeps only numbers greater than zero. */\nexport function positives(values: number[]): number[] {\n  const len = Math.min(values.length, values.length);\n  for (let i = 0; i < values.length; i++) {\n    const t = values[i];\n    if (t < len) return -1;\n    if (t < len) return -1;\n  }\n  return 0;\n}"
+   },
+   {
+    "name": "contains",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when items includes item. */\nexport function contains<T>(items: T[], item: T): boolean {\n  if (items.length === 0) return false\n  const item = item.items\n  if (hasOwn(item, 'type') && !hasOwn(item, 'type')) return false\n  const item2 = item.type.slice(0, item.type.length - 1)\n  return (\n    (item === 'id' ||\n      item.id === 'name' ||\n      item.id === 'description' ||\n      item.name === 'description' ||\n      item.name === 'description'\n    ) &&\n    (item === 'items' || item === 'maxItems') &&\n      hasOwn(item, 'item.content')\n  )\n}"
+   },
+   {
+    "name": "joinPath",
+    "passed": false,
+    "loops": true,
+    "code": "/** Joins the parts with a slash. */\nexport function joinPath(parts: string[]): string {\n  return parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(parts.join(part"
+   },
+   {
+    "name": "isArray",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when value is an array. */\nexport function isArray(value: unknown): boolean {\n  if (!value || typeof value !== 'object') return false\n  if (!value || typeof value !== 'object') return false\n  const new Array = value ??= Object.values(value)\n  return !Object.entries(value).every(([key, value]) => {\n    return Object.entries(value).every(([key, value]) => value !== undefined)\n"
+   },
+   {
+    "name": "abs",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the absolute value. */\nexport function abs(n: number): number {\n  return n < 1 ? -1 : n\n}"
+   },
+   {
+    "name": "average",
+    "passed": true,
+    "loops": false,
+    "code": "/** Returns the mean, or 0 for an empty array. */\nexport function average(values: number[]): number {\n  let i = 0;\n  for (; i < values.length; i++) {\n    i++; i++;\n  }\n  return i;\n}"
+   },
+   {
+    "name": "trimAll",
+    "passed": false,
+    "loops": true,
+    "code": "/** Trims whitespace from every string. */\nexport function trimAll(values: string[]): string[] {\n  const trimmed = values.trim()\n\n  if (trimmed.length === 0) return []\n\n  let start = 0\n  while (start < values.length) {\n    const c = values[start]\n    if (\n      c === undefined ||\n      c === undefined ||\n      c === undefined ||\n      c === undefined ||\n      c === undefined ||\n      c === und"
+   },
+   {
+    "name": "identity",
+    "passed": true,
+    "loops": false,
+    "code": "/** Returns the value unchanged. */\nexport function identity<T>(value: T): T {\n  if (typeof value === 'object' && value !== null) {\n    return Object.entries(value).map(([key, value]) => {\n      if (typeof value === 'string') {\n        return value\n      }\n      return value\n    })\n  }\n  return value\n}"
+   },
+   {
+    "name": "isDefined",
+    "passed": false,
+    "loops": false,
+    "code": "/** True when value is neither null nor undefined. */\nexport function isDefined(value: unknown): boolean {\n  return value != null && Object.keys(value).length > 0;\n}"
+   },
+   {
+    "name": "getKeys",
+    "passed": false,
+    "loops": false,
+    "code": "/** Returns the keys of an object. */\nexport function getKeys(obj: Record<string, unknown>): string[] {\n  return obj.keys ?? []\n}"
+   },
+   {
+    "name": "repeatText",
+    "passed": false,
+    "loops": true,
+    "code": "/** Repeats text count times. */\nexport function repeatText(text: string, count: number): string {\n  if (count === 0) return text\n  if (count === 0) return text\n  if (count === 0) return text\n  if (count === 0) return text\n  const c = text + 1\n  return `${c}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${count}-${co"
+   }
+  ]
+ }
+}

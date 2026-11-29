@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@7\",\"old\":\"export type Todo = { id: string; title: string; done: boolean; };\",\"new\":\"export type Todo = { id: string; title: string; done: boolean; priority: \\\"low\\\" | \\\"high\\\"; };\"}\n]}",
+   "observation": "error noMatch @7 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@7\",\"code\":\"export type Todo = { id: string; title: string; done: boolean; priority: \\\"low\\\" | \\\"high\\\"; };\"}\n]}",
+   "observation": "error typeCheck (action 1): todo/create.ts: TS2741 Property 'priority' is missing in type '{ id: string; title: string; done: false; }' but required in type 'Todo'.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"sub\",\"target\":\"@3\",\"old\":\"export fn createTodo: (title: string) => Todo\",\"new\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error noMatch @3 (action 1): sub text not found in target\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error syntax (action 1): todo/create.ts: Declaration or statement expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"after\",\"target\":\"@3\",\"code\":\"\\n\"}\n]}",
+   "observation": "applied: todo/create.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error syntax (action 1): todo/create.ts: Declaration or statement expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"before\",\"target\":\"@3\",\"code\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error syntax (action 1): todo/create.ts: Declaration or statement expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error syntax (action 1): todo/create.ts: Declaration or statement expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"delete\",\"target\":\"@3\"}\n]}",
+   "observation": "applied: todo/create.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"insert\",\"position\":\"before\",\"target\":\"@1\",\"code\":\"export fn createTodo: (title: string, priority?: \\\"low\\\" | \\\"high\\\") => Todo\"}\n]}",
+   "observation": "error syntax (action 1): todo/create.ts: Declaration or statement expected.\nNothing was changed."
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n\n# Unhandled error between tests\n-------------------------------\nSyntaxError: Export named 'createTodo' not found in module '/work/todo/create.ts'.\n-------------------------------\n\n\n 0 pass\n 1 fail\n 1 error\nRan 1 test across 1 file. [15.00ms]\n"
+ }
+}

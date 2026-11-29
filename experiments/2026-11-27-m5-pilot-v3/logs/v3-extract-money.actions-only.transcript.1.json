@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"create\",\"path\":\"billing/round.ts\",\"content\":\"export function roundMoney(value: number): number { \\n  if (!isFinite(value)) { \\n    return 0;\\n  }\\n  // Assuming standard rounding logic for currency, e.g., to 2 decimal places\\n  // If the original logic was different, this might need adjustment.\\n  // Based on typical financial rounding, Math.round(value * 100) / 100 is common.\\n  return Math.round(value * 100) / 100;\\n}\"}\n]}",
+   "observation": "applied: billing/round.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"find\",\"query\":\"invoice() and refund() both round money with the same expression. Move it into a new file billing/round.ts that exports roundMoney(value: number): number, and use it from both. roundMoney must return 0 for values that are not finite.\"}\n]}",
+   "observation": "no matches"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"find\",\"query\":\"roundMoney\"}\n]}",
+   "observation": "@1 FunctionDeclaration roundMoney in billing/round.ts: export function roundMoney(value: number): number { \n@2 SourceFile in billing/round.ts: export function roundMoney(value: number): number { "
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export function roundMoney(value: number): number { \\n  if (!isFinite(value)) { \\n    return 0;\\n  }\\n  // Assuming standard rounding logic for currency, e.g., to 2 decimal places\\n  return Math.round(value * 100) / 100;\\n}\"}\n]}",
+   "observation": "applied: billing/round.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@2\",\"code\":\"export function roundMoney(value: number): number { \\n  if (!isFinite(value)) { \\n    return 0;\\n  }\\n  // Assuming standard rounding logic for currency, e.g., to 2 decimal places\\n  return Math.round(value * 100) / 100;\\n}\"}\n]}",
+   "observation": "applied: billing/round.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@2\"}\n]\n}",
+   "observation": "@2 (billing/round.ts)\nexport function roundMoney(value: number): number { \n  if (!isFinite(value)) { \n    return 0;\n  }\n  // Assuming standard rounding logic for currency, e.g., to 2 decimal places\n  return Math.round(value * 100) / 100;\n}\nparts:\n  @3 FunctionDeclaration roundMoney: export function roundMoney(value: number): number { \n  @4 Parameter: value: number\n  @5 Block: { "
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@3\",\"code\":\"export function roundMoney(value: number): number { \\n  if (!isFinite(value)) { \\n    return 0;\\n  }\\n  return Math.round(value * 100) / 100;\\n}\"}\n]}",
+   "observation": "applied: billing/round.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@3\"}\n]\n}",
+   "observation": "@3 (billing/round.ts)\nexport function roundMoney(value: number): number { \n  if (!isFinite(value)) { \n    return 0;\n  }\n  return Math.round(value * 100) / 100;\n}\nparts:\n  @6 Parameter: value: number\n  @7 Block: { \n  @8 IfStatement: if (!isFinite(value)) { \n  @9 ReturnStatement: return Math.round(value * 100) / 100;"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@8\"}\n]}",
+   "observation": "@8 (billing/round.ts)\nif (!isFinite(value)) { \n    return 0;\n  }\nparts:\n  @10 CallExpression isFinite: isFinite(value)\n  @11 Block: { \n  @12 ReturnStatement: return 0;"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@12\"}\n]}",
+   "observation": "@12 (billing/round.ts)\nreturn 0;\n"
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n3 | import { invoice } from \"../billing/invoice\";\n4 | import { refund } from \"../billing/refund\";\n5 | import { roundMoney } from \"../billing/round\";\n6 | test(\"shared rounding\", () => {\n7 |   expect([roundMoney(1.234), roundMoney(NaN), roundMoney(Infinity), invoice([0.1, 0.2]), refund(10, 1 / 3)]).toEqual([1.23, 0, 0, 0.3, 3.33]);\n8 |   for (const f of [\"billing/invoice.ts\", \"billing/refund.ts\"]) expect(readFileSync(f, \"utf8\")).not.toContain(\"Math.round\");\n                                                                                                       ^\nerror: expect(received).not.toContain(expected)\n\nExpected to not contain: \"Math.round\"\nReceived: \"export function invoice(amounts: number[]): number {\\n  const total = amounts.reduce((a, b) => a + b, 0);\\n  return Math.round(total * 100) / 100;\\n}\\n\"\n\n      at <anonymous> (/work/hidden/hidden.test.ts:8:100)\n(fail) shared rounding [0.88ms]\n\n 0 pass\n 1 fail\n 2 expect() calls\nRan 1 test across 1 file. [15.00ms]\n"
+ }
+}

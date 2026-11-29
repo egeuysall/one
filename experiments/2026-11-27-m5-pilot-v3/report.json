@@ -1,0 +1,183 @@
+{
+ "model": "gemma4:latest",
+ "replies": "constrained",
+ "tasks": 12,
+ "bySplit": {
+  "dev": {
+   "tasks": 0,
+   "solved": {
+    "text/transcript": "0/0",
+    "full/transcript": "0/0",
+    "map-only/transcript": "0/0",
+    "actions-only/transcript": "0/0"
+   },
+   "gateC": null
+  },
+  "heldout": {
+   "tasks": 12,
+   "solved": {
+    "text/transcript": "10/36",
+    "full/transcript": "15/36",
+    "map-only/transcript": "11/36",
+    "actions-only/transcript": "15/36"
+   },
+   "gateC": {
+    "tasks": 12,
+    "costRatio": 0.34076667859675425,
+    "costRatioCi": [
+     0.11566267968734179,
+     0.7940704637166036
+    ],
+    "successDiffPoints": 13.88888888888889,
+    "successLowerBoundPoints": -5.555555555555558,
+    "medianWallRatio": 0.4862701320308466,
+    "verdict": "inconclusive"
+   }
+  }
+ },
+ "note": "pilot: tasks written by the same author as the harness; cost is a hypothetical hosted price on local tokens",
+ "table": [
+  {
+   "arm": "text",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 10,
+   "hypotheticalCostPerSolvedUsd": 0.003619,
+   "meanSteps": 9.14,
+   "meanRejected": 0.19,
+   "meanInputTokens": 8868,
+   "meanNewInputTokens": 1598,
+   "meanOutputTokens": 1240,
+   "meanWallSeconds": 26.7
+  },
+  {
+   "arm": "full",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 15,
+   "hypotheticalCostPerSolvedUsd": 0.001233,
+   "meanSteps": 7.53,
+   "meanRejected": 0,
+   "meanInputTokens": 6975,
+   "meanNewInputTokens": 1220,
+   "meanOutputTokens": 523,
+   "meanWallSeconds": 12.4
+  },
+  {
+   "arm": "map-only",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 11,
+   "hypotheticalCostPerSolvedUsd": 0.00402,
+   "meanSteps": 8.5,
+   "meanRejected": 0.06,
+   "meanInputTokens": 9895,
+   "meanNewInputTokens": 1973,
+   "meanOutputTokens": 1514,
+   "meanWallSeconds": 33.5
+  },
+  {
+   "arm": "actions-only",
+   "history": "transcript",
+   "runs": 36,
+   "solved": 15,
+   "hypotheticalCostPerSolvedUsd": 0.00147,
+   "meanSteps": 7.47,
+   "meanRejected": 0,
+   "meanInputTokens": 6524,
+   "meanNewInputTokens": 1256,
+   "meanOutputTokens": 680,
+   "meanWallSeconds": 15.4
+  }
+ ],
+ "gateC": {
+  "tasks": 12,
+  "costRatio": 0.34076667859675425,
+  "costRatioCi": [
+   0.11566267968734179,
+   0.7940704637166036
+  ],
+  "successDiffPoints": 13.88888888888889,
+  "successLowerBoundPoints": -5.555555555555558,
+  "medianWallRatio": 0.4862701320308466,
+  "verdict": "inconclusive"
+ },
+ "solvedByTask": {
+  "v3-cart-quantity": {
+   "text/transcript": 3,
+   "full/transcript": 3,
+   "map-only/transcript": 2,
+   "actions-only/transcript": 0
+  },
+  "v3-clamp-volume": {
+   "text/transcript": 0,
+   "full/transcript": 3,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 3
+  },
+  "v3-config-timeout": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0
+  },
+  "v3-event-unsubscribe": {
+   "text/transcript": 0,
+   "full/transcript": 3,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0
+  },
+  "v3-extract-money": {
+   "text/transcript": 2,
+   "full/transcript": 1,
+   "map-only/transcript": 2,
+   "actions-only/transcript": 0
+  },
+  "v3-lru-limit": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 1,
+   "actions-only/transcript": 3
+  },
+  "v3-rename-function": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 3
+  },
+  "v3-status-done": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0
+  },
+  "v3-tsx-avatar-size": {
+   "text/transcript": 3,
+   "full/transcript": 2,
+   "map-only/transcript": 3,
+   "actions-only/transcript": 0
+  },
+  "v3-tsx-empty-list": {
+   "text/transcript": 0,
+   "full/transcript": 0,
+   "map-only/transcript": 2,
+   "actions-only/transcript": 3
+  },
+  "v3-validate-signup": {
+   "text/transcript": 1,
+   "full/transcript": 0,
+   "map-only/transcript": 0,
+   "actions-only/transcript": 0
+  },
+  "v3-word-count": {
+   "text/transcript": 1,
+   "full/transcript": 3,
+   "map-only/transcript": 1,
+   "actions-only/transcript": 3
+  }
+ },
+ "e1": {
+  "full": null,
+  "text": null
+ }
+}

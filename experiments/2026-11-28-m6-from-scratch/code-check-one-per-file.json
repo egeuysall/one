@@ -1,0 +1,64 @@
+{
+ "weights": "ckpt/base/weights.bin",
+ "headers": {
+  "prompts": 18,
+  "parses": 7,
+  "parsesWithNonEmptyBody": 7
+ },
+ "tiny": {
+  "passed": 0,
+  "of": 10,
+  "cases": [
+   {
+    "name": "add",
+    "passed": false,
+    "code": "export function add(a: number, b: number): number {\n    return (a - b) < 0xd;\n}"
+   },
+   {
+    "name": "isEven",
+    "passed": false,
+    "code": "/** True when n is even. */\nexport function isEven(n: number): boolean {\n    return (n === 0 || n === 0) && n < 0;\n}"
+   },
+   {
+    "name": "max",
+    "passed": false,
+    "code": "/** Returns the larger of a and b. */\nexport function max(a: number, b: number): number {\n    return b;\n}"
+   },
+   {
+    "name": "reverse",
+    "passed": false,
+    "code": "/** Returns the string reversed. */\nexport function reverse(text: string): string {\n    return text.replace(/\\s+/g, ' ') || '';\n}"
+   },
+   {
+    "name": "sum",
+    "passed": false,
+    "code": "/** Adds all numbers in the array. */\nexport function sum(values: number[]): number {\n    return values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce((n) => n + values.reduce"
+   },
+   {
+    "name": "last",
+    "passed": false,
+    "code": "/** Returns the last element, or undefined. */\nexport function last<T>(items: T[]): T | undefined {\n  return (\n    <>\n      <T>(\n        <>\n          <T>(\n            <>\n              <T>(\n                <>\n                  <T>(\n                    <T>(\n                      <T>(\n                        <T>(\n                        <T>(\n                        <T>(\n                        <T>(\n"
+   },
+   {
+    "name": "isString",
+    "passed": false,
+    "code": "export function isString(value: unknown): value is string {\n    return (value === '') || value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') && value === '') &"
+   },
+   {
+    "name": "capitalize",
+    "passed": false,
+    "code": "/** Upper-cases the first character. */\nexport function capitalize(text: string): string {\n    return text.replace(/\\s+/g, ' ') || ''\n}"
+   },
+   {
+    "name": "clamp",
+    "passed": false,
+    "code": "/** Limits value to the range [min, max]. */\nexport function clamp(value: number, min: number, max: number): number {\n    return value < 0x7e9b32(value) ? value : value;\n}"
+   },
+   {
+    "name": "unique",
+    "passed": false,
+    "code": "/** Removes duplicates, keeping the first occurrence. */\nexport function unique<T>(items: T[]): T[] {\n  return (\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'string' &&\n    typeof items === 'st"
+   }
+  ]
+ }
+}

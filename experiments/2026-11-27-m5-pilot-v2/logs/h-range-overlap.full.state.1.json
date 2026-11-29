@@ -1,0 +1,49 @@
+{
+ "log": [
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"open\",\"target\":\"@1\"}\n]}",
+   "observation": "@1 (time/range.ts)\nexport type Range = { start: number; end: number };\n\n/** Ranges are half open: [start, end). */\nexport function overlaps(a: Range, b: Range): boolean {\n  return a.start <= b.end && b.start <= a.end;\n}\n\nparts:\n  @2 TypeAliasDeclaration Range: export type Range = { start: number; end: number };\n  @4 PropertySignature start: start: number;\n  @5 PropertySignature end: end: number\n  @3 FunctionDeclaration overlaps: export function overlaps(a: Range, b: Range): boolean {\n  @6 Parameter: a: Range\n  @7 Parameter: b: Range\n  @8 Block: {"
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@3\",\"code\":\"/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  return a.start < b.end && b.start < a.end;\\n}\"}]}",
+   "observation": "applied: time/range.ts"
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export type Range = { start: number; end: number };\\n\\n/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]\n}",
+   "observation": "applied: time/range.ts"
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export type Range = { start: number; end: number };\\n\\n/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]}",
+   "observation": "applied: time/range.ts"
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export type Range = { start: number; end: number };\\n\\n/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]}",
+   "observation": "applied: time/range.ts"
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@30\",\"code\":\"export function overlaps(a: Range, b: Range): boolean {  // Overlap occurs if the start of one range is before the end of the other, // AND the start of the other range is before the end of the first. // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap. return a.start < b.end && b.start < a.end; }\"}\n]\n}",
+   "observation": "error syntax (action 1): time/range.ts: '}' expected.\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@30\",\"code\":\"export function overlaps(a: Range, b: Range): boolean {\"},\n  {\"do\":\"replace\",\"target\":\"@33\",\"code\":\"  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]}",
+   "observation": "error deadHandle @33 (action 2): deadHandle: @33\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[{\"do\":\"replace\",\"target\":\"@30\",\"code\":\"export function overlaps(a: Range, b: Range): boolean {\"},{\"do\":\"replace\",\"target\":\"@33\",\"code\":\"  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first. \\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap. \\n  return a.start < b.end && b.start < a.end;\"}]}",
+   "observation": "error deadHandle @33 (action 2): deadHandle: @33\nNothing was changed."
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export type Range = { start: number; end: number };\\n\\n/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]}",
+   "observation": "applied: time/range.ts"
+  },
+  {
+   "reply": "{\"commands\":[\n  {\"do\":\"replace\",\"target\":\"@1\",\"code\":\"export type Range = { start: number; end: number };\\n\\n/** Ranges are half open: [start, end). */\\nexport function overlaps(a: Range, b: Range): boolean {\\n  // Overlap occurs if the start of one range is before the end of the other, \\n  // AND the start of the other range is before the end of the first.\\n  // Since ranges are [start, end), touching ranges like [0, 1) and [1, 2) do not overlap.\\n  return a.start < b.end && b.start < a.end;\\n}\"}\n]}",
+   "observation": "applied: time/range.ts"
+  }
+ ],
+ "grade": {
+  "passed": false,
+  "testsRan": 1,
+  "output": "bun test v1.3.14 (0d9b296a)\n\nhidden/hidden.test.ts:\n1 | import { expect, test } from \"bun:test\";\n2 | import { overlaps } from \"../time/range\";\n3 | test(\"half open\", () => {\n4 |   const r = (start: number, end: number) => ({ start, end });\n5 |   expect([overlaps(r(0, 5), r(5, 9)), overlaps(r(0, 5), r(4, 9)), overlaps(r(2, 2), r(0, 9)), overlaps(r(0, 9), r(3, 4))]).toEqual([false, true, false, true]);\n                                                                                                                               ^\nerror: expect(received).toEqual(expected)\n\n  [\n    false,\n    true,\n-   false,\n+   true,\n    true,\n  ]\n\n- Expected  - 1\n+ Received  + 1\n\n      at <anonymous> (/work/hidden/hidden.test.ts:5:124)\n(fail) half open [0.32ms]\n\n 0 pass\n 1 fail\n 1 expect() calls\nRan 1 test across 1 file. [6.00ms]\n"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "model": "gemma4:latest",
+ "tasks": 6,
+ "note": "pilot: dev tasks written by the same author as the harness; cost is a hypothetical hosted price on local tokens",
+ "table": [
+  {
+   "arm": "text",
+   "history": "transcript",
+   "runs": 18,
+   "solved": 0,
+   "hypotheticalCostPerSolvedUsd": null,
+   "meanSteps": 10,
+   "meanRejected": 6.83,
+   "meanInputTokens": 7278,
+   "meanNewInputTokens": 1171,
+   "meanOutputTokens": 829,
+   "meanWallSeconds": 16.7
+  },
+  {
+   "arm": "full",
+   "history": "transcript",
+   "runs": 18,
+   "solved": 3,
+   "hypotheticalCostPerSolvedUsd": 0.004066,
+   "meanSteps": 8.33,
+   "meanRejected": 4.89,
+   "meanInputTokens": 8557,
+   "meanNewInputTokens": 1366,
+   "meanOutputTokens": 752,
+   "meanWallSeconds": 15.5
+  },
+  {
+   "arm": "map-only",
+   "history": "transcript",
+   "runs": 18,
+   "solved": 0,
+   "hypotheticalCostPerSolvedUsd": null,
+   "meanSteps": 9.5,
+   "meanRejected": 6,
+   "meanInputTokens": 8199,
+   "meanNewInputTokens": 1327,
+   "meanOutputTokens": 891,
+   "meanWallSeconds": 18.2
+  },
+  {
+   "arm": "actions-only",
+   "history": "transcript",
+   "runs": 18,
+   "solved": 0,
+   "hypotheticalCostPerSolvedUsd": null,
+   "meanSteps": 9,
+   "meanRejected": 5.61,
+   "meanInputTokens": 8188,
+   "meanNewInputTokens": 1261,
+   "meanOutputTokens": 612,
+   "meanWallSeconds": 13.2
+  },
+  {
+   "arm": "full",
+   "history": "state",
+   "runs": 18,
+   "solved": 3,
+   "hypotheticalCostPerSolvedUsd": 0.005024,
+   "meanSteps": 8.5,
+   "meanRejected": 5.72,
+   "meanInputTokens": 6477,
+   "meanNewInputTokens": 1978,
+   "meanOutputTokens": 878,
+   "meanWallSeconds": 19
+  },
+  {
+   "arm": "text",
+   "history": "state",
+   "runs": 18,
+   "solved": 1,
+   "hypotheticalCostPerSolvedUsd": 0.010324,
+   "meanSteps": 9.67,
+   "meanRejected": 7.78,
+   "meanInputTokens": 4424,
+   "meanNewInputTokens": 1135,
+   "meanOutputTokens": 656,
+   "meanWallSeconds": 14.4
+  }
+ ],
+ "gateC": {
+  "tasks": 6,
+  "costRatio": null,
+  "costRatioCi": [
+   null,
+   null
+  ],
+  "successDiffPoints": 16.666666666666664,
+  "successLowerBoundPoints": 0,
+  "medianWallRatio": 0.8276893755905241,
+  "verdict": "inconclusive"
+ },
+ "e1": {
+  "full": {
+   "successTranscript": 0.16666666666666666,
+   "successState": 0.16666666666666666,
+   "stepsTranscript": 8.333333333333334,
+   "stepsState": 8.5,
+   "verdict": "not killed"
+  },
+  "text": {
+   "successTranscript": 0,
+   "successState": 0.05555555555555555,
+   "stepsTranscript": 10,
+   "stepsState": 9.666666666666666,
+   "verdict": "not killed"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "weights": "ckpt/repair/weights.bin",
+ "bugs": 185,
+ "validCommand": 154,
+ "exactFix": 129,
+ "baselineFlipFirst": 59,
+ "baselineRandomPlace": 62
+}

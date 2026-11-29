@@ -1,0 +1,727 @@
+{
+ "chosen20": {
+  "changes": 100,
+  "reproduced": 98,
+  "tokens": {
+   "actions": 11492,
+   "searchReplace": 14683,
+   "searchReplaceWithSameOps": 12397
+  },
+  "savingVsSearchReplace": 0.2173,
+  "savingVsSearchReplaceWithSameOps": 0.073,
+  "verbs": {
+   "insert": 15,
+   "delete": 16,
+   "sub": 130,
+   "cut": 90,
+   "replace": 7
+  },
+  "failures": [
+   "76d5589e9b:src/middleware/cors/index.ts: no candidate combination reproduced the file",
+   "b20d4225c9:src/utils/body.ts: no candidate combination reproduced the file"
+  ],
+  "bar": "below the Gate B bar"
+ },
+ "perChange": [
+  {
+   "id": "859e2c2bd0:runtime-tests/bun/index.test.tsx",
+   "ok": true,
+   "sr": 73,
+   "sr2": 63,
+   "actions": 35
+  },
+  {
+   "id": "a194628797:src/router/linear-router/router.ts",
+   "ok": true,
+   "sr": 116,
+   "sr2": 116,
+   "actions": 112
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/jwt/jwt.ts",
+   "ok": true,
+   "sr": 59,
+   "sr2": 50,
+   "actions": 36
+  },
+  {
+   "id": "859e2c2bd0:build/remove-private-fields.ts",
+   "ok": true,
+   "sr": 52,
+   "sr2": 51,
+   "actions": 25
+  },
+  {
+   "id": "8a103aa59b:src/router/reg-exp-router/trie.ts",
+   "ok": true,
+   "sr": 164,
+   "sr2": 155,
+   "actions": 153
+  },
+  {
+   "id": "64d4cd2234:adapters/lambda-edge/src/handler.ts",
+   "ok": true,
+   "sr": 62,
+   "sr2": 61,
+   "actions": 44
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/jwk/jwk.ts",
+   "ok": true,
+   "sr": 59,
+   "sr2": 51,
+   "actions": 36
+  },
+  {
+   "id": "5fc8aadf7a:src/context.ts",
+   "ok": true,
+   "sr": 35,
+   "sr2": 35,
+   "actions": 29
+  },
+  {
+   "id": "fd7a3305af:src/utils/cookie.ts",
+   "ok": true,
+   "sr": 25,
+   "sr2": 23,
+   "actions": 13
+  },
+  {
+   "id": "76d5589e9b:src/middleware/cors/index.ts",
+   "ok": false,
+   "sr": 67,
+   "sr2": 61,
+   "actions": 0
+  },
+  {
+   "id": "3362244401:src/helper/testing/index.ts",
+   "ok": true,
+   "sr": 34,
+   "sr2": 34,
+   "actions": 28
+  },
+  {
+   "id": "0809e48947:src/middleware/serve-static/index.test.ts",
+   "ok": true,
+   "sr": 107,
+   "sr2": 84,
+   "actions": 54
+  },
+  {
+   "id": "cd31bc196e:src/utils/stream.ts",
+   "ok": true,
+   "sr": 52,
+   "sr2": 52,
+   "actions": 51
+  },
+  {
+   "id": "28e7498e88:src/middleware/timing/timing.ts",
+   "ok": true,
+   "sr": 105,
+   "sr2": 105,
+   "actions": 101
+  },
+  {
+   "id": "1e1207cabf:src/middleware/serve-static/index.test.ts",
+   "ok": true,
+   "sr": 28,
+   "sr2": 28,
+   "actions": 9
+  },
+  {
+   "id": "a48c8bf248:src/middleware/cache/index.ts",
+   "ok": true,
+   "sr": 81,
+   "sr2": 81,
+   "actions": 74
+  },
+  {
+   "id": "90d02fb164:src/context.ts",
+   "ok": true,
+   "sr": 35,
+   "sr2": 31,
+   "actions": 29
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/trailing-slash/index.test.ts",
+   "ok": true,
+   "sr": 45,
+   "sr2": 45,
+   "actions": 26
+  },
+  {
+   "id": "e9c01079a9:src/hono-base.ts",
+   "ok": true,
+   "sr": 421,
+   "sr2": 372,
+   "actions": 383
+  },
+  {
+   "id": "329b6f4686:src/client/client.ts",
+   "ok": true,
+   "sr": 19,
+   "sr2": 17,
+   "actions": 10
+  },
+  {
+   "id": "6d73a74f97:src/request.ts",
+   "ok": true,
+   "sr": 50,
+   "sr2": 44,
+   "actions": 47
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/jwt/index.test.ts",
+   "ok": true,
+   "sr": 65,
+   "sr2": 64,
+   "actions": 58
+  },
+  {
+   "id": "dea44c8880:src/jsx/dom/components.ts",
+   "ok": true,
+   "sr": 66,
+   "sr2": 66,
+   "actions": 54
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/logger/index.test.ts",
+   "ok": true,
+   "sr": 42,
+   "sr2": 41,
+   "actions": 26
+  },
+  {
+   "id": "57ba76a2a4:src/helper/websocket/index.test.ts",
+   "ok": true,
+   "sr": 21,
+   "sr2": 19,
+   "actions": 9
+  },
+  {
+   "id": "c91ec9b60d:src/utils/ipaddr.ts",
+   "ok": true,
+   "sr": 175,
+   "sr2": 115,
+   "actions": 104
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/basic-auth/index.test.ts",
+   "ok": true,
+   "sr": 43,
+   "sr2": 43,
+   "actions": 27
+  },
+  {
+   "id": "2b8ed402cd:src/jsx/context.ts",
+   "ok": true,
+   "sr": 184,
+   "sr2": 154,
+   "actions": 155
+  },
+  {
+   "id": "3a67f7f399:src/helper/ssg/ssg.ts",
+   "ok": true,
+   "sr": 47,
+   "sr2": 47,
+   "actions": 36
+  },
+  {
+   "id": "e77c7c8eb9:src/helper/route/index.ts",
+   "ok": true,
+   "sr": 96,
+   "sr2": 91,
+   "actions": 75
+  },
+  {
+   "id": "e59db594fb:src/middleware/cache/index.test.ts",
+   "ok": true,
+   "sr": 1436,
+   "sr2": 1436,
+   "actions": 1424
+  },
+  {
+   "id": "859e2c2bd0:runtime-tests/deno/hono.test.ts",
+   "ok": true,
+   "sr": 21,
+   "sr2": 21,
+   "actions": 15
+  },
+  {
+   "id": "2159deb4bd:src/middleware/etag/index.ts",
+   "ok": true,
+   "sr": 25,
+   "sr2": 24,
+   "actions": 15
+  },
+  {
+   "id": "e50df01453:src/adapter/lambda-edge/handler.ts",
+   "ok": true,
+   "sr": 55,
+   "sr2": 48,
+   "actions": 38
+  },
+  {
+   "id": "3fbbd96ace:src/context.ts",
+   "ok": true,
+   "sr": 35,
+   "sr2": 35,
+   "actions": 30
+  },
+  {
+   "id": "f82aba8e8e:src/jsx/dom/css.ts",
+   "ok": true,
+   "sr": 299,
+   "sr2": 282,
+   "actions": 270
+  },
+  {
+   "id": "8a0b18fd9b:src/router/reg-exp-router/router.ts",
+   "ok": true,
+   "sr": 1700,
+   "sr2": 846,
+   "actions": 878
+  },
+  {
+   "id": "6cbe361b7a:src/jsx/jsx-runtime.ts",
+   "ok": true,
+   "sr": 485,
+   "sr2": 262,
+   "actions": 256
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/cache/index.test.ts",
+   "ok": true,
+   "sr": 40,
+   "sr2": 40,
+   "actions": 18
+  },
+  {
+   "id": "c85aead088:src/request.ts",
+   "ok": true,
+   "sr": 17,
+   "sr2": 17,
+   "actions": 10
+  },
+  {
+   "id": "c831020fb1:src/utils/ipaddr.ts",
+   "ok": true,
+   "sr": 1726,
+   "sr2": 1674,
+   "actions": 1668
+  },
+  {
+   "id": "b93a2547a3:src/adapter/aws-lambda/handler.test.ts",
+   "ok": true,
+   "sr": 78,
+   "sr2": 78,
+   "actions": 66
+  },
+  {
+   "id": "8dcd52b92b:src/types.ts",
+   "ok": true,
+   "sr": 72,
+   "sr2": 72,
+   "actions": 69
+  },
+  {
+   "id": "8a103aa59b:src/router/reg-exp-router/prepared-router.test.ts",
+   "ok": true,
+   "sr": 31,
+   "sr2": 25,
+   "actions": 14
+  },
+  {
+   "id": "859e2c2bd0:build/build.ts",
+   "ok": true,
+   "sr": 42,
+   "sr2": 37,
+   "actions": 31
+  },
+  {
+   "id": "64d4cd2234:src/adapter/lambda-edge/handler.ts",
+   "ok": true,
+   "sr": 63,
+   "sr2": 62,
+   "actions": 44
+  },
+  {
+   "id": "354836132e:src/jsx/dom/intrinsic-element/components.ts",
+   "ok": true,
+   "sr": 132,
+   "sr2": 114,
+   "actions": 114
+  },
+  {
+   "id": "a1e4ac7d46:src/middleware/cors/index.ts",
+   "ok": true,
+   "sr": 293,
+   "sr2": 275,
+   "actions": 291
+  },
+  {
+   "id": "95431d13f8:src/middleware/compress/index.ts",
+   "ok": true,
+   "sr": 96,
+   "sr2": 87,
+   "actions": 83
+  },
+  {
+   "id": "9c28d724c5:src/middleware/cache/index.ts",
+   "ok": true,
+   "sr": 22,
+   "sr2": 19,
+   "actions": 11
+  },
+  {
+   "id": "b20d4225c9:src/utils/body.ts",
+   "ok": false,
+   "sr": 213,
+   "sr2": 204,
+   "actions": 0
+  },
+  {
+   "id": "859e2c2bd0:src/jsx/dom/hooks/index.test.tsx",
+   "ok": true,
+   "sr": 50,
+   "sr2": 50,
+   "actions": 29
+  },
+  {
+   "id": "53b66aeac5:src/adapter/lambda-edge/handler.ts",
+   "ok": true,
+   "sr": 48,
+   "sr2": 48,
+   "actions": 42
+  },
+  {
+   "id": "c84c5d2d46:src/index.ts",
+   "ok": true,
+   "sr": 26,
+   "sr2": 26,
+   "actions": 26
+  },
+  {
+   "id": "645ddd6e6c:runtime-tests/workerd/index.ts",
+   "ok": true,
+   "sr": 75,
+   "sr2": 39,
+   "actions": 35
+  },
+  {
+   "id": "de310ac063:src/adapter/lambda-edge/handler.test.ts",
+   "ok": true,
+   "sr": 432,
+   "sr2": 308,
+   "actions": 306
+  },
+  {
+   "id": "64c613ab0f:src/validator/validator.test.ts",
+   "ok": true,
+   "sr": 107,
+   "sr2": 96,
+   "actions": 90
+  },
+  {
+   "id": "4b44abe1b5:src/router/reg-exp-router/trie.ts",
+   "ok": true,
+   "sr": 44,
+   "sr2": 44,
+   "actions": 30
+  },
+  {
+   "id": "f6aa913c3f:src/middleware/etag/index.test.ts",
+   "ok": true,
+   "sr": 229,
+   "sr2": 216,
+   "actions": 212
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/bearer-auth/index.ts",
+   "ok": true,
+   "sr": 31,
+   "sr2": 27,
+   "actions": 18
+  },
+  {
+   "id": "018277e24d:src/router/common.case.test.ts",
+   "ok": true,
+   "sr": 62,
+   "sr2": 62,
+   "actions": 6
+  },
+  {
+   "id": "859e2c2bd0:perf-measures/bundle-check/scripts/check-bundle-size.ts",
+   "ok": true,
+   "sr": 47,
+   "sr2": 47,
+   "actions": 26
+  },
+  {
+   "id": "ed1d5f7213:src/middleware/basic-auth/index.ts",
+   "ok": true,
+   "sr": 27,
+   "sr2": 25,
+   "actions": 18
+  },
+  {
+   "id": "3bb9a0e3a7:src/helper/websocket/index.ts",
+   "ok": true,
+   "sr": 21,
+   "sr2": 18,
+   "actions": 9
+  },
+  {
+   "id": "5ad469a888:src/middleware/pretty-json/index.ts",
+   "ok": true,
+   "sr": 91,
+   "sr2": 91,
+   "actions": 85
+  },
+  {
+   "id": "bfba97ca7e:src/jsx/base.ts",
+   "ok": true,
+   "sr": 36,
+   "sr2": 36,
+   "actions": 31
+  },
+  {
+   "id": "d867b9deb6:src/helper/streaming/stream.ts",
+   "ok": true,
+   "sr": 23,
+   "sr2": 23,
+   "actions": 9
+  },
+  {
+   "id": "859e2c2bd0:src/jsx/index.test.tsx",
+   "ok": true,
+   "sr": 172,
+   "sr2": 153,
+   "actions": 177
+  },
+  {
+   "id": "50b8788cf5:src/client/client.ts",
+   "ok": true,
+   "sr": 95,
+   "sr2": 95,
+   "actions": 95
+  },
+  {
+   "id": "5463db2735:src/middleware/jwt/jwt.ts",
+   "ok": true,
+   "sr": 34,
+   "sr2": 32,
+   "actions": 21
+  },
+  {
+   "id": "fa5f9bfcc2:src/adapter/lambda-edge/handler.ts",
+   "ok": true,
+   "sr": 105,
+   "sr2": 105,
+   "actions": 86
+  },
+  {
+   "id": "dcabbece34:src/hono-base.ts",
+   "ok": true,
+   "sr": 94,
+   "sr2": 89,
+   "actions": 85
+  },
+  {
+   "id": "43379d93e2:src/jsx/base.ts",
+   "ok": true,
+   "sr": 38,
+   "sr2": 35,
+   "actions": 22
+  },
+  {
+   "id": "859e2c2bd0:src/adapter/lambda-edge/handler.ts",
+   "ok": true,
+   "sr": 22,
+   "sr2": 22,
+   "actions": 16
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/combine/index.test.ts",
+   "ok": true,
+   "sr": 53,
+   "sr2": 47,
+   "actions": 22
+  },
+  {
+   "id": "3098a3ab23:src/utils/url.ts",
+   "ok": true,
+   "sr": 97,
+   "sr2": 90,
+   "actions": 74
+  },
+  {
+   "id": "bf16471913:src/middleware/csrf/index.ts",
+   "ok": true,
+   "sr": 60,
+   "sr2": 55,
+   "actions": 51
+  },
+  {
+   "id": "8dcd52b92b:src/router/reg-exp-router/trie.ts",
+   "ok": true,
+   "sr": 17,
+   "sr2": 16,
+   "actions": 8
+  },
+  {
+   "id": "fa2c74fe5c:src/adapter/aws-lambda/handler.ts",
+   "ok": true,
+   "sr": 134,
+   "sr2": 131,
+   "actions": 119
+  },
+  {
+   "id": "edd138ee30:src/request.ts",
+   "ok": true,
+   "sr": 158,
+   "sr2": 155,
+   "actions": 149
+  },
+  {
+   "id": "82b321b5b0:src/utils/body.ts",
+   "ok": true,
+   "sr": 185,
+   "sr2": 151,
+   "actions": 136
+  },
+  {
+   "id": "859e2c2bd0:src/helper/streaming/text.test.ts",
+   "ok": true,
+   "sr": 39,
+   "sr2": 39,
+   "actions": 24
+  },
+  {
+   "id": "859e2c2bd0:src/jsx/children.test.ts",
+   "ok": true,
+   "sr": 38,
+   "sr2": 38,
+   "actions": 24
+  },
+  {
+   "id": "be85106d45:src/helper/ssg/ssg.ts",
+   "ok": true,
+   "sr": 29,
+   "sr2": 29,
+   "actions": 14
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/pretty-json/index.test.ts",
+   "ok": true,
+   "sr": 44,
+   "sr2": 44,
+   "actions": 27
+  },
+  {
+   "id": "c409d855d9:src/request.ts",
+   "ok": true,
+   "sr": 99,
+   "sr2": 69,
+   "actions": 58
+  },
+  {
+   "id": "6e8fbe1866:src/jsx/base.ts",
+   "ok": true,
+   "sr": 96,
+   "sr2": 68,
+   "actions": 50
+  },
+  {
+   "id": "859e2c2bd0:src/middleware/jsx-renderer/index.test.tsx",
+   "ok": true,
+   "sr": 54,
+   "sr2": 54,
+   "actions": 23
+  },
+  {
+   "id": "8a0b18fd9b:src/router/reg-exp-router/node.ts",
+   "ok": true,
+   "sr": 1240,
+   "sr2": 925,
+   "actions": 922
+  },
+  {
+   "id": "be1f7498fe:src/jsx/base.ts",
+   "ok": true,
+   "sr": 116,
+   "sr2": 111,
+   "actions": 97
+  },
+  {
+   "id": "fb48e2b295:adapters/bun/src/websocket.ts",
+   "ok": true,
+   "sr": 317,
+   "sr2": 290,
+   "actions": 268
+  },
+  {
+   "id": "f0b094db84:src/middleware/cors/index.ts",
+   "ok": true,
+   "sr": 101,
+   "sr2": 47,
+   "actions": 44
+  },
+  {
+   "id": "4b44abe1b5:src/router/trie-router/node.ts",
+   "ok": true,
+   "sr": 77,
+   "sr2": 69,
+   "actions": 68
+  },
+  {
+   "id": "d88fab3724:src/validator/validator.ts",
+   "ok": true,
+   "sr": 39,
+   "sr2": 30,
+   "actions": 25
+  },
+  {
+   "id": "e7b38ee42b:src/helper/route/index.ts",
+   "ok": true,
+   "sr": 308,
+   "sr2": 220,
+   "actions": 224
+  },
+  {
+   "id": "c85aead088:src/utils/url.ts",
+   "ok": true,
+   "sr": 18,
+   "sr2": 18,
+   "actions": 10
+  },
+  {
+   "id": "859e2c2bd0:src/helper/cookie/index.test.ts",
+   "ok": true,
+   "sr": 42,
+   "sr2": 42,
+   "actions": 26
+  },
+  {
+   "id": "9c28d724c5:src/utils/url.test.ts",
+   "ok": true,
+   "sr": 296,
+   "sr2": 296,
+   "actions": 299
+  },
+  {
+   "id": "7ae7cbae5d:src/adapter/aws-lambda/handler.ts",
+   "ok": true,
+   "sr": 68,
+   "sr2": 68,
+   "actions": 63
+  },
+  {
+   "id": "241ae4c72b:src/utils/cookie.ts",
+   "ok": true,
+   "sr": 20,
+   "sr2": 16,
+   "actions": 9
+  }
+ ]
+}
