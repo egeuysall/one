@@ -1,0 +1,6 @@
+node_modules/
+runs/
+.work/
+.env*
+!.env.example
+*.tsbuildinfo

@@ -1,0 +1,31 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "bun test ./packages",
+    "typecheck": "tsc -p tsconfig.json",
+    "b0": "bun scripts/b0.ts",
+    "trace": "bun packages/trace/src/cli.ts",
+    "replay": "bun scripts/m4-select.ts && bun scripts/replay.ts",
+    "tasks:verify": "bun scripts/verify-tasks.ts",
+    "eval": "bun scripts/eval.ts",
+    "b2": "bun scripts/b2.ts"
+  },
+  "devDependencies": {
+    "@repo/actions": "workspace:*",
+    "@repo/config": "workspace:*",
+    "@repo/eval": "workspace:*",
+    "@repo/harness": "workspace:*",
+    "@repo/map": "workspace:*",
+    "@repo/pointers": "workspace:*",
+    "@repo/schema": "workspace:*",
+    "@repo/ts": "workspace:*",
+    "@types/bun": "1.4.5",
+    "fast-check": "4.11.0",
+    "gpt-tokenizer": "4.1.2",
+    "prettier": "3.6.2",
+    "typescript": "6.0.3"
+  }
+}
