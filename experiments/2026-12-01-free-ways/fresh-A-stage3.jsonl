@@ -1,0 +1,24 @@
+{"id":"reverseWords","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":4,"code":"export function reverseWords(sentence: string): string {\n  return sentence.split(' ').reverse().join(' ');\n}"}
+{"id":"countLetters","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":41,"code":null}
+{"id":"lowerFirst","agentReturned":true,"agentCorrect":true,"tried":780,"seconds":26,"code":"export function lowerFirst(word: string): string {\n  return word.toLowerCase().charAt(0).toLowerCase() + word.slice(1);\n}"}
+{"id":"rangeOf","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":35,"code":null}
+{"id":"withoutNegatives","agentReturned":true,"agentCorrect":true,"tried":80,"seconds":3,"code":"export function withoutNegatives(numbers: number[]): number[] {\n  return numbers.filter((n) => n >= 0);\n}"}
+{"id":"sumOfEvens","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":38,"code":null}
+{"id":"padNumber","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function padNumber(n: number): string {\n  return String(n).padStart(2, '0');\n}"}
+{"id":"isDivisibleByThree","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function isDivisibleByThree(n: number): boolean {\n  return n % 3 === 0;\n}"}
+{"id":"startsWithCapital","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":3,"code":"export function startsWithCapital(text: string): boolean {\n    return /^[A-Z]/.test(text);\n}"}
+{"id":"countFields","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":34,"code":null}
+{"id":"lastWord","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":3,"code":"export function lastWord(sentence: string): string {\n  const words = sentence.split(' ');\n  return words[words.length - 1];\n}"}
+{"id":"allPositive","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":5,"code":"export function allPositive(numbers: number[]): boolean {\n  return numbers.every((value) => value > 0)\n}"}
+{"id":"hasDuplicates","agentReturned":true,"agentCorrect":true,"tried":220,"seconds":7,"code":"export function hasDuplicates(numbers: number[]): boolean {\n  return new Set<number>(numbers).size !== numbers.length;\n}"}
+{"id":"sumPositive","agentReturned":true,"agentCorrect":true,"tried":600,"seconds":23,"code":"export function sumPositive(numbers: number[]): number {\n    if (numbers.length === 0) return 0;\n\n    let sumPositive = 0;\n\n    for (let i = 0; i < numbers.length; i++) {\n        if (numbers[i] > 0) sumPositive += numbers[i];\n    }\n\n    return sumPositive;\n}"}
+{"id":"percentOf","agentReturned":true,"agentCorrect":true,"tried":320,"seconds":11,"code":"export function percentOf(part: number, whole: number): number {\n  if (whole === 0) return 0\n  return part / (whole / 100)\n}"}
+{"id":"fahrenheitOf","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":29,"code":null}
+{"id":"formatTime","agentReturned":true,"agentCorrect":true,"tried":140,"seconds":5,"code":"export function formatTime(hours: number, minutes: number): string {\n  return `${hours.toString().padStart(2, \"0\")}:${minutes.toString().padStart(2, \"0\")}`;\n}"}
+{"id":"keepLongWords","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":41,"code":null}
+{"id":"sortNumbers","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function sortNumbers(numbers: number[]): number[] {\n  return numbers.sort((a, b) => a - b);\n}"}
+{"id":"countTrue","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function countTrue(flags: boolean[]): number {\n  return flags.filter(f => f).length;\n}"}
+{"id":"ageGroup","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":31,"code":null}
+{"id":"totalPrice","agentReturned":true,"agentCorrect":true,"tried":620,"seconds":21,"code":"export function totalPrice(items: { price: number; count: number }[]): number {\n  return items.reduce((sum, item) => sum + Math.floor(item.price * item.count), 0)\n}"}
+{"id":"adultNames","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":38,"code":null}
+{"id":"joinWithAnd","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":4,"code":"export function joinWithAnd(words: string[]): string {\n  return words.join(\" and \")\n}"}

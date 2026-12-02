@@ -1,0 +1,24 @@
+{"id":"reverseText","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":4,"code":"export function reverseText(text: string): string {\n  if (!text) return text;\n  return text.split(\"\").reverse().join(\"\");\n}"}
+{"id":"countWords2","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":7,"code":null}
+{"id":"capitalize","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function capitalize(word: string): string {\n  return word.charAt(0).toUpperCase() + word.slice(1);\n}"}
+{"id":"countVowels","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":8,"code":null}
+{"id":"joinWithDash","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":2,"code":"export function joinWithDash(words: string[]): string {\n  return words.join('-');\n}"}
+{"id":"maxOf","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":10,"code":null}
+{"id":"onlyOdds","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":8,"code":null}
+{"id":"sumSquares","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":7,"code":null}
+{"id":"wordLengths","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function wordLengths(words: string[]): number[] {\n  return words.map((word) => word.length);\n}"}
+{"id":"removeSpaces","agentReturned":true,"agentCorrect":true,"tried":40,"seconds":1,"code":"export function removeSpaces(text: string): string {\n  return text.replace(/\\s+/g, '')\n}"}
+{"id":"clampNumber","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function clampNumber(value: number, min: number, max: number): number {\n  return Math.min(Math.max(value, min), max);\n}"}
+{"id":"isLeapYear","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":4,"code":"export function isLeapYear(year: number): boolean {\n  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 || year % 400 === 0;\n}"}
+{"id":"formatDollars","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":8,"code":null}
+{"id":"uniqueValues","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":3,"code":"export function uniqueValues(numbers: number[]): number[] {\n  return Array.from(new Set(numbers))\n}"}
+{"id":"firstWord","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function firstWord(sentence: string): string {\n  return sentence.split(/[\\s,]+/).find(Boolean) ?? sentence;\n}"}
+{"id":"averageOf","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function averageOf(numbers: number[]): number {\n  if (numbers.length === 0) return 0;\n  const sorted = [...numbers].sort((a, b) => a - b);\n  const total = sorted.length;\n  return sorted.reduce((sum, n) => sum + n, 0) / sorted.length;\n}"}
+{"id":"repeatWithComma","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":12,"code":null}
+{"id":"countMatches","agentReturned":true,"agentCorrect":false,"tried":80,"seconds":3,"code":"export function countMatches(numbers: number[], target: number): number {\n  return numbers.filter((n) => n <= target).length;\n}"}
+{"id":"truncate","agentReturned":true,"agentCorrect":true,"tried":80,"seconds":3,"code":"export function truncate(text: string, length: number): string {\n  return text.length > length ? `${text.slice(0, length)}...` : text;\n}"}
+{"id":"secondsToClock","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":11,"code":null}
+{"id":"hasDigit","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function hasDigit(text: string): boolean {\n  return /[\\d]/.test(text);\n}"}
+{"id":"lastItems","agentReturned":false,"agentCorrect":false,"tried":240,"seconds":11,"code":null}
+{"id":"totalCost","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function totalCost(items: { cost: number }[]): number {\n  return items.reduce((sum, item) => sum + item.cost, 0);\n}"}
+{"id":"namesOf","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function namesOf(people: { name: string }[]): string[] {\n  return people.map((person) => person.name);\n}"}

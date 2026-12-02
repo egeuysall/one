@@ -1,0 +1,40 @@
+{"id":"triple","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"half","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":10,"code":null}
+{"id":"negate","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"average","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"product","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"remainder","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function remainder(a: number, b: number): number {\n  return a % b;\n}"}
+{"id":"isOdd","model":true,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"isDivisible","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":4,"code":null}
+{"id":"isBetween","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":6,"code":null}
+{"id":"square","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function square(n: number): number {\n  return n * n;\n}"}
+{"id":"absolute","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":4,"code":null}
+{"id":"roundDown","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function roundDown(n: number): number {\n  return Math.floor(n / 1);\n}"}
+{"id":"toPercent","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"shout","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"whisper","model":false,"agentReturned":true,"agentCorrect":true,"tried":140,"seconds":2,"code":"export function whisper(text: string): string {\n  return text.trim().toLowerCase()\n}"}
+{"id":"isBlank","model":false,"agentReturned":true,"agentCorrect":true,"tried":40,"seconds":1,"code":"export function isBlank(text: string): boolean {\n  return (typeof text === 'string') && !text.trim()\n}"}
+{"id":"lastChar","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"repeatText","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"startsWithLetter","model":false,"agentReturned":true,"agentCorrect":true,"tried":180,"seconds":3,"code":"export function startsWithLetter(text: string, letter: string): boolean {\n  for (let i = 0; i < letter.length; i++) {\n    if (text[i] === letter[i]) return true\n  }\n  return false\n}"}
+{"id":"contains","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"countWords","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":4,"code":null}
+{"id":"wrapQuotes","model":false,"agentReturned":true,"agentCorrect":true,"tried":100,"seconds":1,"code":"export function wrapQuotes(text: string): string {\n    return JSON.stringify(text);\n}"}
+{"id":"greet","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"count","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function count(items: number[]): number {\n  return items.length >= 3 ? Math.max(items.length, items.length) : items.length\n}"}
+{"id":"sumAll","model":false,"agentReturned":true,"agentCorrect":true,"tried":80,"seconds":3,"code":"export function sumAll(values: number[]): number {\n  return values.reduce((sum, i) => sum + i, 0);\n}"}
+{"id":"smallest","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":5,"code":null}
+{"id":"secondItem","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"isEmpty","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function isEmpty(items: number[]): boolean {\n  return items.length === 0;\n}"}
+{"id":"doubleAll","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":13,"code":null}
+{"id":"positives","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":11,"code":null}
+{"id":"evens","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":5,"code":null}
+{"id":"upperAll","model":true,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":5,"code":null}
+{"id":"commaList","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"withTax","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"discounted","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"minutesToSeconds","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":5,"code":null}
+{"id":"canRide","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"isFreezing","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}
+{"id":"plural","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":5,"code":null}
+{"id":"initialOf","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":3,"code":null}

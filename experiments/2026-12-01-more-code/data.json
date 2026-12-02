@@ -1,0 +1,3260 @@
+{
+ "repos": 291,
+ "excluded": [
+  {
+   "repo": "adonisjs/lucid",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "alibaba-fusion/next",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "bagisto/nextjs-commerce",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "BearStudio/start-ui-web",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "chearon/dropflow",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "cosmosgl/graph",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "cucumber/cucumber-js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "czy0729/Bangumi",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "devlikeapro/waha",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "DHTMLX/gantt",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "dsherret/ts-ast-viewer",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "dyrector-io/dyrectorio",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ecomfe/zrender",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "espressif/vscode-esp-idf-extension",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ffxiv-teamcraft/ffxiv-teamcraft",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "firebase/firebase-admin-node",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "flexn-io/renative",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "galacean/engine",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "getstation/desktop-app",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "gilbarbara/react-joyride",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "google/clasp",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "google/neuroglancer",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "graphql-hive/graphql-scalars",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "hepengwei/visualization-collection",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "howardchung/watchparty",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "ilyhalight/voice-over-translation",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "input-output-hk/daedalus",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Instawork/hyperview",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ipfs/helia",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "JetBrains/kotlin-web-site",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jitsi/lib-jitsi-meet",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jspsych/jsPsych",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jupyterlab/jupyterlab-desktop",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "KevinVandy/material-react-table",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "klinecharts/KLineChart",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "Koenkk/zigbee-herdsman-converters",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "le5le-com/meta2d.js",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "marcelscruz/dev-resources",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "mediago-dev/mediago",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "microsoft/tsdoc",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "mihaip/infinite-mac",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "mtxr/vscode-sqltools",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "naver/billboard.js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "nestjs/graphql",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "nestjs/swagger",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "netless-io/flat",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "next-terminal/next-terminal",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "OHIF/Viewers",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "piitaya/lovelace-mushroom",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "piqnt/planck.js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "polkadot-js/apps",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "rango-exchange/rango-sdk",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "reaviz/reaviz",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "redhat-developer/yaml-language-server",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "samuelmtimbo/unit",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Sandakan/Nora",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "sanity-io/sanity",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Shopify/flash-list",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Shopify/remote-dom",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "sindresorhus/conf",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "smogon/pokemon-showdown",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "strophe/strophejs",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "surrealdb/surrealist",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "swimlane/ngx-charts",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "swimlane/ngx-datatable",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "taiga-family/maskito",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "taiga-family/taiga-ui",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "tcgdex/cards-database",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "tensorflow/tensorboard",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "true-myth/true-myth",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "twilio/twilio-node",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "vega/vega-lite",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "wanasit/chrono",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "x-extends/vxe-table",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "zh-lx/pinyin-pro",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "ZhongAnTech/zarm",
+   "excluded": "no strict type checking found"
+  }
+ ],
+ "functions": 403907,
+ "documentedKept": 91507,
+ "nearCopiesDropped": 5149,
+ "trainTokens": 32358015,
+ "valTokens": 0,
+ "heldOutRepos": [
+  "angular/angular",
+  "redwoodjs/graphql",
+  "adobe/react-spectrum"
+ ],
+ "general": {
+  "files": 134054,
+  "trainTokens": 177674813,
+  "valTokens": 0,
+  "largestRepo": [
+   "Expensify/App",
+   10924991
+  ]
+ },
+ "filesSkipped": {
+  "too large": 384,
+  "minified or data": 3088,
+  "generated": 4748,
+  "does not parse": 10,
+  "restricted license header": 1
+ },
+ "perRepo": [
+  {
+   "repo": "4gray/iptvnator",
+   "split": "train",
+   "files": 2621,
+   "functions": 11895,
+   "documented": 2968,
+   "tokens": 1042370,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "actions/stale",
+   "split": "train",
+   "files": 46,
+   "functions": 180,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "actions/toolkit",
+   "split": "train",
+   "files": 84,
+   "functions": 375,
+   "documented": 131,
+   "tokens": 42840,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "adobe/spectrum-web-components",
+   "split": "train",
+   "files": 1743,
+   "functions": 3124,
+   "documented": 908,
+   "tokens": 400242,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "adonisjs/lucid",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Alchemist0823/three.quarks",
+   "split": "train",
+   "files": 149,
+   "functions": 782,
+   "documented": 85,
+   "tokens": 34569,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "algolia/algoliasearch-client-javascript",
+   "split": "train",
+   "files": 1381,
+   "functions": 59,
+   "documented": 9,
+   "tokens": 2836,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "algolia/autocomplete",
+   "split": "train",
+   "files": 183,
+   "functions": 130,
+   "documented": 17,
+   "tokens": 4167,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "alibaba-fusion/next",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "altair-graphql/altair",
+   "split": "train",
+   "files": 621,
+   "functions": 1718,
+   "documented": 135,
+   "tokens": 40467,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "amannn/next-intl",
+   "split": "train",
+   "files": 231,
+   "functions": 386,
+   "documented": 56,
+   "tokens": 20917,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "angular/angularfire",
+   "split": "train",
+   "files": 203,
+   "functions": 367,
+   "documented": 120,
+   "tokens": 44099,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "angular-eslint/angular-eslint",
+   "split": "train",
+   "files": 196,
+   "functions": 482,
+   "documented": 75,
+   "tokens": 27338,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ankit/stylebot",
+   "split": "train",
+   "files": 376,
+   "functions": 1606,
+   "documented": 1056,
+   "tokens": 261895,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ant-design/pro-components",
+   "split": "train",
+   "files": 514,
+   "functions": 737,
+   "documented": 22,
+   "tokens": 6771,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "antvis/AVA",
+   "split": "train",
+   "files": 267,
+   "functions": 599,
+   "documented": 198,
+   "tokens": 69697,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "antvis/S2",
+   "split": "train",
+   "files": 475,
+   "functions": 1569,
+   "documented": 58,
+   "tokens": 17744,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "antvis/X6",
+   "split": "train",
+   "files": 221,
+   "functions": 2324,
+   "documented": 183,
+   "tokens": 40167,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "apache/apisix-dashboard",
+   "split": "train",
+   "files": 180,
+   "functions": 317,
+   "documented": 39,
+   "tokens": 16468,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "apollographql/apollo-client-devtools",
+   "split": "train",
+   "files": 247,
+   "functions": 324,
+   "documented": 2,
+   "tokens": 724,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "arco-design/arco-design",
+   "split": "train",
+   "files": 728,
+   "functions": 898,
+   "documented": 12,
+   "tokens": 3646,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ardatan/graphql-tools",
+   "split": "train",
+   "files": 199,
+   "functions": 755,
+   "documented": 79,
+   "tokens": 29622,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "arktypeio/arktype",
+   "split": "train",
+   "files": 723,
+   "functions": 4936,
+   "documented": 602,
+   "tokens": 193466,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "arwes/arwes",
+   "split": "train",
+   "files": 487,
+   "functions": 300,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "aurelia/aurelia",
+   "split": "train",
+   "files": 471,
+   "functions": 2698,
+   "documented": 350,
+   "tokens": 103335,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Authing/Guard",
+   "split": "train",
+   "files": 235,
+   "functions": 383,
+   "documented": 1,
+   "tokens": 107,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "authts/oidc-client-ts",
+   "split": "train",
+   "files": 55,
+   "functions": 183,
+   "documented": 45,
+   "tokens": 8911,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "aws-solutions/dynamic-image-transformation-for-amazon-cloudfront",
+   "split": "train",
+   "files": 296,
+   "functions": 692,
+   "documented": 156,
+   "tokens": 60056,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "awslabs/aws-solutions-constructs",
+   "split": "train",
+   "files": 179,
+   "functions": 343,
+   "documented": 23,
+   "tokens": 10479,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "AzureAD/microsoft-authentication-library-for-js",
+   "split": "train",
+   "files": 593,
+   "functions": 1855,
+   "documented": 1053,
+   "tokens": 385102,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "BabylonJS/Spector.js",
+   "split": "train",
+   "files": 169,
+   "functions": 561,
+   "documented": 121,
+   "tokens": 39708,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "bagisto/nextjs-commerce",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "BearStudio/start-ui-web",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "BetterDiscord/BetterDiscord",
+   "split": "train",
+   "files": 229,
+   "functions": 709,
+   "documented": 105,
+   "tokens": 22746,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "BetterTyped/hyper-fetch",
+   "split": "train",
+   "files": 687,
+   "functions": 1223,
+   "documented": 332,
+   "tokens": 110812,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "BetterTyped/react-zoom-pan-pinch",
+   "split": "train",
+   "files": 75,
+   "functions": 215,
+   "documented": 48,
+   "tokens": 16185,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "bitpay/bitcore",
+   "split": "train",
+   "files": 493,
+   "functions": 2180,
+   "documented": 178,
+   "tokens": 70699,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "bootstrap-vue-next/bootstrap-vue-next",
+   "split": "train",
+   "files": 267,
+   "functions": 239,
+   "documented": 40,
+   "tokens": 13284,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Borewit/music-metadata",
+   "split": "train",
+   "files": 160,
+   "functions": 601,
+   "documented": 130,
+   "tokens": 50104,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "brazilian-utils/javascript",
+   "split": "train",
+   "files": 413,
+   "functions": 653,
+   "documented": 368,
+   "tokens": 314011,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "bufbuild/protobuf-es",
+   "split": "train",
+   "files": 305,
+   "functions": 698,
+   "documented": 275,
+   "tokens": 92052,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "BuilderIO/builder",
+   "split": "train",
+   "files": 807,
+   "functions": 1215,
+   "documented": 92,
+   "tokens": 33091,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "bvaughn/react-resizable-panels",
+   "split": "train",
+   "files": 499,
+   "functions": 612,
+   "documented": 163,
+   "tokens": 69842,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "callstack/repack",
+   "split": "train",
+   "files": 397,
+   "functions": 896,
+   "documented": 152,
+   "tokens": 56315,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "caplin/FlexLayout",
+   "split": "train",
+   "files": 63,
+   "functions": 670,
+   "documented": 75,
+   "tokens": 18378,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "capricorn86/happy-dom",
+   "split": "train",
+   "files": 638,
+   "functions": 1220,
+   "documented": 521,
+   "tokens": 153015,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ChainSafe/lodestar",
+   "split": "train",
+   "files": 1108,
+   "functions": 3812,
+   "documented": 1214,
+   "tokens": 509913,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "chakra-ui/ark",
+   "split": "train",
+   "files": 3098,
+   "functions": 1406,
+   "documented": 19,
+   "tokens": 4169,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "chakra-ui/zag",
+   "split": "train",
+   "files": 909,
+   "functions": 2328,
+   "documented": 98,
+   "tokens": 26093,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "chearon/dropflow",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "ChiChou/grapefruit",
+   "split": "train",
+   "files": 477,
+   "functions": 1556,
+   "documented": 67,
+   "tokens": 25802,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "chrisleekr/binance-trading-bot",
+   "split": "train",
+   "files": 1039,
+   "functions": 3114,
+   "documented": 2049,
+   "tokens": 987614,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "split": "train",
+   "files": 1791,
+   "functions": 16415,
+   "documented": 1228,
+   "tokens": 447214,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "clerk/javascript",
+   "split": "train",
+   "files": 3640,
+   "functions": 6106,
+   "documented": 922,
+   "tokens": 361521,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "cloudflare/workers-sdk",
+   "split": "train",
+   "files": 2094,
+   "functions": 6514,
+   "documented": 2187,
+   "tokens": 831031,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "codecraft-cosmos/beatui",
+   "split": "train",
+   "files": 175,
+   "functions": 293,
+   "documented": 11,
+   "tokens": 4528,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "coinbase/coinbase-wallet-sdk",
+   "split": "train",
+   "files": 114,
+   "functions": 220,
+   "documented": 105,
+   "tokens": 30209,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "colyseus/colyseus",
+   "split": "train",
+   "files": 305,
+   "functions": 1411,
+   "documented": 484,
+   "tokens": 164490,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "compodoc/compodoc",
+   "split": "train",
+   "files": 221,
+   "functions": 791,
+   "documented": 119,
+   "tokens": 31226,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "connectrpc/connect-es",
+   "split": "train",
+   "files": 173,
+   "functions": 356,
+   "documented": 169,
+   "tokens": 65881,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "cosmosgl/graph",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "cross-seed/cross-seed",
+   "split": "train",
+   "files": 197,
+   "functions": 869,
+   "documented": 87,
+   "tokens": 42169,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "cucumber/cucumber-js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "cypress-io/cypress-realworld-app",
+   "split": "train",
+   "files": 129,
+   "functions": 235,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "czy0729/Bangumi",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "damienbod/angular-auth-oidc-client",
+   "split": "train",
+   "files": 301,
+   "functions": 622,
+   "documented": 32,
+   "tokens": 6400,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "danger/danger-js",
+   "split": "train",
+   "files": 125,
+   "functions": 259,
+   "documented": 56,
+   "tokens": 23055,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Dart-Code/Dart-Code",
+   "split": "train",
+   "files": 189,
+   "functions": 1421,
+   "documented": 45,
+   "tokens": 15850,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "data-forge/data-forge-ts",
+   "split": "train",
+   "files": 61,
+   "functions": 55,
+   "documented": 9,
+   "tokens": 2750,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "davidjerleke/embla-carousel",
+   "split": "train",
+   "files": 729,
+   "functions": 807,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dbeaver/cloudbeaver",
+   "split": "train",
+   "files": 4500,
+   "functions": 3727,
+   "documented": 67,
+   "tokens": 16022,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "dcastil/tailwind-merge",
+   "split": "train",
+   "files": 54,
+   "functions": 216,
+   "documented": 113,
+   "tokens": 52382,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "deepstreamIO/deepstream.io",
+   "split": "train",
+   "files": 129,
+   "functions": 643,
+   "documented": 285,
+   "tokens": 72410,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dermotduffy/advanced-camera-card",
+   "split": "train",
+   "files": 776,
+   "functions": 2699,
+   "documented": 291,
+   "tokens": 89189,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "devlikeapro/waha",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "dgreif/ring",
+   "split": "train",
+   "files": 72,
+   "functions": 400,
+   "documented": 1,
+   "tokens": 191,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "DHTMLX/gantt",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "dineug/erd-editor",
+   "split": "train",
+   "files": 1377,
+   "functions": 5261,
+   "documented": 2731,
+   "tokens": 884739,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dolanmiu/docx",
+   "split": "train",
+   "files": 810,
+   "functions": 3235,
+   "documented": 1954,
+   "tokens": 705147,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dsherret/ts-ast-viewer",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "dsherret/ts-morph",
+   "split": "train",
+   "files": 826,
+   "functions": 2148,
+   "documented": 736,
+   "tokens": 125505,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dubzzz/fast-check",
+   "split": "train",
+   "files": 323,
+   "functions": 886,
+   "documented": 185,
+   "tokens": 66265,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "DylanVann/react-native-fast-image",
+   "split": "train",
+   "files": 73,
+   "functions": 198,
+   "documented": 4,
+   "tokens": 1399,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dynamodb-toolbox/dynamodb-toolbox",
+   "split": "train",
+   "files": 668,
+   "functions": 918,
+   "documented": 537,
+   "tokens": 162650,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "dyrector-io/dyrectorio",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ealush/emoji-picker-react",
+   "split": "train",
+   "files": 346,
+   "functions": 721,
+   "documented": 105,
+   "tokens": 33980,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ecomfe/zrender",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "eemeli/yaml",
+   "split": "train",
+   "files": 78,
+   "functions": 243,
+   "documented": 75,
+   "tokens": 21648,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "effector/effector",
+   "split": "train",
+   "files": 228,
+   "functions": 580,
+   "documented": 34,
+   "tokens": 13895,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "elastic/elasticsearch-js",
+   "split": "train",
+   "files": 8,
+   "functions": 17,
+   "documented": 6,
+   "tokens": 3300,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "elastic/search-ui",
+   "split": "train",
+   "files": 120,
+   "functions": 250,
+   "documented": 28,
+   "tokens": 7665,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "electron/fiddle",
+   "split": "train",
+   "files": 235,
+   "functions": 1190,
+   "documented": 633,
+   "tokens": 176419,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "electron/forge",
+   "split": "train",
+   "files": 160,
+   "functions": 322,
+   "documented": 85,
+   "tokens": 23903,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "emqx/MQTTX",
+   "split": "train",
+   "files": 311,
+   "functions": 963,
+   "documented": 274,
+   "tokens": 77687,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "erikbrinkman/d3-dag",
+   "split": "train",
+   "files": 52,
+   "functions": 318,
+   "documented": 141,
+   "tokens": 45077,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "espressif/vscode-esp-idf-extension",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ethers-io/ethers.js",
+   "split": "train",
+   "files": 195,
+   "functions": 1076,
+   "documented": 496,
+   "tokens": 105205,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "evidence-dev/evidence",
+   "split": "train",
+   "files": 904,
+   "functions": 2195,
+   "documented": 848,
+   "tokens": 348961,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "evoluhq/evolu",
+   "split": "train",
+   "files": 194,
+   "functions": 5525,
+   "documented": 4091,
+   "tokens": 813841,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "Expensify/App",
+   "split": "train",
+   "files": 9298,
+   "functions": 15780,
+   "documented": 5803,
+   "tokens": 2371014,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "expo/eas-cli",
+   "split": "train",
+   "files": 1258,
+   "functions": 4086,
+   "documented": 451,
+   "tokens": 172818,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "express-labs/pure-react-carousel",
+   "split": "train",
+   "files": 45,
+   "functions": 64,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "expressots/expressots",
+   "split": "train",
+   "files": 646,
+   "functions": 2920,
+   "documented": 1576,
+   "tokens": 501632,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "extension-js/extension.js",
+   "split": "train",
+   "files": 836,
+   "functions": 5592,
+   "documented": 3,
+   "tokens": 612,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "feichao93/battle-city",
+   "split": "train",
+   "files": 105,
+   "functions": 496,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ferdium/ferdium-app",
+   "split": "train",
+   "files": 290,
+   "functions": 818,
+   "documented": 15,
+   "tokens": 2482,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ffxiv-teamcraft/ffxiv-teamcraft",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "firebase/firebase-admin-node",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "firebase/firebase-tools",
+   "split": "train",
+   "files": 1038,
+   "functions": 4064,
+   "documented": 1718,
+   "tokens": 581346,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "firebase/firebaseui-web",
+   "split": "train",
+   "files": 226,
+   "functions": 355,
+   "documented": 129,
+   "tokens": 52007,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "firecow/gitlab-ci-local",
+   "split": "train",
+   "files": 31,
+   "functions": 196,
+   "documented": 7,
+   "tokens": 2849,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "flexn-io/renative",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "FoalTS/foal",
+   "split": "train",
+   "files": 320,
+   "functions": 434,
+   "documented": 123,
+   "tokens": 36967,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "fonoster/fonoster",
+   "split": "train",
+   "files": 1145,
+   "functions": 3080,
+   "documented": 1355,
+   "tokens": 465501,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "fontsource/fontsource",
+   "split": "train",
+   "files": 290,
+   "functions": 686,
+   "documented": 70,
+   "tokens": 19664,
+   "blockedFolders": 4
+  },
+  {
+   "repo": "formkit/formkit",
+   "split": "train",
+   "files": 425,
+   "functions": 519,
+   "documented": 294,
+   "tokens": 92187,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "fossasia/loungemesh",
+   "split": "train",
+   "files": 147,
+   "functions": 515,
+   "documented": 157,
+   "tokens": 42735,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "FoxxMD/multi-scrobbler",
+   "split": "train",
+   "files": 389,
+   "functions": 1774,
+   "documented": 339,
+   "tokens": 117558,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "FullHuman/purgecss",
+   "split": "train",
+   "files": 51,
+   "functions": 199,
+   "documented": 132,
+   "tokens": 47349,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "fullstack-build/tslog",
+   "split": "train",
+   "files": 63,
+   "functions": 389,
+   "documented": 269,
+   "tokens": 95440,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "FxEmbed/FxEmbed",
+   "split": "train",
+   "files": 256,
+   "functions": 1124,
+   "documented": 354,
+   "tokens": 142346,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "galacean/engine",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "garmeeh/next-seo",
+   "split": "train",
+   "files": 67,
+   "functions": 147,
+   "documented": 76,
+   "tokens": 31496,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "geekplux/markvis",
+   "split": "train",
+   "files": 140,
+   "functions": 464,
+   "documented": 151,
+   "tokens": 53645,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "getsentry/sentry-react-native",
+   "split": "train",
+   "files": 188,
+   "functions": 704,
+   "documented": 399,
+   "tokens": 136769,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "getstation/desktop-app",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "getwud/wud",
+   "split": "train",
+   "files": 168,
+   "functions": 1038,
+   "documented": 490,
+   "tokens": 149389,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "gilbarbara/react-joyride",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "gitalk/gitalk",
+   "split": "train",
+   "files": 89,
+   "functions": 282,
+   "documented": 147,
+   "tokens": 63866,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "github/codeql-action",
+   "split": "train",
+   "files": 116,
+   "functions": 828,
+   "documented": 540,
+   "tokens": 201007,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "gitify-app/gitify",
+   "split": "train",
+   "files": 276,
+   "functions": 666,
+   "documented": 327,
+   "tokens": 95069,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "glideapps/glide-data-grid",
+   "split": "train",
+   "files": 133,
+   "functions": 326,
+   "documented": 8,
+   "tokens": 3332,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "google/clasp",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "google/model-viewer",
+   "split": "train",
+   "files": 191,
+   "functions": 960,
+   "documented": 164,
+   "tokens": 48307,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "google/neuroglancer",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "google/wireit",
+   "split": "train",
+   "files": 52,
+   "functions": 196,
+   "documented": 71,
+   "tokens": 21759,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "gpbl/react-day-picker",
+   "split": "train",
+   "files": 525,
+   "functions": 499,
+   "documented": 172,
+   "tokens": 61465,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "graphql-hive/graphql-inspector",
+   "split": "train",
+   "files": 105,
+   "functions": 535,
+   "documented": 18,
+   "tokens": 6732,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "graphql-hive/graphql-scalars",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "gregjacobs/Autolinker.js",
+   "split": "train",
+   "files": 57,
+   "functions": 226,
+   "documented": 112,
+   "tokens": 27774,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "gridstack/gridstack.js",
+   "split": "train",
+   "files": 60,
+   "functions": 232,
+   "documented": 94,
+   "tokens": 32550,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "growilabs/growi",
+   "split": "train",
+   "files": 3057,
+   "functions": 5853,
+   "documented": 1728,
+   "tokens": 667510,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "grpc/grpc-node",
+   "split": "train",
+   "files": 190,
+   "functions": 1543,
+   "documented": 128,
+   "tokens": 31791,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "h3js/h3",
+   "split": "train",
+   "files": 91,
+   "functions": 410,
+   "documented": 239,
+   "tokens": 98107,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "harttle/liquidjs",
+   "split": "train",
+   "files": 122,
+   "functions": 449,
+   "documented": 23,
+   "tokens": 5189,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "hepengwei/visualization-collection",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "hikerpig/pintora",
+   "split": "train",
+   "files": 186,
+   "functions": 516,
+   "documented": 38,
+   "tokens": 15065,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "howardchung/watchparty",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "Hufe921/canvas-editor",
+   "split": "train",
+   "files": 320,
+   "functions": 1565,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "icflorescu/mantine-datatable",
+   "split": "train",
+   "files": 144,
+   "functions": 147,
+   "documented": 26,
+   "tokens": 8730,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "iconify/iconify",
+   "split": "train",
+   "files": 265,
+   "functions": 295,
+   "documented": 138,
+   "tokens": 45619,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "ilyhalight/voice-over-translation",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "inertiajs/inertia",
+   "split": "train",
+   "files": 628,
+   "functions": 788,
+   "documented": 88,
+   "tokens": 23407,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "infi-pc/locatorjs",
+   "split": "train",
+   "files": 271,
+   "functions": 591,
+   "documented": 121,
+   "tokens": 39500,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "input-output-hk/daedalus",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Instawork/hyperview",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ionic-team/ionic-cli",
+   "split": "train",
+   "files": 197,
+   "functions": 1049,
+   "documented": 76,
+   "tokens": 18547,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ipfs/helia",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "JetBrains/kotlin-web-site",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jitsi/lib-jitsi-meet",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jitsucom/jitsu",
+   "split": "train",
+   "files": 811,
+   "functions": 2391,
+   "documented": 414,
+   "tokens": 182398,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "JoshuaKGoldberg/create-typescript-app",
+   "split": "train",
+   "files": 167,
+   "functions": 152,
+   "documented": 1,
+   "tokens": 177,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "jsforce/jsforce",
+   "split": "train",
+   "files": 60,
+   "functions": 522,
+   "documented": 193,
+   "tokens": 42571,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "jspsych/jsPsych",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jupyterlab/jupyterlab-desktop",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "jupyterlab/jupyterlab-git",
+   "split": "train",
+   "files": 83,
+   "functions": 293,
+   "documented": 152,
+   "tokens": 51721,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "KevinVandy/material-react-table",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "Khan/perseus",
+   "split": "train",
+   "files": 1321,
+   "functions": 2241,
+   "documented": 375,
+   "tokens": 131131,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "KingSora/OverlayScrollbars",
+   "split": "train",
+   "files": 107,
+   "functions": 210,
+   "documented": 80,
+   "tokens": 20973,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "kiwicom/orbit",
+   "split": "train",
+   "files": 1026,
+   "functions": 910,
+   "documented": 16,
+   "tokens": 2675,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "klinecharts/KLineChart",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "kobaltedev/kobalte",
+   "split": "train",
+   "files": 561,
+   "functions": 723,
+   "documented": 229,
+   "tokens": 127357,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Koenkk/zigbee-herdsman-converters",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "kubernetes-sigs/headlamp",
+   "split": "train",
+   "files": 779,
+   "functions": 2115,
+   "documented": 1044,
+   "tokens": 425572,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "kuzzleio/kuzzle",
+   "split": "train",
+   "files": 336,
+   "functions": 1675,
+   "documented": 810,
+   "tokens": 230825,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "labring/laf",
+   "split": "train",
+   "files": 725,
+   "functions": 1792,
+   "documented": 152,
+   "tokens": 51478,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "le5le-com/meta2d.js",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "LegendApp/legend-state",
+   "split": "train",
+   "files": 124,
+   "functions": 336,
+   "documented": 11,
+   "tokens": 3453,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "linear/linear",
+   "split": "train",
+   "files": 89,
+   "functions": 256,
+   "documented": 175,
+   "tokens": 44866,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "lingui/js-lingui",
+   "split": "train",
+   "files": 217,
+   "functions": 472,
+   "documented": 60,
+   "tokens": 25397,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "live-codes/livecodes",
+   "split": "train",
+   "files": 815,
+   "functions": 1015,
+   "documented": 76,
+   "tokens": 28289,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "LuanRT/YouTube.js",
+   "split": "train",
+   "files": 691,
+   "functions": 484,
+   "documented": 140,
+   "tokens": 40964,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "lume/lume",
+   "split": "train",
+   "files": 134,
+   "functions": 276,
+   "documented": 22,
+   "tokens": 8431,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "maildev/maildev",
+   "split": "train",
+   "files": 87,
+   "functions": 286,
+   "documented": 200,
+   "tokens": 45530,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "maizzle/framework",
+   "split": "train",
+   "files": 117,
+   "functions": 277,
+   "documented": 152,
+   "tokens": 64788,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "marcelscruz/dev-resources",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "Marus/cortex-debug",
+   "split": "train",
+   "files": 60,
+   "functions": 701,
+   "documented": 14,
+   "tokens": 5356,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "maurodesouza/profile-readme-generator",
+   "split": "train",
+   "files": 388,
+   "functions": 292,
+   "documented": 2,
+   "tokens": 425,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mbnuqw/sidebery",
+   "split": "train",
+   "files": 134,
+   "functions": 1391,
+   "documented": 106,
+   "tokens": 42222,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "MCSManager/MCSManager",
+   "split": "train",
+   "files": 302,
+   "functions": 912,
+   "documented": 85,
+   "tokens": 27643,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mediago-dev/mediago",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "meriyah/meriyah",
+   "split": "train",
+   "files": 25,
+   "functions": 82,
+   "documented": 34,
+   "tokens": 11191,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "messageformat/messageformat",
+   "split": "train",
+   "files": 109,
+   "functions": 334,
+   "documented": 71,
+   "tokens": 35467,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "meta/memlab",
+   "split": "train",
+   "files": 539,
+   "functions": 3600,
+   "documented": 1121,
+   "tokens": 465018,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "MichalLytek/type-graphql",
+   "split": "train",
+   "files": 130,
+   "functions": 170,
+   "documented": 1,
+   "tokens": 565,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "microsoft/fluentui-react-native",
+   "split": "train",
+   "files": 1679,
+   "functions": 3247,
+   "documented": 855,
+   "tokens": 312327,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/FluidFramework",
+   "split": "train",
+   "files": 2436,
+   "functions": 10656,
+   "documented": 4033,
+   "tokens": 1590378,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/griffel",
+   "split": "train",
+   "files": 221,
+   "functions": 379,
+   "documented": 79,
+   "tokens": 27330,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/responsible-ai-toolbox",
+   "split": "train",
+   "files": 848,
+   "functions": 1279,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/rnx-kit",
+   "split": "train",
+   "files": 461,
+   "functions": 1425,
+   "documented": 611,
+   "tokens": 188946,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "microsoft/SandDance",
+   "split": "train",
+   "files": 292,
+   "functions": 655,
+   "documented": 43,
+   "tokens": 12275,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/tsdoc",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "microsoft/vscode-cmake-tools",
+   "split": "train",
+   "files": 89,
+   "functions": 1176,
+   "documented": 291,
+   "tokens": 94208,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/vscode-js-debug",
+   "split": "train",
+   "files": 336,
+   "functions": 1825,
+   "documented": 466,
+   "tokens": 122470,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/vscode-jupyter",
+   "split": "train",
+   "files": 692,
+   "functions": 3106,
+   "documented": 215,
+   "tokens": 84284,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "microsoft/vscode-languageserver-node",
+   "split": "train",
+   "files": 165,
+   "functions": 758,
+   "documented": 13,
+   "tokens": 4941,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "midwayjs/midway",
+   "split": "train",
+   "files": 890,
+   "functions": 2636,
+   "documented": 203,
+   "tokens": 54135,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mihaip/infinite-mac",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "mirego/accent",
+   "split": "train",
+   "files": 257,
+   "functions": 471,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mjswensen/themer",
+   "split": "train",
+   "files": 94,
+   "functions": 86,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mldangelo/personal-site",
+   "split": "train",
+   "files": 95,
+   "functions": 192,
+   "documented": 125,
+   "tokens": 38026,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mnfst/llm-gateway",
+   "split": "train",
+   "files": 923,
+   "functions": 3584,
+   "documented": 857,
+   "tokens": 310589,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mobxjs/mobx-state-tree",
+   "split": "train",
+   "files": 41,
+   "functions": 454,
+   "documented": 90,
+   "tokens": 38524,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mockoon/mockoon",
+   "split": "train",
+   "files": 317,
+   "functions": 1092,
+   "documented": 529,
+   "tokens": 161120,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "msojocs/bilibili-linux",
+   "split": "train",
+   "files": 73,
+   "functions": 120,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "mtxr/vscode-sqltools",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "museofficial/muse",
+   "split": "train",
+   "files": 78,
+   "functions": 192,
+   "documented": 14,
+   "tokens": 4526,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "naomiaro/waveform-playlist",
+   "split": "train",
+   "files": 485,
+   "functions": 1876,
+   "documented": 968,
+   "tokens": 334118,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "naver/billboard.js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "NepipenkoIgor/ngx-mask",
+   "split": "train",
+   "files": 48,
+   "functions": 115,
+   "documented": 49,
+   "tokens": 14788,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "nestjs/graphql",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "nestjs/swagger",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "netless-io/flat",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "netlify/cli",
+   "split": "train",
+   "files": 305,
+   "functions": 1035,
+   "documented": 140,
+   "tokens": 53320,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "next-terminal/next-terminal",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "ng-bootstrap/ng-bootstrap",
+   "split": "train",
+   "files": 295,
+   "functions": 743,
+   "documented": 121,
+   "tokens": 26258,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "NG-ZORRO/ng-zorro-antd",
+   "split": "train",
+   "files": 1039,
+   "functions": 2443,
+   "documented": 191,
+   "tokens": 47844,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ngx-translate/core",
+   "split": "train",
+   "files": 40,
+   "functions": 130,
+   "documented": 39,
+   "tokens": 16149,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "nhaouari/obsidian-textgenerator-plugin",
+   "split": "train",
+   "files": 212,
+   "functions": 727,
+   "documented": 36,
+   "tokens": 9654,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "node-opcua/node-opcua",
+   "split": "train",
+   "files": 2684,
+   "functions": 4872,
+   "documented": 1315,
+   "tokens": 471069,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "nodecg/nodecg",
+   "split": "train",
+   "files": 147,
+   "functions": 309,
+   "documented": 49,
+   "tokens": 17778,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "obsidian-tasks-group/obsidian-tasks",
+   "split": "train",
+   "files": 213,
+   "functions": 1056,
+   "documented": 332,
+   "tokens": 86108,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ocsjs/ocsjs",
+   "split": "train",
+   "files": 64,
+   "functions": 255,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "odota/core",
+   "split": "train",
+   "files": 128,
+   "functions": 198,
+   "documented": 41,
+   "tokens": 9295,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "OHIF/Viewers",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "oliverschwendener/ueli",
+   "split": "train",
+   "files": 814,
+   "functions": 920,
+   "documented": 20,
+   "tokens": 3771,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "ONEARMY/community-platform",
+   "split": "train",
+   "files": 848,
+   "functions": 1500,
+   "documented": 19,
+   "tokens": 6782,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "openapi-ts/openapi-typescript",
+   "split": "train",
+   "files": 40,
+   "functions": 70,
+   "documented": 35,
+   "tokens": 14077,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "opennextjs/opennextjs-aws",
+   "split": "train",
+   "files": 130,
+   "functions": 335,
+   "documented": 109,
+   "tokens": 43167,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "orneryd/ui-grid",
+   "split": "train",
+   "files": 153,
+   "functions": 917,
+   "documented": 129,
+   "tokens": 48724,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "orval-labs/orval",
+   "split": "train",
+   "files": 282,
+   "functions": 1816,
+   "documented": 721,
+   "tokens": 293148,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "panva/jose",
+   "split": "train",
+   "files": 78,
+   "functions": 283,
+   "documented": 73,
+   "tokens": 30526,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "parca-dev/parca",
+   "split": "train",
+   "files": 251,
+   "functions": 467,
+   "documented": 8,
+   "tokens": 3805,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "partykit/partykit",
+   "split": "train",
+   "files": 119,
+   "functions": 551,
+   "documented": 155,
+   "tokens": 38947,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "PawanOsman/OpenCursor",
+   "split": "train",
+   "files": 343,
+   "functions": 2171,
+   "documented": 627,
+   "tokens": 245364,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "pdfme/pdfme",
+   "split": "train",
+   "files": 342,
+   "functions": 2134,
+   "documented": 302,
+   "tokens": 110195,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "penrose/penrose",
+   "split": "train",
+   "files": 215,
+   "functions": 1346,
+   "documented": 375,
+   "tokens": 116957,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "piitaya/lovelace-mushroom",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "pinterest/gestalt",
+   "split": "train",
+   "files": 843,
+   "functions": 1221,
+   "documented": 144,
+   "tokens": 77412,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "piqnt/planck.js",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "plasmicapp/plasmic",
+   "split": "train",
+   "files": 4490,
+   "functions": 12067,
+   "documented": 1504,
+   "tokens": 612770,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "playcanvas/editor",
+   "split": "train",
+   "files": 860,
+   "functions": 2224,
+   "documented": 452,
+   "tokens": 116121,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "plhery/node-twitter-api-v2",
+   "split": "train",
+   "files": 83,
+   "functions": 485,
+   "documented": 163,
+   "tokens": 47187,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "pmndrs/math",
+   "split": "train",
+   "files": 72,
+   "functions": 788,
+   "documented": 571,
+   "tokens": 204057,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "pnp/cli-microsoft365",
+   "split": "train",
+   "files": 2467,
+   "functions": 4474,
+   "documented": 61,
+   "tokens": 21181,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "podman-desktop/podman-desktop",
+   "split": "train",
+   "files": 725,
+   "functions": 2622,
+   "documented": 280,
+   "tokens": 81259,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "polkadot-js/apps",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "pollinations/pollinations",
+   "split": "train",
+   "files": 1031,
+   "functions": 4106,
+   "documented": 916,
+   "tokens": 349172,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "poooi/poi",
+   "split": "train",
+   "files": 297,
+   "functions": 820,
+   "documented": 90,
+   "tokens": 30238,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "preactjs/signals",
+   "split": "train",
+   "files": 59,
+   "functions": 288,
+   "documented": 21,
+   "tokens": 10330,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "rango-exchange/rango-sdk",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "react-cosmos/react-cosmos",
+   "split": "train",
+   "files": 489,
+   "functions": 805,
+   "documented": 1,
+   "tokens": 656,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "react-native-community/directory",
+   "split": "train",
+   "files": 228,
+   "functions": 418,
+   "documented": 2,
+   "tokens": 418,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "react-querybuilder/react-querybuilder",
+   "split": "train",
+   "files": 652,
+   "functions": 1288,
+   "documented": 611,
+   "tokens": 267176,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "realm/realm-js",
+   "split": "train",
+   "files": 178,
+   "functions": 570,
+   "documented": 180,
+   "tokens": 47825,
+   "blockedFolders": 8
+  },
+  {
+   "repo": "reatom/reatom",
+   "split": "train",
+   "files": 491,
+   "functions": 1647,
+   "documented": 308,
+   "tokens": 136447,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "reaviz/reaviz",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "redhat-developer/yaml-language-server",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Redocly/redocly-cli",
+   "split": "train",
+   "files": 910,
+   "functions": 2522,
+   "documented": 678,
+   "tokens": 253322,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "remeda/remeda",
+   "split": "train",
+   "files": 470,
+   "functions": 532,
+   "documented": 69,
+   "tokens": 29159,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "roblox-ts/roblox-ts",
+   "split": "train",
+   "files": 234,
+   "functions": 573,
+   "documented": 40,
+   "tokens": 15061,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "RobRoyce/knowledge",
+   "split": "train",
+   "files": 219,
+   "functions": 997,
+   "documented": 119,
+   "tokens": 30325,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "RocketChat/Rocket.Chat.Electron",
+   "split": "train",
+   "files": 461,
+   "functions": 1296,
+   "documented": 184,
+   "tokens": 62295,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "RSamaium/RPG-JS",
+   "split": "train",
+   "files": 765,
+   "functions": 4312,
+   "documented": 1436,
+   "tokens": 522782,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "rsuite/rsuite",
+   "split": "train",
+   "files": 1180,
+   "functions": 1083,
+   "documented": 246,
+   "tokens": 85604,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "rx-angular/rx-angular",
+   "split": "train",
+   "files": 3717,
+   "functions": 582,
+   "documented": 49,
+   "tokens": 13957,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "saas-js/saas-ui",
+   "split": "train",
+   "files": 1403,
+   "functions": 1653,
+   "documented": 135,
+   "tokens": 48739,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "salgum1114/react-design-editor",
+   "split": "train",
+   "files": 211,
+   "functions": 327,
+   "documented": 3,
+   "tokens": 802,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "salsita/node-pg-migrate",
+   "split": "train",
+   "files": 161,
+   "functions": 240,
+   "documented": 63,
+   "tokens": 22039,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "samuelmtimbo/unit",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Sandakan/Nora",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "sanity-io/sanity",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "secretlint/secretlint",
+   "split": "train",
+   "files": 154,
+   "functions": 333,
+   "documented": 172,
+   "tokens": 63985,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "seek-oss/braid-design-system",
+   "split": "train",
+   "files": 1029,
+   "functions": 724,
+   "documented": 14,
+   "tokens": 3068,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "Shopify/flash-list",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "Shopify/remote-dom",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ShunCai/QZoneExport",
+   "split": "train",
+   "files": 138,
+   "functions": 1034,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "SimonAKing/scrcpy-gui",
+   "split": "train",
+   "files": 35,
+   "functions": 298,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "sindresorhus/conf",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "smapiot/piral",
+   "split": "train",
+   "files": 642,
+   "functions": 1383,
+   "documented": 172,
+   "tokens": 46582,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "smhmd/smhmd",
+   "split": "train",
+   "files": 300,
+   "functions": 472,
+   "documented": 201,
+   "tokens": 70572,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "smogon/pokemon-showdown",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "software-mansion/react-native-gesture-handler",
+   "split": "train",
+   "files": 421,
+   "functions": 1098,
+   "documented": 45,
+   "tokens": 9073,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "software-mansion/react-native-svg",
+   "split": "train",
+   "files": 140,
+   "functions": 232,
+   "documented": 15,
+   "tokens": 4587,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "solidjs/solid-router",
+   "split": "train",
+   "files": 32,
+   "functions": 165,
+   "documented": 68,
+   "tokens": 31051,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "solidjs/solid-start",
+   "split": "train",
+   "files": 163,
+   "functions": 446,
+   "documented": 56,
+   "tokens": 17479,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "solidjs-community/solid-primitives",
+   "split": "train",
+   "files": 417,
+   "functions": 1281,
+   "documented": 659,
+   "tokens": 292917,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "SonicJs-Org/sonicjs",
+   "split": "train",
+   "files": 521,
+   "functions": 1863,
+   "documented": 700,
+   "tokens": 239554,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "starknet-io/starknet.js",
+   "split": "train",
+   "files": 256,
+   "functions": 1296,
+   "documented": 759,
+   "tokens": 294940,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "stoplightio/prism",
+   "split": "train",
+   "files": 83,
+   "functions": 215,
+   "documented": 6,
+   "tokens": 1326,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "storybookjs/react-native",
+   "split": "train",
+   "files": 179,
+   "functions": 263,
+   "documented": 50,
+   "tokens": 20666,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "streetsidesoftware/cspell",
+   "split": "train",
+   "files": 852,
+   "functions": 3057,
+   "documented": 412,
+   "tokens": 114091,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "stripe/stripe-node",
+   "split": "train",
+   "files": 282,
+   "functions": 826,
+   "documented": 294,
+   "tokens": 91059,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "strophe/strophejs",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "subsquid/squid-sdk",
+   "split": "train",
+   "files": 905,
+   "functions": 3721,
+   "documented": 337,
+   "tokens": 108685,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "supabase/postgres-meta",
+   "split": "train",
+   "files": 79,
+   "functions": 128,
+   "documented": 8,
+   "tokens": 1957,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "supabase/storage",
+   "split": "train",
+   "files": 466,
+   "functions": 2105,
+   "documented": 458,
+   "tokens": 183458,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "supabase/supabase-js",
+   "split": "train",
+   "files": 120,
+   "functions": 559,
+   "documented": 244,
+   "tokens": 118200,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "surgioproject/surgio",
+   "split": "train",
+   "files": 215,
+   "functions": 604,
+   "documented": 7,
+   "tokens": 2931,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "surrealdb/surrealist",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "surveyjs/survey-library",
+   "split": "train",
+   "files": 829,
+   "functions": 7100,
+   "documented": 42,
+   "tokens": 9850,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "sushi-labs/sushiswap",
+   "split": "train",
+   "files": 2813,
+   "functions": 3864,
+   "documented": 149,
+   "tokens": 75472,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "sveltejs/language-tools",
+   "split": "train",
+   "files": 268,
+   "functions": 1821,
+   "documented": 380,
+   "tokens": 124722,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "swimlane/ngx-charts",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "swimlane/ngx-datatable",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "synzen/MonitoRSS",
+   "split": "train",
+   "files": 1196,
+   "functions": 2057,
+   "documented": 183,
+   "tokens": 83989,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "taiga-family/maskito",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "taiga-family/taiga-ui",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "TailGrids/tailgrids",
+   "split": "train",
+   "files": 479,
+   "functions": 692,
+   "documented": 71,
+   "tokens": 26693,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "TanStack/form",
+   "split": "train",
+   "files": 119,
+   "functions": 126,
+   "documented": 17,
+   "tokens": 8657,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "TanStack/virtual",
+   "split": "train",
+   "files": 43,
+   "functions": 87,
+   "documented": 2,
+   "tokens": 1222,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "tcgdex/cards-database",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "techniq/layerchart",
+   "split": "train",
+   "files": 290,
+   "functions": 857,
+   "documented": 508,
+   "tokens": 186588,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "tediousjs/tedious",
+   "split": "train",
+   "files": 107,
+   "functions": 361,
+   "documented": 35,
+   "tokens": 8399,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "tensorflow/tensorboard",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "TerriaJS/terriajs",
+   "split": "train",
+   "files": 1043,
+   "functions": 2377,
+   "documented": 488,
+   "tokens": 175632,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "textbus/textbus",
+   "split": "train",
+   "files": 90,
+   "functions": 509,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "The-DevOps-Daily/devops-daily",
+   "split": "train",
+   "files": 656,
+   "functions": 2430,
+   "documented": 506,
+   "tokens": 185607,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "thelounge/thelounge",
+   "split": "train",
+   "files": 185,
+   "functions": 376,
+   "documented": 7,
+   "tokens": 1525,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "timgit/pg-boss",
+   "split": "train",
+   "files": 140,
+   "functions": 719,
+   "documented": 125,
+   "tokens": 50888,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "timostamm/protobuf-ts",
+   "split": "train",
+   "files": 798,
+   "functions": 520,
+   "documented": 179,
+   "tokens": 54937,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "tokens-studio/figma-plugin",
+   "split": "train",
+   "files": 785,
+   "functions": 888,
+   "documented": 70,
+   "tokens": 25099,
+   "blockedFolders": 10
+  },
+  {
+   "repo": "towardsthecloud/cloudburn",
+   "split": "train",
+   "files": 271,
+   "functions": 858,
+   "documented": 273,
+   "tokens": 125918,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Trendyol/baklava",
+   "split": "train",
+   "files": 63,
+   "functions": 350,
+   "documented": 24,
+   "tokens": 2984,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "true-myth/true-myth",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "ts-safeql/safeql",
+   "split": "train",
+   "files": 116,
+   "functions": 505,
+   "documented": 6,
+   "tokens": 2535,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "tsparticles/tsparticles",
+   "split": "train",
+   "files": 2962,
+   "functions": 2600,
+   "documented": 622,
+   "tokens": 194684,
+   "blockedFolders": 2
+  },
+  {
+   "repo": "twilio/twilio-node",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "twilio/twilio-video-app-react",
+   "split": "train",
+   "files": 153,
+   "functions": 177,
+   "documented": 5,
+   "tokens": 2074,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "TypeStrong/typedoc",
+   "split": "train",
+   "files": 208,
+   "functions": 1074,
+   "documented": 218,
+   "tokens": 63831,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "uber/baseweb",
+   "split": "train",
+   "files": 1024,
+   "functions": 814,
+   "documented": 19,
+   "tokens": 3761,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "ubuwaits/beautiful-web-type",
+   "split": "train",
+   "files": 130,
+   "functions": 137,
+   "documented": 5,
+   "tokens": 1805,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "unjs/unhead",
+   "split": "train",
+   "files": 447,
+   "functions": 785,
+   "documented": 128,
+   "tokens": 52356,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "urql-graphql/urql",
+   "split": "train",
+   "files": 159,
+   "functions": 282,
+   "documented": 121,
+   "tokens": 64644,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "useAnimations/react-useanimations",
+   "split": "train",
+   "files": 76,
+   "functions": 290,
+   "documented": 102,
+   "tokens": 29201,
+   "blockedFolders": 14
+  },
+  {
+   "repo": "valor-software/ngx-bootstrap",
+   "split": "train",
+   "files": 679,
+   "functions": 1298,
+   "documented": 89,
+   "tokens": 19213,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vanila-io/wireflow",
+   "split": "train",
+   "files": 72,
+   "functions": 289,
+   "documented": 48,
+   "tokens": 16828,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vantage-sh/ec2instances.info",
+   "split": "train",
+   "files": 139,
+   "functions": 387,
+   "documented": 3,
+   "tokens": 1157,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vega/vega-lite",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "vikejs/vike",
+   "split": "train",
+   "files": 645,
+   "functions": 1790,
+   "documented": 69,
+   "tokens": 22626,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vikiboss/60s",
+   "split": "train",
+   "files": 72,
+   "functions": 248,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vinta/pangu.js",
+   "split": "train",
+   "files": 36,
+   "functions": 159,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "Voxelum/x-minecraft-launcher",
+   "split": "train",
+   "files": 1121,
+   "functions": 4189,
+   "documented": 888,
+   "tokens": 335157,
+   "blockedFolders": 1
+  },
+  {
+   "repo": "vuejs/eslint-plugin-vue",
+   "split": "train",
+   "files": 364,
+   "functions": 599,
+   "documented": 274,
+   "tokens": 56121,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vuejs/language-tools",
+   "split": "train",
+   "files": 183,
+   "functions": 348,
+   "documented": 15,
+   "tokens": 4528,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "vuejs/router",
+   "split": "train",
+   "files": 187,
+   "functions": 360,
+   "documented": 168,
+   "tokens": 50910,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "wanasit/chrono",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "weapp-tailwindcss/weapp-tailwindcss",
+   "split": "train",
+   "files": 2125,
+   "functions": 5682,
+   "documented": 1,
+   "tokens": 273,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "wevm/wagmi",
+   "split": "train",
+   "files": 665,
+   "functions": 694,
+   "documented": 46,
+   "tokens": 21231,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "wix/react-native-ui-lib",
+   "split": "train",
+   "files": 407,
+   "functions": 755,
+   "documented": 19,
+   "tokens": 3964,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "x-extends/vxe-table",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "XRPLF/xrpl.js",
+   "split": "train",
+   "files": 315,
+   "functions": 764,
+   "documented": 529,
+   "tokens": 183183,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "yagop/node-telegram-bot-api",
+   "split": "train",
+   "files": 41,
+   "functions": 322,
+   "documented": 169,
+   "tokens": 42151,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "yarnpkg/berry",
+   "split": "train",
+   "files": 374,
+   "functions": 2070,
+   "documented": 114,
+   "tokens": 45875,
+   "blockedFolders": 0
+  },
+  {
+   "repo": "zh-lx/pinyin-pro",
+   "excluded": "no tests found"
+  },
+  {
+   "repo": "ZhongAnTech/zarm",
+   "excluded": "no strict type checking found"
+  },
+  {
+   "repo": "zxcvbn-ts/zxcvbn",
+   "split": "train",
+   "files": 143,
+   "functions": 314,
+   "documented": 0,
+   "tokens": 0,
+   "blockedFolders": 0
+  }
+ ]
+}

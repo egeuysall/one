@@ -1,0 +1,30 @@
+{"name":"add","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":80,"seconds":47,"code":"export function add(a: number, b: number): number {\n    return (a - b) + b + b;\n}"}
+{"name":"isEven","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":40,"seconds":13,"code":"export function isEven(n: number): boolean {\n  return (n & 1) === 0;\n}"}
+{"name":"max","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":5,"code":"export function max(a: number, b: number): number {\n  return Math.max(a, b)\n}"}
+{"name":"reverse","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":61,"code":null}
+{"name":"sum","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":40,"seconds":30,"code":"export function sum(values: number[]): number {\n  let res = 0;\n  for (let i = 0; i < values.length; i++) {\n    res += values[i];\n  }\n  return res;\n}"}
+{"name":"last","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":51,"code":null}
+{"name":"isString","visible":2,"greedyCorrect":true,"returned":true,"agentCorrect":true,"tried":20,"seconds":10,"code":"export function isString(value: unknown): value is string {\n  return typeof value === 'string'\n}"}
+{"name":"capitalize","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":152,"code":null}
+{"name":"clamp","visible":3,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":60,"seconds":48,"code":"export function clamp(value: number, min: number, max: number): number {\n  return Math.min(Math.max(value, min), max)\n}"}
+{"name":"unique","visible":1,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":14,"code":"export function unique<T>(items: T[]): T[] {\n  return Array.from(new Set(items))\n}"}
+{"name":"subtract","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":4,"code":"export function subtract(a: number, b: number): number {\n  return a - b;\n}"}
+{"name":"multiply","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":86,"code":null}
+{"name":"isOdd","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":6,"code":"export function isOdd(n: number): boolean {\n  return (n & 1) === 1;\n}"}
+{"name":"min","visible":2,"greedyCorrect":true,"returned":true,"agentCorrect":true,"tried":20,"seconds":14,"code":"export function min(a: number, b: number): number {\n  return Math.min(a, b);\n}"}
+{"name":"isEmpty","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":85,"code":null}
+{"name":"first","visible":2,"greedyCorrect":true,"returned":true,"agentCorrect":true,"tried":20,"seconds":3,"code":"export function first<T>(items: T[]): T | undefined {\n  return items.length > 0 ? items[0] : undefined\n}"}
+{"name":"isNumber","visible":2,"greedyCorrect":true,"returned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function isNumber(value: unknown): value is number {\n  return typeof value === 'number';\n}"}
+{"name":"lower","visible":1,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":14,"code":"export function lower(text: string): string {\n  return text\n    .replace(/\\s+/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .toLowerCase()\n}"}
+{"name":"double","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":88,"code":null}
+{"name":"positives","visible":1,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":84,"code":null}
+{"name":"contains","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":85,"code":null}
+{"name":"joinPath","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":40,"seconds":29,"code":"export function joinPath(parts: string[]): string {\n  return parts.join('/')\n}"}
+{"name":"isArray","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":20,"seconds":19,"code":"export function isArray(value: unknown): boolean {\n  if (!value) return false\n  if (typeof value !== 'object') return false\n  const obj = Object.getPrototypeOf(value)\n  if (!obj) return false\n  return obj.length === 0 || obj[0] === '0' || obj[1] === '0' || obj[2] === '0' || obj[3] === '0'\n}"}
+{"name":"abs","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":73,"code":null}
+{"name":"average","visible":2,"greedyCorrect":false,"returned":true,"agentCorrect":false,"tried":20,"seconds":16,"code":"export function average(values: number[]): number {\n  let i = 0;\n  for (; i < values.length; i++) {\n    i++; i++\n  }\n  return i;\n}"}
+{"name":"trimAll","visible":1,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":91,"code":null}
+{"name":"identity","visible":1,"greedyCorrect":true,"returned":true,"agentCorrect":true,"tried":20,"seconds":15,"code":"export function identity<T>(value: T): T {\n  return value === undefined ? value : value\n}"}
+{"name":"isDefined","visible":3,"greedyCorrect":false,"returned":true,"agentCorrect":false,"tried":80,"seconds":55,"code":"export function isDefined(value: unknown): boolean {\n  return typeof value === 'boolean' && value === null || typeof value === 'number'\n}"}
+{"name":"getKeys","visible":1,"greedyCorrect":false,"returned":true,"agentCorrect":true,"tried":60,"seconds":40,"code":"export function getKeys(obj: Record<string, unknown>): string[] {\n  return Object.keys(obj).sort();\n}"}
+{"name":"repeatText","visible":2,"greedyCorrect":false,"returned":false,"agentCorrect":false,"tried":120,"seconds":89,"code":null}

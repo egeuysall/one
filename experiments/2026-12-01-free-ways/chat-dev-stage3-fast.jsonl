@@ -1,0 +1,24 @@
+{"id":"reverseText","agentReturned":true,"agentCorrect":true,"tried":700,"seconds":18,"code":"export function reverseText(text: string): string {\n  return [...text].reverse().join(\"\");\n}"}
+{"id":"countWords2","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function countWords2(sentence: string): number {\n  return sentence.split(/\\s+/)\n    .filter(s => s.length > 0)\n    .length;\n}"}
+{"id":"capitalize","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function capitalize(word: string): string {\n  return word.charAt(0).toUpperCase() + word.slice(1);\n}"}
+{"id":"countVowels","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":22,"code":null}
+{"id":"joinWithDash","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function joinWithDash(words: string[]): string {\n  return words.join(\"-\");\n}"}
+{"id":"maxOf","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":2,"code":"export function maxOf(numbers: number[]): number {\n  return numbers.length > 0 ? Math.max(...numbers) : 0;\n}"}
+{"id":"onlyOdds","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":2,"code":"export function onlyOdds(numbers: number[]): number[] {\n  return numbers.filter(p => p % 2 === 1);\n}"}
+{"id":"sumSquares","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":23,"code":null}
+{"id":"wordLengths","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function wordLengths(words: string[]): number[] {\n  return words.map((word) => word.length);\n}"}
+{"id":"removeSpaces","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function removeSpaces(text: string): string {\n    return text.replace(/^\\s*\\/\\s*/, '').replace(/\\s+/g, '');\n}"}
+{"id":"clampNumber","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function clampNumber(value: number, min: number, max: number): number {\n  return Math.min(Math.max(value, min), max)\n}"}
+{"id":"isLeapYear","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":2,"code":"export function isLeapYear(year: number): boolean {\n    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;\n}"}
+{"id":"formatDollars","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":20,"code":null}
+{"id":"uniqueValues","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":2,"code":"export function uniqueValues(numbers: number[]): number[] {\n  return [...new Set(numbers)].map((x) => Number(x));\n}"}
+{"id":"firstWord","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function firstWord(sentence: string): string {\n  return sentence.split(/\\s+/).find(Boolean) ?? sentence;\n}"}
+{"id":"averageOf","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":4,"code":"export function averageOf(numbers: number[]): number {\n  return numbers\n    .map((number) => number / numbers.length)\n    .reduce((a, b) => a + b, 0)\n}"}
+{"id":"repeatWithComma","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":26,"code":null}
+{"id":"countMatches","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function countMatches(numbers: number[], target: number): number {\n  let count = 0;\n  for (const n of numbers) {\n    if (n === target) count += 1;\n  }\n  return count;\n}"}
+{"id":"truncate","agentReturned":true,"agentCorrect":true,"tried":80,"seconds":2,"code":"export function truncate(text: string, length: number): string {\n  return text.length > length ? `${text.substring(0, length)}...` : text;\n}"}
+{"id":"secondsToClock","agentReturned":true,"agentCorrect":true,"tried":120,"seconds":9,"code":"export function secondsToClock(seconds: number): string {\n  const h = Math.floor(seconds / 60);\n  return `${h}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;\n}"}
+{"id":"hasDigit","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function hasDigit(text: string): boolean {\n  return /[\\d]/.test(text);\n}"}
+{"id":"lastItems","agentReturned":true,"agentCorrect":true,"tried":560,"seconds":17,"code":"export function lastItems(numbers: number[], count: number): number[] {\n  return numbers.slice(Math.max(numbers.length - count, 0), numbers.length);\n}"}
+{"id":"totalCost","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function totalCost(items: { cost: number }[]): number {\n  return items.reduce((sum, item) => sum + item.cost, 0);\n}"}
+{"id":"namesOf","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function namesOf(people: { name: string }[]): string[] {\n  return people.map(({ name }) => name);\n}"}

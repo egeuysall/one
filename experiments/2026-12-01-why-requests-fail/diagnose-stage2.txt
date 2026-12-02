@@ -1,0 +1,13 @@
+model: 100m/stage2/weights.bin
+task          A    B    C    D    E   (samples of 40 that pass all 5 lines)
+initials      0    0    0    0    0    
+sumPrices     0    0    0    0    0    
+longestWord   0    0    0    0    0    
+isPalindrome  0    0    0    0    0    
+countAdults   0    0    0    0    0    
+greeting      0    0    1    0    0    
+A as acts asks: 0 of 6 tasks, 0 passing samples of 240
+B better input name: 0 of 6 tasks, 0 passing samples of 240
+C description: 1 of 6 tasks, 1 passing samples of 240
+D two examples: 0 of 6 tasks, 0 passing samples of 240
+E description + two examples: 0 of 6 tasks, 0 passing samples of 240

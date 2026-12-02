@@ -1,0 +1,24 @@
+{"id":"reverseWords","agentReturned":true,"agentCorrect":true,"tried":80,"seconds":4,"code":"export function reverseWords(sentence: string): string {\n  return sentence.split(' ').reverse().join(' ');\n}"}
+{"id":"countLetters","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":51,"code":null}
+{"id":"lowerFirst","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":3,"code":"export function lowerFirst(word: string): string {\n\treturn word.charAt(0).toLowerCase() + word.slice(1);\n}"}
+{"id":"rangeOf","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":58,"code":null}
+{"id":"withoutNegatives","agentReturned":true,"agentCorrect":true,"tried":300,"seconds":24,"code":"export function withoutNegatives(numbers: number[]): number[] {\n  return numbers.filter(x => x > -1)\n}"}
+{"id":"sumOfEvens","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":53,"code":null}
+{"id":"padNumber","agentReturned":true,"agentCorrect":true,"tried":60,"seconds":4,"code":"export function padNumber(n: number): string {\n  return String(n).padStart(2, '0');\n}"}
+{"id":"isDivisibleByThree","agentReturned":true,"agentCorrect":true,"tried":600,"seconds":36,"code":"export function isDivisibleByThree(n: number): boolean {\n  return !!(n % 3 === 0 && n % 3 === 0);\n}"}
+{"id":"startsWithCapital","agentReturned":true,"agentCorrect":false,"tried":360,"seconds":17,"code":"export function startsWithCapital(text: string): boolean {\n  return text.charAt(0) === \"A\" || text.charAt(0) === \"Z\"\n}"}
+{"id":"countFields","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":43,"code":null}
+{"id":"lastWord","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function lastWord(sentence: string): string {\n  const words = sentence.split(/\\s+/);\n  return words.at(-1) ?? \"\";\n}"}
+{"id":"allPositive","agentReturned":true,"agentCorrect":true,"tried":140,"seconds":8,"code":"export function allPositive(numbers: number[]): boolean {\n  return numbers.every(n => n > 0);\n}"}
+{"id":"hasDuplicates","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":48,"code":null}
+{"id":"sumPositive","agentReturned":true,"agentCorrect":true,"tried":180,"seconds":10,"code":"export function sumPositive(numbers: number[]): number {\n  let total = 0;\n  for (const item of numbers) {\n    total += Math.max(item, 0);\n  }\n\n  return total;\n}"}
+{"id":"percentOf","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":54,"code":null}
+{"id":"fahrenheitOf","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":38,"code":null}
+{"id":"formatTime","agentReturned":true,"agentCorrect":true,"tried":740,"seconds":37,"code":"export function formatTime(hours: number, minutes: number): string {\n  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;\n}"}
+{"id":"keepLongWords","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":48,"code":null}
+{"id":"sortNumbers","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function sortNumbers(numbers: number[]): number[] {\n  return numbers.sort((a, b) => a - b);\n}"}
+{"id":"countTrue","agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function countTrue(flags: boolean[]): number {\n  return flags.filter(Boolean).length;\n}"}
+{"id":"ageGroup","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":40,"code":null}
+{"id":"totalPrice","agentReturned":true,"agentCorrect":true,"tried":220,"seconds":11,"code":"export function totalPrice(items: { price: number; count: number }[]): number {\n  return items?.reduce(\n    (total, item) => total + item.price * item.count,\n    0,\n  ) || 0\n}"}
+{"id":"adultNames","agentReturned":false,"agentCorrect":false,"tried":960,"seconds":43,"code":null}
+{"id":"joinWithAnd","agentReturned":true,"agentCorrect":true,"tried":540,"seconds":22,"code":"export function joinWithAnd(words: string[]): string {\n  return words.join(' and ');\n}"}

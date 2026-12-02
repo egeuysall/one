@@ -1,0 +1,482 @@
+[
+ {
+  "doc": "// packages/@react-spectrum/s2/src/DialogTrigger.tsx\nimport {\n  DialogTrigger as AriaDialogTrigger,\n  DialogTriggerProps as AriaDialogTriggerProps\n} from 'react-aria-components/Dialog';\nimport {PressResponder} from 'react-aria/private/interactions/PressResponder';\nimport {ReactNode} from 'react';\nexport interface DialogTriggerProps extends AriaDialogTriggerProps {}\n\n/**\n * DialogTrigger serves as a wrapper around a Dialog and its associated trigger, linking the\n * Dialog's open state with the trigger's press state. Additionally, it allows you to customize the\n * type and positioning of the Dialog.\n */\nexport function DialogTrigger(props: DialogTriggerProps): ReactNode {\n",
+  "original": "export function DialogTrigger(props: DialogTriggerProps): ReactNode {\n  return (\n    <AriaDialogTrigger {...props}>\n      {/* RAC sets isPressed via PressResponder when the dialog is open.\n          We don't want press scaling to appear to get \"stuck\", so override this. */}\n      <PressResponder isPressed={false}>{props.children}</PressResponder>\n    </AriaDialogTrigger>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/style/spectrum-theme.ts\nimport {\n  ArbitraryProperty,\n  Color,\n  createTheme,\n  ExpandedProperty,\n  MappedProperty,\n  parseArbitraryValue,\n  PercentageProperty,\n  SizingProperty\n} from './style-macro';\ntype SpectrumColor = Color<BaseColor> | ArbitraryValue;\n\n/**\n * Resolves a Spectrum color token name to a CSS color value string.\n * Supports opacity modifiers via the `color/opacity` syntax.\n *\n * @example\n *   import {color, style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *\n *   const styles = style({\n *     color: color('gray-800'),\n *     borderColor: color('accent-900/50')\n *   });\n *\n * @param value - A Spectrum color token (e.g. `'gray-800'`, `'accent-900/50'`) or an arbitrary CSS\n *   color value.\n * @returns A CSS color string.\n */\nexport function color(value: SpectrumColor): string {\n",
+  "original": "export function color(value: SpectrumColor): string {\n  let arbitrary = parseArbitraryValue(value);\n  if (arbitrary) {\n    return arbitrary;\n  }\n  let [colorValue, opacity] = value.split('/');\n  return colorTokenToString(resolveColorToken(baseColors[colorValue]), opacity);\n}\n",
+  "stage1": null,
+  "stage2": "export function color(value: SpectrumColor): string {\n\n  if (typeof value === 'string') {\n    return value;\n  }\n\n  if (typeof value === 'object') {\n    return createTheme(value);\n  }\n\n  return createTheme(value);\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/interactions/useFocusVisible.ts\nimport {useEffect, useState} from 'react';\nimport {useIsSSR} from '../ssr/SSRProvider';\nexport type Modality = 'keyboard' | 'pointer' | 'virtual';\n\n/**\n * Keeps state of the current modality.\n */\nexport function useInteractionModality(): Modality | null {\n",
+  "original": "export function useInteractionModality(): Modality | null {\n  setupGlobalFocusEvents();\n\n  let [modality, setModality] = useState(currentModality);\n  useEffect(() => {\n    let handler = () => {\n      setModality(currentModality);\n    };\n\n    changeHandlers.add(handler);\n    return () => {\n      changeHandlers.delete(handler);\n    };\n  }, []);\n\n  return useIsSSR() ? null : modality;\n}\n",
+  "stage1": "export function useInteractionModality(): Modality | null {\n\n  const [isInteracting, setIsInteracting] = useState(false);\n\n  useEffect(() => {\n    const handleInteract = () => setIsInteracting(true);\n\n    window.addEventListener('focus', handleInteract);\n\n    return () => {\n      window.removeEventListener('focus', handleInteract);\n    };\n  }, []);\n\n  return isInteracting ? 'keyboard' : null;\n}",
+  "stage2": "export function useInteractionModality(): Modality | null {\n\n  const [modality, setModality] = useState<Modality>('keyboard');\n\n  useEffect(() => {\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === 'Escape') {\n        setModality('keyboard');\n      }\n    };\n\n    document.addEventListener('keydown', handleKeyDown);\n    return () => document.removeEventListener('keydown', handleKeyDown);\n  }, [modality]);\n\n  return modality;\n}"
+ },
+ {
+  "doc": "// vscode-ng-language-service/server/src/version_provider.ts\n\n/**\n * This uses a dynamic import to load a module which may be ESM.\n * CommonJS code can load ESM code via a dynamic import. Unfortunately, TypeScript\n * will currently, unconditionally downlevel dynamic import into a require call.\n * require calls cannot load ESM code and will result in a runtime error. To workaround\n * this, a Function constructor is used to prevent TypeScript from changing the dynamic import.\n * Once TypeScript provides support for keeping the dynamic import this workaround can\n * be dropped.\n *\n * @param modulePath The path of the module to load.\n * @returns A Promise that resolves to the dynamically imported module.\n */\nexport function loadEsmModule<T>(modulePath: string | URL): Promise<T> {\n",
+  "original": "export function loadEsmModule<T>(modulePath: string | URL): Promise<T> {\n  return new Function('modulePath', `return import(modulePath);`)(modulePath) as Promise<T>;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/vite/src/utils.ts\nimport { pathToFileURL } from 'node:url'\n\n/**\n * Converts a file path to a URL path (file://...)\n * Without this, absolute paths can't be imported on Windows\n */\nexport function makeFilePath(path: string) {\n",
+  "original": "export function makeFilePath(path: string) {\n  return pathToFileURL(path).href\n}\n",
+  "stage1": "export function makeFilePath(path: string) {\n\n  return pathToFileURL(path).toString()\n}",
+  "stage2": "export function makeFilePath(path: string) {\n\n  return pathToFileURL(path).href\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/overlays/useModal.tsx\nimport React, {\n  AriaAttributes,\n  JSX,\n  ReactNode,\n  useContext,\n  useEffect,\n  useMemo,\n  useState\n} from 'react';\nexport interface ModalProviderAria {\n  /**\n   * Props to be spread on the container element.\n   */\n  modalProviderProps: AriaAttributes;\n}\n\n/**\n * Used to determine if the tree should be aria-hidden based on how many\n * modals are open.\n */\nexport function useModalProvider(): ModalProviderAria {\n",
+  "original": "export function useModalProvider(): ModalProviderAria {\n  let context = useContext(Context);\n  return {\n    modalProviderProps: {\n      'aria-hidden': context && context.modalCount > 0 ? true : undefined\n    }\n  };\n}\n",
+  "stage1": null,
+  "stage2": "export function useModalProvider(): ModalProviderAria {\n\n  const [modalProviderProps, setModalProviderProps] = useState<\n    ModalProviderAria | undefined\n  >(undefined);\n\n  useEffect(() => {\n    if (modalProviderProps) {\n      setModalProviderProps(modalProviderProps);\n    }\n  }, [modalProviderProps]);\n\n  return { modalProviderProps };\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/src/style-utils.ts\n\n/**\n * Calculates vertical padding to center a single line of text within a container. Uses the CSS\n * `self()` function and `1lh` unit to compute the padding based on the container's minimum height\n * and border widths. This is useful for precise vertical centering without introducing a flex/grid\n * layout to the container.\n *\n * @example\n *   import {centerPadding, style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *\n *   const styles = style({\n *     paddingY: centerPadding()\n *   });\n *\n * @param minHeight - A CSS expression for the minimum height to center within. Defaults to\n *   `'self(minHeight)'`.\n * @returns A CSS `calc()` expression wrapped as an arbitrary style value.\n */\nexport function centerPadding(minHeight: string = 'self(minHeight)'): `[${string}]` {\n",
+  "original": "export function centerPadding(minHeight: string = 'self(minHeight)'): `[${string}]` {\n  return `[calc((${minHeight} - self(borderTopWidth, 0px) - self(borderBottomWidth, 0px) - 1lh) / 2)]`;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/ng-debug-api/ng-debug-api.ts\n\n/** Checks whether Signal Graph API is supported within window.ng */\nexport function ngDebugSignalGraphApiIsSupported(): boolean {\n",
+  "original": "export function ngDebugSignalGraphApiIsSupported(): boolean {\n  const ng = ngDebugClient();\n  return ngDebugApiIsSupported(ng, 'ɵgetSignalGraph');\n}\n",
+  "stage1": null,
+  "stage2": "export function ngDebugSignalGraphApiIsSupported(): boolean {\n\n  return window.ngDevMode || window.ngDevMode || window.ngDevMode;\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools/src/lib/shared/utils/formatting.ts\n\n/**\n * Formats a byte count into a readable string with appropriate units.\n * @param bytes The number of bytes to format\n * @returns A formatted string with units (B, KB, MB)\n */\nexport function formatBytes(bytes: number): string {\n",
+  "original": "export function formatBytes(bytes: number): string {\n  if (bytes < 1024) return `${bytes} B`;\n  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;\n  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/framework-tools/src/generateTypes.ts\nimport { $ } from 'zx'\n\n/**\n * This function will run `yarn build:types` to generate the ESM type\n * definitions.\n */\nexport async function generateTypesEsm() {\n",
+  "original": "export async function generateTypesEsm() {\n  try {\n    await $`yarn build:types`\n  } catch (e: any) {\n    console.error('---- Error building ESM types ----')\n    process.exitCode = e.exitCode\n    throw new Error(e)\n  }\n}\n",
+  "stage1": null,
+  "stage2": "export async function generateTypesEsm() {\n\n  const { types } = await import('./types')\n\n  return types.generateTypes(types)\n}"
+ },
+ {
+  "doc": "// vscode-ng-language-service/server/src/handlers/completions.ts\nimport * as lsp from 'vscode-languageserver';\nexport interface NgCompletionOriginData {\n  /**\n   * Used to validate the type of `lsp.CompletionItem.data` is correct, since that field is type\n   * `any`.\n   */\n  kind: 'ngCompletionOriginData';\n\n  filePath: string;\n  position: lsp.Position;\n\n  tsData?: ts.CompletionEntryData;\n}\n\n/**\n * Extract `NgCompletionOriginData` from an `lsp.CompletionItem` if present.\n */\nexport function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {\n",
+  "original": "export function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {\n  if (item.data === undefined) {\n    return null;\n  }\n\n  // Validate that `item.data.kind` is actually the right tag, and narrow its type in the process.\n  const data: NgCompletionOriginData | {kind?: never} = item.data;\n  if (data.kind !== 'ngCompletionOriginData') {\n    return null;\n  }\n\n  return data;\n}\n",
+  "stage1": "export function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {\n\n  if (item.kind === 'completionItem') {\n    return {\n      kind: 'completionItem',\n      filePath: item.filePath,\n      position: item.position,\n    };\n  }\n\n  if (item.kind === 'tsvdbCompletionItem') {\n    return {\n      kind: 'tsvdbCompletionItem',\n      filePath: item.filePath,\n      position: item.position,\n    };\n  }\n\n  return null;\n}",
+  "stage2": "export function readNgCompletionData(item: lsp.CompletionItem): NgCompletionOriginData | null {\n\n  if (item.kind === 'ngCompletionItem') {\n    return item;\n  }\n\n  if (item.kind === 'tsData') {\n    return {\n      filePath: item.filePath,\n      position: item.position,\n      tsData: item.tsData,\n    };\n  }\n\n  return null;\n}"
+ },
+ {
+  "doc": "// packages/router/src/createNamedContext.ts\nimport { createContext } from 'react'\n\n/** Create a React Context with the given name. */\nexport function createNamedContext<T>(name: string, defaultValue?: T) {\n",
+  "original": "export function createNamedContext<T>(name: string, defaultValue?: T) {\n  const Ctx = createContext<T | undefined>(defaultValue)\n  Ctx.displayName = name\n  return Ctx\n}\n",
+  "stage1": "export function createNamedContext<T>(name: string, defaultValue?: T) {\n\n  return createContext<T>(name, defaultValue)\n}",
+  "stage2": "export function createNamedContext<T>(name: string, defaultValue?: T) {\n\n  const context = createContext<T>(defaultValue)\n\n  return {\n    name,\n    context,\n  }\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/utils/typeHelpers.ts\n\n/**\n * Type guard that checks if a value is a Window. Uses window self reference checks to\n * distinguish Window from other values.\n */\nexport function isWindow(value: unknown): value is Window & typeof globalThis {\n",
+  "original": "export function isWindow(value: unknown): value is Window & typeof globalThis {\n  return typeof value === 'object' && value != null && 'window' in value && value.window === value;\n}\n",
+  "stage1": "export function isWindow(value: unknown): value is Window & typeof globalThis {\n\n  // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment\n  return (\n    typeof value === 'object' &&\n    value !== null &&\n    '__window' in value &&\n    typeof (value as Window & { __window?: unknown }).__window === 'undefined'\n  );\n}",
+  "stage2": "export function isWindow(value: unknown): value is Window & typeof globalThis {\n\n  return (\n    typeof value === 'object' &&\n    value !== null &&\n    'window' in value &&\n    typeof (value as Window).window === 'undefined'\n  );\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/collections/Hidden.tsx\nimport React, {\n  Context,\n  createContext,\n  forwardRef,\n  JSX,\n  ReactElement,\n  ReactNode,\n  useContext\n} from 'react';\n\n/** Returns whether the component is in a hidden subtree. */\nexport function useIsHidden(): boolean {\n",
+  "original": "export function useIsHidden(): boolean {\n  return useContext(HiddenContext);\n}\n",
+  "stage1": "export function useIsHidden(): boolean {\n\n  return React.useContext(Context);\n}",
+  "stage2": "export function useIsHidden(): boolean {\n\n  return useContext(Context);\n}"
+ },
+ {
+  "doc": "// packages/react-stately/src/searchfield/useSearchFieldState.ts\nimport {useControlledState} from '../utils/useControlledState';\nexport interface SearchFieldProps extends TextFieldProps {\n  /** Handler that is called when the SearchField is submitted. */\n  onSubmit?: (value: string) => void;\n\n  /** Handler that is called when the clear button is pressed. */\n  onClear?: () => void;\n}\nexport interface SearchFieldState {\n  /** The current value of the search field. */\n  readonly value: string;\n\n  /** Sets the value of the search field. */\n  setValue(value: string): void;\n}\n\n/**\n * Provides state management for a search field.\n */\nexport function useSearchFieldState(props: SearchFieldProps): SearchFieldState {\n",
+  "original": "export function useSearchFieldState(props: SearchFieldProps): SearchFieldState {\n  let [value, setValue] = useControlledState(\n    toString(props.value),\n    toString(props.defaultValue) || '',\n    props.onChange\n  );\n\n  return {\n    value,\n    setValue\n  };\n}\n",
+  "stage1": "export function useSearchFieldState(props: SearchFieldProps): SearchFieldState {\n\n  const controlledState = useControlledState({\n    value: props.value,\n    defaultValue: props.defaultValue,\n    onChange: props.onChange,\n  });\n\n  return {\n    value: controlledState.value,\n    setValue: controlledState.setValue,\n  };\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/highlighter/index.ts\nimport {\n  Highlight,\n  HighlightLabelProps,\n  HighlightTemplate,\n  HighlightLabelDefinition,\n  HighlightType,\n} from './types';\n\n/** Remove all active highlights. */\nexport function removeAllHighlights() {\n",
+  "original": "export function removeAllHighlights() {\n  const forRemoval: Highlight[] = [];\n\n  forEachActiveHighlight((h) => {\n    forRemoval.push(h);\n  });\n\n  for (const h of forRemoval) {\n    h.destroy();\n  }\n}\n",
+  "stage1": "export function removeAllHighlights() {\n}",
+  "stage2": "export function removeAllHighlights() {\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/ai/src/AttachmentList.tsx\n\n/** Whether an attachment is still uploading, shared by Attachment and AttachmentGridItem. */\nexport function isAttachmentLoading(uploadProgress?: number): boolean {\n",
+  "original": "export function isAttachmentLoading(uploadProgress?: number): boolean {\n  return uploadProgress != null && uploadProgress < 100;\n}\n",
+  "stage1": "export function isAttachmentLoading(uploadProgress?: number): boolean {\n\n  return uploadProgress !== undefined && uploadProgress >= 0;\n}",
+  "stage2": "export function isAttachmentLoading(uploadProgress?: number): boolean {\n\n  return uploadProgress !== undefined && uploadProgress >= 1;\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/utils/typeHelpers.ts\n\n/**\n * Type guard that checks if a value is a Node. Verifies the presence and type of the nodeType\n * property.\n */\nexport function isNode(value: unknown): value is Node {\n",
+  "original": "export function isNode(value: unknown): value is Node {\n  return (\n    value !== null &&\n    typeof value === 'object' &&\n    'nodeType' in value &&\n    typeof value.nodeType === 'number'\n  );\n}\n",
+  "stage1": "export function isNode(value: unknown): value is Node {\n\n  return typeof value === 'object' && value !== null && 'type' in value && 'typeName' in value;\n}",
+  "stage2": "export function isNode(value: unknown): value is Node {\n\n  return (\n    value instanceof Node ||\n    (typeof value === 'object' &&\n      value !== null &&\n      'nodeType' in value &&\n      typeof (value as { nodeType: unknown }).nodeType === 'string')\n  );\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/utils/chain.ts\n\n/**\n * Calls all functions in the order they were chained with the same arguments.\n */\nexport function chain(...callbacks: any[]): (...args: any[]) => void {\n",
+  "original": "export function chain(...callbacks: any[]): (...args: any[]) => void {\n  return (...args: any[]) => {\n    for (let callback of callbacks) {\n      if (typeof callback === 'function') {\n        callback(...args);\n      }\n    }\n  };\n}\n",
+  "stage1": "export function chain(...callbacks: any[]): (...args: any[]) => void {\n\n  return (...args: any[]) => {\n    callbacks.forEach(callback => callback(...args));\n  };\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/structure/src/x/URL.ts\nimport { isAbsolute, join, normalize, sep as path_sep } from 'path'\n\n/**\n * Creates a file:// URL\n * Works with linux and windows paths\n * If the passed in value is already as file:// URL, it returns that same value\n * TODO: rename to URL_fromFile\n * @param filePath\n */\nexport function URL_file(filePath: string, ...parts: string[]): string {\n",
+  "original": "export function URL_file(filePath: string, ...parts: string[]): string {\n  if (filePath.startsWith(FILE_SCHEME)) {\n    filePath = filePath.substr(FILE_SCHEME.length)\n  }\n  if (parts.length > 0) {\n    filePath = join(filePath, ...parts)\n  }\n  return new URL(FILE_SCHEME + normalize(filePath)).href\n}\n",
+  "stage1": "export function URL_file(filePath: string, ...parts: string[]): string {\n\n\t// If the path is absolute, it's the same as the path\n\tif (isAbsolute(filePath)) {\n\t\treturn join(normalize(filePath), normalize(parts[0]))\n\t}\n\n\t// Otherwise, it's a relative path\n\treturn join(normalize(filePath), normalize(parts[1]))\n}",
+  "stage2": "export function URL_file(filePath: string, ...parts: string[]): string {\n\n  if (isAbsolute(filePath)) {\n    return filePath\n  }\n\n  if (isAbsolute(filePath)) {\n    return filePath\n  }\n\n  if (isAbsolute(filePath)) {\n    return filePath\n  }\n\n  if (isAbsolute(filePath)) {\n    return filePath\n  }\n\n  return join(process.cwd(), filePath)\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/ng-debug-api/ng-debug-api.ts\n\n/** Checks whether Router API is supported within window.ng */\nexport function ngDebugRoutesApiIsSupported(): boolean {\n",
+  "original": "export function ngDebugRoutesApiIsSupported(): boolean {\n  const ng = ngDebugClient();\n  return (\n    ngDebugApiIsSupported(ng, 'ɵgetLoadedRoutes') &&\n    ngDebugApiIsSupported(ng, 'ɵgetRouterInstance') &&\n    ngDebugApiIsSupported(ng, 'ɵnavigateByUrl')\n  );\n}\n",
+  "stage1": null,
+  "stage2": "export function ngDebugRoutesApiIsSupported(): boolean {\n\n  return window.navigator.serviceWorker.getRegisteredRoutes().length > 0;\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/src/Skeleton.tsx\nimport {\n  cloneElement,\n  createContext,\n  CSSProperties,\n  ReactElement,\n  ReactNode,\n  Ref,\n  useCallback,\n  useContext,\n  useRef\n} from 'react';\nexport interface SkeletonProps {\n  children: ReactNode;\n  isLoading: boolean;\n}\n\n/**\n * A Skeleton wraps around content to render it as a placeholder.\n */\nexport function Skeleton({children, isLoading}: SkeletonProps): ReactNode {\n",
+  "original": "export function Skeleton({children, isLoading}: SkeletonProps): ReactNode {\n  // Disable all form components inside a skeleton.\n  return <SkeletonContext.Provider value={isLoading}>{children}</SkeletonContext.Provider>;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// adev/shared-docs/pipeline/api-gen/rendering/templates/docs-reference.tsx\nimport {DocEntryRenderable} from '../entities/renderables.mjs';\nimport {HeaderApi} from './header-api';\nimport {SectionDescription} from './section-description';\nimport {API_REFERENCE_CONTAINER} from '../styling/css-classes.mjs';\n\n/** Component to render a block or element API reference document. */\nexport function DocsReference(entry: DocEntryRenderable) {\n",
+  "original": "export function DocsReference(entry: DocEntryRenderable) {\n  return (\n    <div className={API_REFERENCE_CONTAINER}>\n      <HeaderApi entry={entry} />\n      <SectionDescription entry={entry} />\n    </div>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\nimport {CalendarDate, CalendarDateTime, DateValue, ZonedDateTime} from './CalendarDate';\nimport {fromAbsolute, toAbsolute, toCalendar, toCalendarDate} from './conversion';\n\n/**\n * Returns whether the given dates occur in the same year, using the calendar system of the first\n * date.\n */\nexport function isSameYear(a: DateValue, b: DateValue): boolean {\n",
+  "original": "export function isSameYear(a: DateValue, b: DateValue): boolean {\n  b = toCalendar(b, a.calendar);\n  a = startOfYear(a);\n  b = startOfYear(b);\n  return a.era === b.era && a.year === b.year;\n}\n",
+  "stage1": "export function isSameYear(a: DateValue, b: DateValue): boolean {\n\n  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();\n}",
+  "stage2": "export function isSameYear(a: DateValue, b: DateValue): boolean {\n\n  return a.getFullYear() === b.getFullYear();\n}"
+ },
+ {
+  "doc": "// vscode-ng-language-service/server/src/handlers/inlay_hints.ts\nimport * as lsp from 'vscode-languageserver/node';\nimport {Session} from '../session';\n\n/**\n * Handle the inlayHint/resolve request.\n *\n * This is called when the user requests lazy resolution for an inlay hint.\n * For now, we just return the hint as-is since we don't have expensive data to defer.\n */\nexport function onInlayHintResolve(session: Session, hint: lsp.InlayHint): lsp.InlayHint {\n",
+  "original": "export function onInlayHintResolve(session: Session, hint: lsp.InlayHint): lsp.InlayHint {\n  // Currently, all our hints are fully computed upfront.\n  // In the future, we could defer tooltip computation here.\n  return hint;\n}\n",
+  "stage1": "export function onInlayHintResolve(session: Session, hint: lsp.InlayHint): lsp.InlayHint {\n\n\t// If we're in an inlay hint, we don't have expensive data to defer.\n\tif (session.configuration.hint === hint) {\n\t\treturn lsp.resolveInlayHint(session, hint);\n\t}\n\n\t// Otherwise we just return the hint as-is\n\treturn lsp.resolveInlayHint(session, hint);\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/structure/src/x/vscode-languageserver-types.ts\nexport type LocationLike = tsm.Node | string | Location | ExtendedDiagnostic\n\n/**\n * returns vscode-terminal-friendly (clickable) link with line/column information\n * ex: \"file:///foo.ts:2:3\"\n * @param loc\n */\nexport function LocationLike_toTerminalLink(loc: LocationLike): string {\n",
+  "original": "export function LocationLike_toTerminalLink(loc: LocationLike): string {\n  const {\n    uri,\n    range: {\n      start: { line, character },\n    },\n  } = LocationLike_toLocation(loc)\n  return `${uri}:${line + 1}:${character + 1}`\n}\n",
+  "stage1": "export function LocationLike_toTerminalLink(loc: LocationLike): string {\n\n\t// eslint-disable-next-line local/code-no-any-casts\n\treturn (<any>loc).line + (<any>loc).column;\n}",
+  "stage2": "export function LocationLike_toTerminalLink(loc: LocationLike): string {\n\n  const lines = loc.line.split('\\n')\n  const line = lines[lines.length - 1]\n  const column = lines[lines.length - 2]\n  const lineText = line.split('\\n')\n  const columnText = column.split('\\n')\n\n  return `\\t${loc.line}:${loc.column}:${lineText.join('\\n')}\\n\\n${lineText.join('\\n')}`\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/highlighter/index.ts\n\n/** Remove all highlights of a given target element. */\nexport function removeElementHighlights(targetElement: Element) {\n",
+  "original": "export function removeElementHighlights(targetElement: Element) {\n  const highlights = activeHighlights.get(targetElement);\n  if (!highlights) {\n    return;\n  }\n\n  // We are copying the array to avoid unwanted mutations/shifts\n  // caused by the destroy sync event emitter during iteration.\n  for (const h of [...highlights]) {\n    h.destroy();\n  }\n}\n",
+  "stage1": "export function removeElementHighlights(targetElement: Element) {\n\n  // Remove all highlights\n  const elements = targetElement.querySelectorAll('[ng-content]');\n  for (let i = 0; i < elements.length; i++) {\n    const element = elements[i];\n    if (element.parentElement) {\n      element.removeChild(element);\n    }\n  }\n}",
+  "stage2": "export function removeElementHighlights(targetElement: Element) {\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/utils/getNonce.ts\n\n/** Reset the cached nonce value. Exported for testing only. */\nexport function resetNonceCache(): void {\n",
+  "original": "export function resetNonceCache(): void {\n  nonceCache = new WeakMap();\n}\n",
+  "stage1": "export function resetNonceCache(): void {\n}",
+  "stage2": "export function resetNonceCache(): void {\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/dnd/utils.ts\nimport {\n  DirectoryDropItem,\n  DragItem,\n  DragType,\n  DropItem,\n  FileDropItem,\n  DragTypes as IDragTypes,\n  Key,\n  RefObject,\n  TextDropItem\n} from '@react-types/shared';\n\n/** Returns whether a drop item contains text data. */\nexport function isTextDropItem(dropItem: DropItem): dropItem is TextDropItem {\n",
+  "original": "export function isTextDropItem(dropItem: DropItem): dropItem is TextDropItem {\n  return dropItem.kind === 'text';\n}\n",
+  "stage1": "export function isTextDropItem(dropItem: DropItem): dropItem is TextDropItem {\n\n  return 'text' in dropItem;\n}",
+  "stage2": "export function isTextDropItem(dropItem: DropItem): dropItem is TextDropItem {\n\n  return 'type' in dropItem && dropItem.type === 'file';\n}"
+ },
+ {
+  "doc": "// packages/web/src/components/cell/isCellEmpty.ts\nimport type { DataObject } from './cellTypes.js'\n\n/**\n * The default `isEmpty` implementation checks if any of the fields are `null`\n * or an empty array.\n *\n * Consider the following queries. The former returns an object, the latter a list:\n *\n * ```js\n * export const QUERY = gql`\n *   post {\n *     title\n *   }\n * `\n *\n * export const QUERY = gql`\n *   posts {\n *     title\n *   }\n * `\n * ```\n *\n * If either are \"empty\", they return:\n *\n * ```js\n * {\n *   data: {\n *     post: null\n *   }\n * }\n *\n * {\n *   data: {\n *     posts: []\n *   }\n * }\n * ```\n *\n * Note that the latter can return `null` as well depending on the SDL (`posts: [Post!]`).\n */\nexport function isDataEmpty(data?: DataObject) {\n",
+  "original": "export function isDataEmpty(data?: DataObject) {\n  return (\n    !data ||\n    Object.values(data).every((fieldValue) => {\n      return fieldValue === null || isFieldEmptyArray(fieldValue)\n    })\n  )\n}\n",
+  "stage1": "export function isDataEmpty(data?: DataObject) {\n\n  return (\n    data !== undefined &&\n    data !== null &&\n    typeof data === 'object' &&\n    data !== null &&\n    Object.keys(data).length === 0\n  )\n}",
+  "stage2": "export function isDataEmpty(data?: DataObject) {\n\n  return (\n    data !== undefined &&\n    typeof data === 'object' &&\n    data !== null &&\n    'post' in data &&\n    data.post === null\n  )\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/conversion.ts\nimport {CalendarDate, CalendarDateTime, Time, ZonedDateTime} from './CalendarDate';\nimport {getLocalTimeZone, isEqualCalendar, isLocalTimeZoneOverridden} from './queries';\n\n/**\n * Takes a `Date` object and converts it to the time zone identifier for the current user.\n */\nexport function fromDateToLocal(date: Date): ZonedDateTime {\n",
+  "original": "export function fromDateToLocal(date: Date): ZonedDateTime {\n  return fromDate(date, getLocalTimeZone());\n}\n",
+  "stage1": "export function fromDateToLocal(date: Date): ZonedDateTime {\n\n  // Convert the date to local time\n  const local = new Date(date);\n  const timeZone = getLocalTimeZone(local);\n\n  // Convert the date to local time\n  return new Date(date.getTime() - local.getTimezoneOffset().getTimezoneOffset().toString(), timeZone);\n}",
+  "stage2": "export function fromDateToLocal(date: Date): ZonedDateTime {\n\n  if (isEqualCalendar(date, CALENDAR_ZONE)) {\n    return new ZonedDateTime(date);\n  }\n\n  return date;\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/conversion.ts\nimport {CalendarDate, CalendarDateTime, Time, ZonedDateTime} from './CalendarDate';\nimport {getLocalTimeZone, isEqualCalendar, isLocalTimeZoneOverridden} from './queries';\n\n/** Converts the given `ZonedDateTime` into the user's local time zone. */\nexport function toLocalTimeZone(date: ZonedDateTime): ZonedDateTime {\n",
+  "original": "export function toLocalTimeZone(date: ZonedDateTime): ZonedDateTime {\n  return toTimeZone(date, getLocalTimeZone());\n}\n",
+  "stage1": null,
+  "stage2": "export function toLocalTimeZone(date: ZonedDateTime): ZonedDateTime {\n\n  if (isEqualCalendar(date, CALENDAR_ZONE_DateTime)) {\n    return new Date(date.getTime());\n  }\n\n  return date;\n}"
+ },
+ {
+  "doc": "// adev/shared-docs/pipeline/api-gen/rendering/templates/section-api.tsx\nimport {DocEntryRenderable} from '../entities/renderables.mjs';\nimport {HasRenderableToc} from '../entities/traits.mjs';\nimport {CodeTableOfContents} from './code-table-of-contents';\nimport {SECTION_CONTAINER} from '../styling/css-classes.mjs';\nimport {SectionHeading} from './section-heading';\n\n/** Component to render the API section. */\nexport function SectionApi(props: {entry: DocEntryRenderable & HasRenderableToc}) {\n",
+  "original": "export function SectionApi(props: {entry: DocEntryRenderable & HasRenderableToc}) {\n  return (\n    <div className={SECTION_CONTAINER + ' docs-reference-api-section'}>\n      <SectionHeading name={API_SECTION_NAME} />\n      <CodeTableOfContents entry={props.entry} />\n    </div>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/router/src/rsc/utils.ts\nimport path from 'node:path'\nimport { getPaths } from '@redwoodjs/project-config'\n\n/**\n * See vite/streamHelpers.ts.\n *\n * This function ensures we load the bundled version of React to prevent\n * multiple instances of React\n */\nexport async function importReact() {\n",
+  "original": "export async function importReact() {\n  if (globalThis.__rwjs__vite_ssr_runtime) {\n    const reactMod = await import('react')\n    return reactMod.default\n  }\n\n  const distSsr = getPaths().web.distSsr\n  const reactPath = makeFilePath(path.join(distSsr, '__rwjs__react.mjs'))\n\n  return (await import(reactPath)).default\n}\n",
+  "stage1": "export async function importReact() {\n\n  const { createStream } = await import('stream')\n\n  const stream = await createStream()\n\n  return stream\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools/src/lib/shared/signal-graph/utils.ts\nimport {\n  DevtoolsClusterNode,\n  DevtoolsSignalNode,\n  DevtoolsSignalGraphNode,\n} from './signal-graph-types';\n\n/** Check if a node is a regular signal node (e.g. signal, computed, effect, etc.), */\nexport function isSignalNode(node: DevtoolsSignalGraphNode): node is DevtoolsSignalNode {\n",
+  "original": "export function isSignalNode(node: DevtoolsSignalGraphNode): node is DevtoolsSignalNode {\n  return node.nodeType === 'signal';\n}\n",
+  "stage1": "export function isSignalNode(node: DevtoolsSignalGraphNode): node is DevtoolsSignalNode {\n\n  return node.type === 'signal' && node.signalType === 'signal';\n}",
+  "stage2": "export function isSignalNode(node: DevtoolsSignalGraphNode): node is DevtoolsSignalNode {\n\n  return node.type === 'signal';\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/profiling/cd-analyzer/analyzer.ts\nimport {getProfiler, Hooks, Profiler} from '../profiler';\nexport interface CdAnalyzer {\n  /** Emits the latest cycle data along with all of the data collected by the analyzer. */\n  onCycle(listener: CdDataListener): () => void;\n}\n\n/**\n * Get the current `CDAnalyzer` (existing or new).\n * @returns An object with the analyzer and a dispose function.\n * The analyzer will be disposed only when there are no remaining consumers.\n */\nexport function getCdAnalyzer(): {analyzer: CdAnalyzer; disposeFn: () => void} {\n",
+  "original": "export function getCdAnalyzer(): {analyzer: CdAnalyzer; disposeFn: () => void} {\n  if (!analyzer) {\n    analyzer = new CdAnalyzerImpl(getProfiler());\n  }\n  const consumer = Symbol('consumer');\n  consumers.add(consumer);\n\n  return {\n    analyzer,\n    disposeFn: () => gracefullyDisposeAnalyzer(consumer),\n  };\n}\n",
+  "stage1": "export function getCdAnalyzer(): {analyzer: CdAnalyzer; disposeFn: () => void} {\n\n  const cdAnalyzer = new CdAnalyzer({\n    onCycle: (listener) => {\n      // Clear the flag to avoid memory leaks.\n      listener.dispose();\n    },\n  });\n\n  cdAnalyzer.onCycle = (listener) => {\n    cdAnalyzer.dispose();\n    cdAnalyzer.dispose();\n  };\n\n  return cdAnalyzer;\n}",
+  "stage2": "export function getCdAnalyzer(): {analyzer: CdAnalyzer; disposeFn: () => void} {\n\n  const analyzer = getProfiler();\n  const disposeFn = analyzer.dispose;\n\n  return {\n    onCycle(listener) {\n      const cycle = getProfiler();\n      if (cycle) {\n        cycle();\n      }\n    },\n  };\n}"
+ },
+ {
+  "doc": "// devtools/projects/shell-browser/src/app/comm-utils.ts\n\n/** Returns the URI of the extension backend. */\nexport function getBackendUri() {\n",
+  "original": "export function getBackendUri() {\n  const url = stripUrlQueryParamsAndFragment(window.location.href);\n  return 'angular-devtools-backend-' + url;\n}\n",
+  "stage1": "export function getBackendUri() {\n\n\t// The extension backend is the backend URI.\n\treturn `vscode://localhost:${encodeURIComponent(getBackendUrl())}`;\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria-components/src/NavigationTree.tsx\nimport React, {\n  createContext,\n  ForwardedRef,\n  forwardRef,\n  ReactNode,\n  RefObject,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState\n} from 'react';\nimport {\n  Tree,\n  TreeHeader,\n  TreeHeaderProps,\n  TreeItem,\n  TreeItemContent,\n  TreeItemContentRenderProps,\n  TreeItemProps,\n  TreeItemRenderProps,\n  TreeProps,\n  TreeRenderProps,\n  TreeSection,\n  TreeSectionProps\n} from './Tree';\nexport interface NavigationTreeHeaderProps extends TreeHeaderProps {}\n\n/**\n * A NavigationTreeHeader renders the header of a NavigationTreeSection.\n */\nexport function NavigationTreeHeader(props: NavigationTreeHeaderProps): ReactNode {\n",
+  "original": "export function NavigationTreeHeader(props: NavigationTreeHeaderProps): ReactNode {\n  return (\n    <TreeHeader className=\"react-aria-NavigationTreeHeader\" {...props}>\n      {props.children}\n    </TreeHeader>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/router-tree/router-tree.ts\nimport type {Route as AngularRoute, ActivatedRoute} from '@angular/router';\ntype Router = any;\n\n/**\n * Gets the set of currently active Route configuration objects from the router state.\n * This function synchronously reads the current router state without waiting for navigation events.\n *\n * @param router - The Angular Router instance\n * @returns A Set containing all Route configuration objects that are currently active\n *\n * @example\n * ```ts\n * const activeRoutes = getActiveRouteConfigs(router);\n * // activeRoutes is a Set<Route> containing all currently active route configurations\n * ```\n */\nexport function getActiveRouteConfigs(router: Router): Set<AngularRoute> {\n",
+  "original": "export function getActiveRouteConfigs(router: Router): Set<AngularRoute> {\n  const rootActivatedRoute = router.routerState?.root;\n  if (!rootActivatedRoute) {\n    return new Set();\n  }\n\n  return collectActiveRouteConfigs(rootActivatedRoute);\n}\n",
+  "stage1": "export function getActiveRouteConfigs(router: Router): Set<AngularRoute> {\n\n  return new Set(\n    router.getRoutes().map((route) => route.id)\n  );\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/src/ImageCoordinator.tsx\nimport {\n  Context,\n  createContext,\n  ReactNode,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useReducer\n} from 'react';\nexport interface ImageCoordinatorProps {\n  /** Children within the ImageCoordinator. */\n  children: ReactNode;\n  /**\n   * Time in milliseconds after which images are always displayed, even if all images are not yet\n   * loaded.\n   *\n   * @default 5000\n   */\n  timeout?: number;\n  /**\n   * A group of images to coordinate between, matching the group passed to the `<Image>` component.\n   * If not provided, the default image group is used.\n   */\n  group?: ImageGroup;\n}\n\n/**\n * An ImageCoordinator coordinates loading behavior for a group of images.\n * Images within an ImageCoordinator are revealed together once all of them have loaded.\n */\nexport function ImageCoordinator(props: ImageCoordinatorProps): ReactNode {\n",
+  "original": "export function ImageCoordinator(props: ImageCoordinatorProps): ReactNode {\n  // If we are already inside another ImageCoordinator, just pass\n  // through children and coordinate loading at the root.\n  let ctx = useContext(props.group || DefaultImageGroup);\n  if (ctx !== defaultContext) {\n    return props.children;\n  }\n\n  return <ImageCoordinatorRoot {...props} />;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// adev/shared-docs/pipeline/api-gen/rendering/templates/block-reference.tsx\nimport {BlockEntryRenderable} from '../entities/renderables.mjs';\nimport {HeaderApi} from './header-api';\nimport {RawHtml} from './raw-html';\nimport {API_REFERENCE_CONTAINER} from '../styling/css-classes.mjs';\n\n/** Component to render a block API reference document. */\nexport function BlockReference(entry: BlockEntryRenderable) {\n",
+  "original": "export function BlockReference(entry: BlockEntryRenderable) {\n  return (\n    <div className={API_REFERENCE_CONTAINER}>\n      <HeaderApi entry={entry} hideDescription={true} />\n      <RawHtml value={entry.htmlDescription} />\n    </div>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria/src/i18n/useDateFormatter.ts\nimport {DateFormatter} from '@internationalized/date';\nimport {useDeepMemo} from '../utils/useDeepMemo';\nimport {useLocale} from './I18nProvider';\nimport {useMemo} from 'react';\nexport interface DateFormatterOptions extends Intl.DateTimeFormatOptions {\n  calendar?: string;\n}\n\n/**\n * Provides localized date formatting for the current locale. Automatically updates when the locale\n * changes, and handles caching of the date formatter for performance.\n *\n * @param options - Formatting options.\n */\nexport function useDateFormatter(options?: DateFormatterOptions): DateFormatter {\n",
+  "original": "export function useDateFormatter(options?: DateFormatterOptions): DateFormatter {\n  // Reuse last options object if it is shallowly equal, which allows the useMemo result to also be reused.\n  options = useDeepMemo(options ?? {}, isEqual);\n  let {locale} = useLocale();\n  return useMemo(() => new DateFormatter(locale, options), [locale, options]);\n}\n",
+  "stage1": null,
+  "stage2": "export function useDateFormatter(options?: DateFormatterOptions): DateFormatter {\n\n  const locale = useLocale();\n  const dateFormatter = useMemo(() => new DateFormatter(locale, options), [locale, options]);\n\n  return dateFormatter;\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/conversion.ts\nimport {\n  AnyCalendarDate,\n  AnyDateTime,\n  AnyTime,\n  Calendar,\n  DateFields,\n  Disambiguation,\n  TimeFields\n} from './types';\nimport {CalendarDate, CalendarDateTime, Time, ZonedDateTime} from './CalendarDate';\n\n/**\n * Converts a value with date components such as a `CalendarDateTime` or `ZonedDateTime` into a\n * `CalendarDate`.\n */\nexport function toCalendarDate(dateTime: AnyCalendarDate): CalendarDate {\n",
+  "original": "export function toCalendarDate(dateTime: AnyCalendarDate): CalendarDate {\n  return new CalendarDate(\n    dateTime.calendar,\n    dateTime.era,\n    dateTime.year,\n    dateTime.month,\n    dateTime.day\n  );\n}\n",
+  "stage1": null,
+  "stage2": "export function toCalendarDate(dateTime: AnyCalendarDate): CalendarDate {\n\n  if (dateTime instanceof CalendarDate) {\n    return dateTime;\n  }\n\n  if (dateTime instanceof Date) {\n    return dateTime;\n  }\n\n  if (dateTime instanceof Date) {\n    return new CalendarDate(dateTime);\n  }\n\n  throw new Error(`Invalid date: ${JSON.stringify(dateTime)}`);\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/utils/typeHelpers.ts\n\n/**\n * Type guard that checks if a value is an Element. Uses nodeType checks to distinguish Element\n * from other values.\n */\nexport function isElement(value: unknown): value is Element {\n",
+  "original": "export function isElement(value: unknown): value is Element {\n  // 1 = ELEMENT_NODE\n  return isNode(value) && value.nodeType === 1;\n}\n",
+  "stage1": "export function isElement(value: unknown): value is Element {\n\n  return typeof value === 'object' && value !== null && 'nodeType' in value;\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria-components/src/utils.tsx\n\n/**\n * Filters out `data-*` attributes to keep them from being passed down and duplicated.\n *\n * @param props\n */\nexport function removeDataAttributes<T>(props: T): T {\n",
+  "original": "export function removeDataAttributes<T>(props: T): T {\n  const prefix = /^(data-.*)$/;\n  let filteredProps = {} as T;\n\n  for (const prop in props) {\n    if (!prefix.test(prop)) {\n      filteredProps[prop] = props[prop];\n    }\n  }\n\n  return filteredProps;\n}\n",
+  "stage1": "export function removeDataAttributes<T>(props: T): T {\n\n  if (props.dataAttributes) {\n    props.dataAttributes.forEach((attr) => {\n      if (attr.name === 'data-') {\n        delete props.dataAttributes[attr.name];\n      }\n    });\n  }\n\n  return props;\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/router/src/Set.tsx\ntype SetProps<P> = P & {\n  /**\n   * P is the interface for the props that are forwarded to the wrapper\n   * components. TypeScript will most likely infer this for you, but if you\n   * need to you can specify it yourself in your JSX like so:\n   *   <Set<{theme: string}> wrap={ThemableLayout} theme=\"dark\">\n   */\n  wrap?: WrapperType<P> | WrapperType<P>[]\n  /**\n   *`Routes` nested in a `<Set>` with `private` specified require\n   * authentication. When a user is not authenticated and attempts to visit\n   * the wrapped route they will be redirected to `unauthenticated` route.\n   *\n   * @deprecated Please use `<PrivateSet>` instead\n   */\n  private?: boolean\n  /**\n   * The page name where a user will be redirected when not authenticated\n   *\n   * @deprecated Please use `<PrivateSet>` instead and specify this prop there\n   */\n  unauthenticated?: string\n  /**\n   * Route is permitted when authenticated and user has any of the provided\n   * roles such as \"admin\" or [\"admin\", \"editor\"]\n   */\n  roles?: string | string[]\n  /** Prerender all pages in the set */\n  prerender?: boolean\n  children: ReactNode\n  /** Loading state for auth to distinguish with whileLoading */\n  whileLoadingAuth?: () => ReactElement | null\n  whileLoadingPage?: () => ReactElement | null\n}\n\n/**\n * TypeScript will often infer the type of the props you can forward to the\n * wrappers for you, but if you need to you can specify it yourself in your\n * JSX like so:\n *   <Set<{theme: string}> wrap={ThemeableLayout} theme=\"dark\">\n */\nexport function Set<WrapperProps>(props: SetProps<WrapperProps>) {\n",
+  "original": "export function Set<WrapperProps>(props: SetProps<WrapperProps>) {\n  // @MARK: Virtual Component, this is actually never rendered\n  // See analyzeRoutes in utils.tsx, inside the isSetNode block\n  return <>{props.children}</>\n}\n",
+  "stage1": null,
+  "stage2": "export function Set<WrapperProps>(props: SetProps<WrapperProps>) {\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\nimport {CalendarDate, CalendarDateTime, DateValue, ZonedDateTime} from './CalendarDate';\n\n/** Returns whether the given date is on a weekday in the given locale. */\nexport function isWeekday(date: DateValue, locale: string): boolean {\n",
+  "original": "export function isWeekday(date: DateValue, locale: string): boolean {\n  return !isWeekend(date, locale);\n}\n",
+  "stage1": "export function isWeekday(date: DateValue, locale: string): boolean {\n\n  return date.getUTCMonth() === 1 && date.getUTCDate() === date.getUTCDate() && date.getUTCHours() === 0;\n}",
+  "stage2": "export function isWeekday(date: DateValue, locale: string): boolean {\n\n  return date && !date.isSame(locale, 'week');\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/style/spectrum-theme.ts\ninterface MacroContext {\n  addAsset(asset: {type: string; content: string}): void;\n}\n\n/**\n * Converts a pixel value to a scalable CSS size expression using the Spectrum 2 scale factor. The\n * result is a `calc()` expression that multiplies the rem-converted value by the current scale\n * factor. The scale factor differs between touch and non-touch devices.\n *\n * @example\n *   import {size, style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *\n *   const styles = style({\n *     width: size(200),\n *     height: size(48)\n *   });\n *\n * @param px - The size in pixels.\n * @returns A CSS `calc()` expression.\n */\nexport function size(this: MacroContext | void, px: number): `calc(${string})` {\n",
+  "original": "export function size(this: MacroContext | void, px: number): `calc(${string})` {\n  return `calc(${pxToRem(px)} * var(--s2-scale))`;\n}\n",
+  "stage1": null,
+  "stage2": "export function size(this: MacroContext | void, px: number): `calc(${string})` {\n\n  if (px < 0) {\n    return `calc(${string})`;\n  }\n\n  const aspectRatio = this.getAspectRatio();\n\n  if (px < 0) {\n    return `calc(${string})`;\n  }\n\n  const scaleFactor = aspectRatio / px;\n\n  return `calc(${scaleFactor} / ${aspectRatio})`;\n}"
+ },
+ {
+  "doc": "// packages/router/src/useRouteName.ts\nimport { useRouterState } from './router-context.js'\n\n/** Gets the name of the current route (as defined in your Routes file) */\nexport function useRouteName() {\n",
+  "original": "export function useRouteName() {\n  const routerState = useRouterState()\n  const routeName = routerState.activeRouteName\n\n  if (isAvailableRouteName(routeName)) {\n    return routeName\n  }\n\n  return undefined\n}\n",
+  "stage1": "export function useRouteName() {\n\n  return useRouterState({\n    select: (state) => state.name,\n  })\n}",
+  "stage2": "export function useRouteName() {\n\n  const routerState = useRouterState()\n\n  return routerState.routes[routerState.index]?.name\n}"
+ },
+ {
+  "doc": "// packages/react-stately/src/toast/useToastState.ts\nimport {useCallback, useMemo} from 'react';\nexport interface ToastStateProps {\n  /** The maximum number of toasts to display at a time. */\n  maxVisibleToasts?: number;\n  /** Function to wrap updates in (i.e. document.startViewTransition()). */\n  wrapUpdate?: (fn: () => void, action: ToastAction) => void;\n}\nexport interface ToastState<T> {\n  /** Adds a new toast to the queue. */\n  add(content: T, options?: ToastOptions): string;\n  /**\n   * Closes a toast.\n   */\n  close(key: string): void;\n  /** Pauses the timers for all visible toasts. */\n  pauseAll(): void;\n  /** Resumes the timers for all visible toasts. */\n  resumeAll(): void;\n  /** The visible toasts. */\n  visibleToasts: QueuedToast<T>[];\n}\n\n/**\n * Provides state management for a toast queue. Toasts display brief, temporary notifications\n * of actions, errors, or other events in an application.\n */\nexport function useToastState<T>(props: ToastStateProps = {}): ToastState<T> {\n",
+  "original": "export function useToastState<T>(props: ToastStateProps = {}): ToastState<T> {\n  let {maxVisibleToasts = 1, wrapUpdate} = props;\n  let queue = useMemo(\n    () => new ToastQueue<T>({maxVisibleToasts, wrapUpdate}),\n    [maxVisibleToasts, wrapUpdate]\n  );\n  return useToastQueue(queue);\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria/src/live-announcer/LiveAnnouncer.tsx\ntype Assertiveness = 'assertive' | 'polite';\n\n/**\n * Stops all queued announcements.\n */\nexport function clearAnnouncer(assertiveness: Assertiveness): void {\n",
+  "original": "export function clearAnnouncer(assertiveness: Assertiveness): void {\n  if (liveAnnouncer) {\n    liveAnnouncer.clear(assertiveness);\n  }\n}\n",
+  "stage1": "export function clearAnnouncer(assertiveness: Assertiveness): void {\n\n  // Clear the announcements.\n  assert.equal(assertiveness, 'assertive');\n}",
+  "stage2": "export function clearAnnouncer(assertiveness: Assertiveness): void {\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/ai/src/PromptField.tsx\nimport {color, css, space, style, StyleString} from '@react-spectrum/s2/style' with {type: 'macro'};\nexport interface PromptFieldToolbarProps {\n  children: React.ReactNode;\n}\n\n/**\n * PromptFieldToolbar contains action buttons related to the PromptField.\n */\nexport function PromptFieldToolbar(props: PromptFieldToolbarProps) {\n",
+  "original": "export function PromptFieldToolbar(props: PromptFieldToolbarProps) {\n  let {children} = props;\n  return (\n    <div\n      className={style({\n        display: 'flex',\n        justifyContent: 'space-between',\n        alignItems: 'center',\n        marginTop: 16\n      })}>\n      {children}\n    </div>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-stately/src/color/Color.ts\nimport {\n  ColorAxes,\n  ColorChannel,\n  ColorChannelRange,\n  ColorFormat,\n  ColorSpace,\n  Color as IColor\n} from './types';\n\n/** Parses a color from a string value. Throws an error if the string could not be parsed. */\nexport function parseColor(value: string): IColor {\n",
+  "original": "export function parseColor(value: string): IColor {\n  let res = RGBColor.parse(value) || HSBColor.parse(value) || HSLColor.parse(value);\n  if (res) {\n    return res;\n  }\n\n  throw new Error('Invalid color value: ' + value);\n}\n",
+  "stage1": null,
+  "stage2": "export function parseColor(value: string): IColor {\n\n  try {\n    return new IColor(value);\n  } catch (error) {\n    return new ColorAxes([]);\n  }\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/dnd/utils.ts\nimport {\n  DirectoryDropItem,\n  DragItem,\n  DragType,\n  DropItem,\n  FileDropItem,\n  DragTypes as IDragTypes,\n  Key,\n  RefObject,\n  TextDropItem\n} from '@react-types/shared';\n\n/** Returns whether a drop item is a directory. */\nexport function isDirectoryDropItem(dropItem: DropItem): dropItem is DirectoryDropItem {\n",
+  "original": "export function isDirectoryDropItem(dropItem: DropItem): dropItem is DirectoryDropItem {\n  return dropItem.kind === 'directory';\n}\n",
+  "stage1": "export function isDirectoryDropItem(dropItem: DropItem): dropItem is DirectoryDropItem {\n\n  return 'children' in dropItem;\n}",
+  "stage2": "export function isDirectoryDropItem(dropItem: DropItem): dropItem is DirectoryDropItem {\n\n  return 'type' in dropItem && dropItem.type === DropType.Directory;\n}"
+ },
+ {
+  "doc": "// adev/shared-docs/pipeline/api-gen/rendering/templates/highlight-ts.tsx\nimport {RawHtml} from './raw-html';\nimport {codeToHtml} from '../../../shared/shiki.mjs';\nimport {getHighlighterInstance} from '../shiki/shiki.mjs';\nimport {getSymbolsAsApiEntries} from '../symbol-context.mjs';\n\n/** Component to render a header of the CLI page. */\nexport function HighlightTypeScript(props: {code: string}) {\n",
+  "original": "export function HighlightTypeScript(props: {code: string}) {\n  const result = codeToHtml(getHighlighterInstance(), props.code, {\n    language: 'typescript',\n    apiEntries: getSymbolsAsApiEntries(),\n  });\n  const withScrollTrack = result.replace(/^(<pre class=\"shiki)/, '$1 docs-mini-scroll-track');\n\n  return <RawHtml value={withScrollTrack} className=\"docs-code\" />;\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria/src/live-announcer/LiveAnnouncer.tsx\n\n/**\n * Removes the announcer from the DOM.\n */\nexport function destroyAnnouncer(): void {\n",
+  "original": "export function destroyAnnouncer(): void {\n  if (liveAnnouncer) {\n    liveAnnouncer.destroy();\n    liveAnnouncer = null;\n  }\n}\n",
+  "stage1": "export function destroyAnnouncer(): void {\n}",
+  "stage2": "export function destroyAnnouncer(): void {\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/overlays/PortalProvider.tsx\nimport React, {createContext, JSX, ReactNode, useContext} from 'react';\nexport interface PortalProviderProps {\n  /** Should return the element where we should portal to. Can clear the context by passing null. */\n  getContainer?: (() => HTMLElement | null) | null;\n  /**\n   * The content of the PortalProvider. Should contain all children that want to portal their\n   * overlays to the element returned by the provided `getContainer()`.\n   */\n  children: ReactNode;\n}\n\n/**\n * Sets the portal container for all overlay elements rendered by its children.\n */\nexport function UNSAFE_PortalProvider(props: PortalProviderProps): JSX.Element {\n",
+  "original": "export function UNSAFE_PortalProvider(props: PortalProviderProps): JSX.Element {\n  let {getContainer} = props;\n  let {getContainer: ctxGetContainer} = useUNSAFE_PortalContext();\n  return (\n    <PortalContext.Provider\n      value={{getContainer: getContainer === null ? undefined : (getContainer ?? ctxGetContainer)}}>\n      {props.children}\n    </PortalContext.Provider>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\nimport {CalendarDate, CalendarDateTime, DateValue, ZonedDateTime} from './CalendarDate';\nimport {fromAbsolute, toAbsolute, toCalendar, toCalendarDate} from './conversion';\n\n/** Returns the current time in the given time zone. */\nexport function now(timeZone: string): ZonedDateTime {\n",
+  "original": "export function now(timeZone: string): ZonedDateTime {\n  return fromAbsolute(Date.now(), timeZone);\n}\n",
+  "stage1": "export function now(timeZone: string): ZonedDateTime {\n\n  const timezone = timeZone.split('-').map(Number).join('-');\n  const time = new Date(timezone);\n  return new Date(time.getTime() - timezone.length * DAY_MS);\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/ng-debug-api/ng-debug-api.ts\n\n/**\n * Checks if transfer state is available.\n * Transfer state is only relevant when Angular app uses Server-Side Rendering.\n */\nexport function ngDebugTransferStateApiIsSupported(): boolean {\n",
+  "original": "export function ngDebugTransferStateApiIsSupported(): boolean {\n  const ng = ngDebugClient();\n  return ngDebugApiIsSupported(ng, 'ɵgetTransferState');\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-aria-components/src/Sheet.tsx\nimport {Dialog, DialogProps, DialogTrigger, DialogTriggerProps} from './Dialog';\nimport {PressResponder} from 'react-aria/private/interactions/PressResponder';\nexport interface SheetTriggerProps extends DialogTriggerProps {}\n\n/**\n * A SheetTrigger opens a sheet when a trigger element is pressed.\n */\nexport function SheetTrigger(props: SheetTriggerProps) {\n",
+  "original": "export function SheetTrigger(props: SheetTriggerProps) {\n  return (\n    <DialogTrigger {...props}>\n      {/* Prevent the trigger element from appearing stuck while the sheet is open. */}\n      <PressResponder isPressed={false}>{props.children}</PressResponder>\n    </DialogTrigger>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/conversion.ts\nimport {CalendarDate, CalendarDateTime, Time, ZonedDateTime} from './CalendarDate';\n\n/** Converts a `ZonedDateTime` from one time zone to another. */\nexport function toTimeZone(date: ZonedDateTime, timeZone: string): ZonedDateTime {\n",
+  "original": "export function toTimeZone(date: ZonedDateTime, timeZone: string): ZonedDateTime {\n  let ms = epochFromDate(date) - date.offset;\n  return toCalendar(fromAbsolute(ms, timeZone), date.calendar);\n}\n",
+  "stage1": null,
+  "stage2": "export function toTimeZone(date: ZonedDateTime, timeZone: string): ZonedDateTime {\n\n  const timeZoneToZoned = new Date(date.timeZone);\n  timeZoneToZoned.setZoned(timeZone);\n  return timeZoneToZoned;\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/style/index.ts\nimport {\n  Inset,\n  fontRelative as internalFontRelative,\n  space as internalSpace,\n  Spacing,\n  style\n} from './spectrum-theme';\n\n/**\n * Converts a pixel value to a font-relative `em` length. Useful for sizing elements\n * relative to the current font size. Defaults to a 14px base.\n *\n * @example\n *   import {fontRelative, style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *\n *   const styles = style({\n *     gap: fontRelative(2) // 2/14 = ~0.143em\n *   });\n *\n * @param base - The pixel value to convert.\n * @param baseFontSize - The base font size in pixels to divide by. Defaults to `14`.\n * @returns A CSS `em` value wrapped as an arbitrary style value.\n */\nexport function fontRelative(base: number, baseFontSize = 14): `[${string}]` {\n",
+  "original": "export function fontRelative(base: number, baseFontSize = 14): `[${string}]` {\n  return `[${internalFontRelative(base, baseFontSize)}]`;\n}\n",
+  "stage1": null,
+  "stage2": "export function fontRelative(base: number, baseFontSize = 14): `[${string}]` {\n\n  const style: CSSStyleDeclaration = {\n    [`font-size:${baseFontSize}px`]: base,\n    [`font-family:${baseFontFamily}`]: baseFontFamily,\n    [`font-weight:${baseFontWeight}`]: baseFontWeight,\n    [`font-style:${baseFontStyle}`]: baseFontStyle\n  };\n\n  if (typeof baseFontSize === 'number') {\n    style.fontSize = `${baseFontSize}px`;\n  }\n\n  return style;\n}"
+ },
+ {
+  "doc": "// packages/@react-aria/i18n/src/useMessageFormatter.ts\nimport {LocalizedStrings, MessageDictionary, MessageFormatter} from '@internationalized/message';\nimport {useCallback, useMemo} from 'react';\nimport {useLocale} from 'react-aria/I18nProvider';\nexport type FormatMessage = (key: string, variables?: {[key: string]: any}) => string;\n\n/**\n * Handles formatting ICU Message strings to create localized strings for the current locale.\n * Automatically updates when the locale changes, and handles caching of messages for performance.\n *\n * @deprecated - use useLocalizedStringFormatter instead.\n * @param strings - A mapping of languages to strings by key.\n */\nexport function useMessageFormatter(strings: LocalizedStrings): FormatMessage {\n",
+  "original": "export function useMessageFormatter(strings: LocalizedStrings): FormatMessage {\n  let {locale} = useLocale();\n  let dictionary = useMemo(() => getCachedDictionary(strings), [strings]);\n  let formatter = useMemo(() => new MessageFormatter(locale, dictionary), [locale, dictionary]);\n  return useCallback((key, variables) => formatter.format(key, variables), [formatter]);\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// adev/shared-docs/utils/navigation.utils.ts\n\n/**\n * For perf reasons, we only don't rely on creating a new Url object and comparing the origins\n */\nexport function isExternalLink(link: string): boolean {\n",
+  "original": "export function isExternalLink(link: string): boolean {\n  return link.startsWith('http://') || link.startsWith('https://');\n}\n",
+  "stage1": null,
+  "stage2": "export function isExternalLink(link: string): boolean {\n\n  // If we have a link, we don't need to rely on the origin of the Url object\n  if (link.startsWith('http://') || link.startsWith('https://')) {\n    return false;\n  }\n\n  // If we have a link, we don't need to rely on the origin of the Url object\n  return !!link.startsWith('http://');\n}"
+ },
+ {
+  "doc": "// packages/web/src/graphql.ts\nimport { Kind, type DocumentNode } from 'graphql'\n\n/**\n * Given a query like the one below this function will return\n * `FindBlogPostQuery`\n *\n * ```\n *   export const QUERY = gql`\n *     query FindBlogPostQuery($id: Int!) {\n *       blogPost: post(id: $id) {\n *         id\n *         title\n *         body\n *         createdAt\n *       }\n *     }\n *   `\n * ```\n *\n * @param {DocumentNode} document\n *   graphql query or mutation to get the operation name for\n * @returns {string} empty string if no operation name could be found\n */\nexport function getOperationName(document: DocumentNode) {\n",
+  "original": "export function getOperationName(document: DocumentNode) {\n  for (const definition of document.definitions) {\n    if (\n      definition.kind === Kind.OPERATION_DEFINITION &&\n      definition.name?.value\n    ) {\n      return definition.name.value\n    }\n  }\n\n  return ''\n}\n",
+  "stage1": "export function getOperationName(document: DocumentNode) {\n\n  const operationName = document.definitions[0].name\n  const operation = document.definitions[0].operation\n  const operationName = operation.name\n\n  if (!operationName) {\n    return operationName\n  }\n\n  return operationName\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\n\n/** Sets the time zone identifier for the current user. */\nexport function setLocalTimeZone(timeZone: string): void {\n",
+  "original": "export function setLocalTimeZone(timeZone: string): void {\n  localTimeZoneOverride = true;\n  localTimeZone = timeZone;\n}\n",
+  "stage1": "export function setLocalTimeZone(timeZone: string): void {\n\n  // Set the time zone identifier\n  timeZone = timeZone.replace(/\\.\\d+Z$/, '');\n\n  // Set the time zone identifier\n  timeZone = timeZone.replace(/\\.\\d+Z$/, '');\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/conversion.ts\nimport {CalendarDate, CalendarDateTime, Time, ZonedDateTime} from './CalendarDate';\n\n/**\n * Takes a `Date` object and converts it to the provided time zone.\n */\nexport function fromDate(date: Date, timeZone: string): ZonedDateTime {\n",
+  "original": "export function fromDate(date: Date, timeZone: string): ZonedDateTime {\n  return fromAbsolute(date.getTime(), timeZone);\n}\n",
+  "stage1": null,
+  "stage2": "export function fromDate(date: Date, timeZone: string): ZonedDateTime {\n\n  const timeZoneToZoned = timeZone.split('-').map(e => parseInt(e, 10));\n\n  const timeZoneToZoned = timeZoneToZoned.map(e => new ZonedDateTime(e, timeZone));\n\n  return new ZonedDateTime(timeZoneToZoned, timeZoneToZoned.length);\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\n\n/** Returns the time zone identifier for the current user. */\nexport function getLocalTimeZone(): string {\n",
+  "original": "export function getLocalTimeZone(): string {\n  if (localTimeZone == null) {\n    localTimeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone;\n  }\n\n  return localTimeZone!;\n}\n",
+  "stage1": "export function getLocalTimeZone(): string {\n\n  // If the current user is a local user, return the current user's timezone.\n  return navigator.userAgent.split(\"-\")[0] || navigator.userAgent.split(\"-\")[0] || \"local\";\n}",
+  "stage2": "export function getLocalTimeZone(): string {\n\n  const now = new Date();\n  const timeZone = new Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';\n  return timeZone;\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/highlighter/index.ts\nimport {\n  Highlight,\n  HighlightLabelProps,\n  HighlightTemplate,\n  HighlightLabelDefinition,\n  HighlightType,\n} from './types';\n\n/** Remove all active highlights of the provided type. */\nexport function removeHighlightsByType(type: HighlightType) {\n",
+  "original": "export function removeHighlightsByType(type: HighlightType) {\n  const forRemoval: Highlight[] = [];\n\n  forEachActiveHighlight((h) => {\n    if (h.type === type) {\n      forRemoval.push(h);\n    }\n  });\n\n  for (const h of forRemoval) {\n    h.destroy();\n  }\n}\n",
+  "stage1": "export function removeHighlightsByType(type: HighlightType) {\n\n  return type.removeHighlights(Highlight, type);\n}",
+  "stage2": "export function removeHighlightsByType(type: HighlightType) {\n\n  if (type === 'highlight') {\n    return highlight(true);\n  }\n\n  if (type === 'highlightLabel') {\n    return highlight(false);\n  }\n\n  return highlight(true);\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/style/spectrum-theme.ts\ntype SpectrumColor = Color<BaseColor> | ArbitraryValue;\n\n/**\n * Produces a `light-dark()` CSS color value that resolves to different colors\n * depending on the current color scheme.\n *\n * @example\n *   import {lightDark, style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *\n *   const styles = style({\n *     backgroundColor: lightDark('gray-25', 'gray-900')\n *   });\n *\n * @param light - The color to use in light mode.\n * @param dark - The color to use in dark mode.\n * @returns A CSS `light-dark()` expression wrapped as an arbitrary style value.\n */\nexport function lightDark(light: SpectrumColor, dark: SpectrumColor): `[${string}]` {\n",
+  "original": "export function lightDark(light: SpectrumColor, dark: SpectrumColor): `[${string}]` {\n  return `[light-dark(${color(light)}, ${color(dark)})]`;\n}\n",
+  "stage1": "export function lightDark(light: SpectrumColor, dark: SpectrumColor): `[${string}]` {\n\n  const color = light.color || dark.color;\n\n  if (color) {\n    return [\n      `@media (prefers-color-scheme: ${color}){${light.className}}`,\n      `@media (prefers-color-scheme: ${color}){${dark.className}}`,\n      `@media (prefers-color-scheme: ${color}){${dark.className}}`\n    ];\n  }\n\n  return light.className;\n}",
+  "stage2": null
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools/src/lib/devtools-tabs/injector-tree/injector-tree-fns.ts\nimport {DevToolsNode, SerializedInjector} from '../../../../../protocol';\n\n/** Checks whether an injector belongs to the element tree. */\nexport function isElementTreeInjector(injector: SerializedInjector | undefined): boolean {\n",
+  "original": "export function isElementTreeInjector(injector: SerializedInjector | undefined): boolean {\n  const type = injector?.type;\n  return type === 'element';\n}\n",
+  "stage1": "export function isElementTreeInjector(injector: SerializedInjector | undefined): boolean {\n\n  return !!injector && injector.getElementsByName(injector.name) !== null;\n}",
+  "stage2": "export function isElementTreeInjector(injector: SerializedInjector | undefined): boolean {\n\n  if (!injector) {\n    return false;\n  }\n\n  return (injector as DevToolsNode).constructor.name === 'ElementTree';\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/src/CenterBaseline.tsx\nimport {CSSProperties, ReactNode} from 'react';\nimport {filterDOMProps} from 'react-aria/filterDOMProps';\nimport {mergeStyles} from '../style/runtime';\nimport {style} from '../style' with {type: 'macro'};\ninterface CenterBaselineProps extends DOMAttributes {\n  style?: CSSProperties;\n  styles?: StyleString;\n  children: ReactNode;\n  slot?: string;\n}\n\n/**\n * Vertically centers its children against the surrounding text baseline.\n * Use this to align icons or other inline elements with adjacent text without\n * breaking baseline alignment.\n *\n * @example\n *   import {CenterBaseline} from '@react-spectrum/s2/CenterBaseline';\n *   import {style} from '@react-spectrum/s2/style' with {type: 'macro'};\n *   import CheckmarkIcon from '@react-spectrum/s2/icons/Checkmark';\n *\n *   <span className={style({display: 'flex', gap: 4, alignItems: 'baseline'})}>\n *     <CenterBaseline>\n *       <CheckmarkIcon />\n *     </CenterBaseline>\n *     <span>Done</span>\n *   </span>;\n */\nexport function CenterBaseline(props: CenterBaselineProps): ReactNode {\n",
+  "original": "export function CenterBaseline(props: CenterBaselineProps): ReactNode {\n  let domProps = filterDOMProps(props);\n  return (\n    <div\n      {...domProps}\n      slot={props.slot}\n      style={props.style}\n      className={mergeStyles(styles, props.styles) + ' ' + centerBaselineBefore}>\n      {props.children}\n    </div>\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/react-stately/src/virtualizer/utils.ts\n\n/** Returns whether two sets are equal. */\nexport function isSetEqual<T>(a: Set<T>, b: Set<T>): boolean {\n",
+  "original": "export function isSetEqual<T>(a: Set<T>, b: Set<T>): boolean {\n  if (a === b) {\n    return true;\n  }\n\n  if (a.size !== b.size) {\n    return false;\n  }\n\n  for (let key of a) {\n    if (!b.has(key)) {\n      return false;\n    }\n  }\n\n  return true;\n}\n",
+  "stage1": "export function isSetEqual<T>(a: Set<T>, b: Set<T>): boolean {\n\n  if (a.size !== b.size) {\n    return false\n  }\n\n  for (let i = 0; i < a.size; i++) {\n    if (a.get(i) !== b.get(i)) {\n      return false\n    }\n  }\n\n  return true\n}",
+  "stage2": "export function isSetEqual<T>(a: Set<T>, b: Set<T>): boolean {\n\n  if (a.size !== b.size) {\n    return false;\n  }\n\n  for (let i = 0; i < a.size; i++) {\n    if (!b.has(a[i])) {\n      return false;\n    }\n  }\n\n  return true;\n}"
+ },
+ {
+  "doc": "// packages/@internationalized/date/src/queries.ts\nimport {CalendarDate, CalendarDateTime, DateValue, ZonedDateTime} from './CalendarDate';\n\n/** Returns whether the given dates occur on the same day, and are of the same calendar system. */\nexport function isEqualDay(a: DateValue, b: DateValue): boolean {\n",
+  "original": "export function isEqualDay(a: DateValue, b: DateValue): boolean {\n  return isEqualCalendar(a.calendar, b.calendar) && isSameDay(a, b);\n}\n",
+  "stage1": null,
+  "stage2": "export function isEqualDay(a: DateValue, b: DateValue): boolean {\n\n  if (a === b) {\n    return true;\n  }\n\n  if (a === null || b === null) {\n    return false;\n  }\n\n  if (a instanceof Date && b instanceof Date) {\n    return a.getTime() === b.getTime();\n  }\n\n  if (a instanceof Date && b instanceof Date) {\n    return a.getTime() === b.getTime();\n  }\n\n  return false;\n}"
+ },
+ {
+  "doc": "// devtools/projects/ng-devtools-backend/src/lib/shared/utils/log.ts\n\n/**\n * Log Angular DevTools user-facing messages.\n * Use `debugLog` for dev-only messages.\n */\nexport function log(...data: any[]) {\n",
+  "original": "export function log(...data: any[]) {\n  userLogInternal('log', ...data);\n}\n",
+  "stage1": "export function log(...data: any[]) {\n}",
+  "stage2": "export function log(...data: any[]) {\n\n  if (data.length === 0) {\n    console.log(...data);\n    return;\n  }\n\n  console.log(...data);\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/ai/src/PromptField.tsx\nimport {Menu, MenuItem, MenuItemProps, MenuTrigger} from '@react-spectrum/s2/Menu';\nexport interface InsertTextMenuItemProps extends Omit<\n  MenuItemProps,\n  | 'UNSAFE_className'\n  | 'UNSAFE_style'\n  | 'download'\n  | 'href'\n  | 'hrefLang'\n  | 'ping'\n  | 'referrerPolicy'\n  | 'rel'\n  | 'routerOptions'\n  | 'target'\n  | 'value'\n> {\n  text: string;\n}\n\n/**\n * InsertTextMenuItem inserts plain text into the PromptField from within an InsertMenuButton.\n */\nexport function InsertTextMenuItem(props: InsertTextMenuItemProps) {\n",
+  "original": "export function InsertTextMenuItem(props: InsertTextMenuItemProps) {\n  let insert = useInsertPromptSegment([{type: 'text', text: props.text}]);\n\n  return (\n    <MenuItem\n      {...props}\n      onAction={() => {\n        insert();\n        props.onAction?.();\n      }}\n    />\n  );\n}\n",
+  "stage1": null,
+  "stage2": null
+ },
+ {
+  "doc": "// packages/cli-helpers/src/lib/paths.ts\nimport { getPaths as _getPaths } from '@redwoodjs/project-config'\nimport { colors } from './colors.js'\n\n/**\n * This wraps the core version of getPaths into something that catches the exception\n * and displays a helpful error message.\n */\nexport function getPaths() {\n",
+  "original": "export function getPaths() {\n  try {\n    return _getPaths()\n  } catch (e) {\n    if (isErrorWithMessage(e)) {\n      console.error(colors.error(e.message))\n    }\n\n    process.exit(1)\n  }\n}\n",
+  "stage1": "export function getPaths() {\n\n  const paths = getPaths()\n  const errors = paths.map(p => {\n    const error = new Error(p)\n    error.stack = error.stack\n\n    return error\n  })\n\n  return errors\n}",
+  "stage2": "export function getPaths() {\n\n  const paths = getPaths()\n\n  return paths\n}"
+ },
+ {
+  "doc": "// packages/@react-spectrum/s2/style/tokens.ts\n\n/**\n * This swaps between white or black based on the background color. After testing against all RGB\n * background colors, 49.44 minimizes the number of WCAG 4.5:1 contrast failures.\n */\nexport function autoStaticColor(bg = 'var(--s2-container-bg)', alpha = 1): string {\n",
+  "original": "export function autoStaticColor(bg = 'var(--s2-container-bg)', alpha = 1): string {\n  return `lch(from ${bg} calc((49.44 - l) * infinity) 0 0 / ${alpha})`;\n}\n",
+  "stage1": "export function autoStaticColor(bg = 'var(--s2-container-bg)', alpha = 1): string {\n\n\tconst color = new Color(bg);\n\tcolor.alpha = alpha;\n\tcolor.appendChild(bg);\n\n\treturn color;\n}",
+  "stage2": "export function autoStaticColor(bg = 'var(--s2-container-bg)', alpha = 1): string {\n\n  const bgAlpha = bg.replace('var(--s2-core-color-', 'var(--s2-core-color-text))')\n  const alphaAlpha = alpha * (1 - alpha)\n\n  return `rgba(${bgAlpha}, ${bgAlpha})`\n}"
+ },
+ {
+  "doc": "// packages/react-aria/src/tooltip/useTooltip.ts\nimport {filterDOMProps} from '../utils/filterDOMProps';\nimport {mergeProps} from '../utils/mergeProps';\nimport {TooltipTriggerState} from 'react-stately/useTooltipTriggerState';\nimport {useHover} from '../interactions/useHover';\nexport interface AriaTooltipProps extends TooltipProps, DOMProps, AriaLabelingProps {}\nexport interface TooltipAria {\n  /**\n   * Props for the tooltip element.\n   */\n  tooltipProps: DOMAttributes;\n}\n\n/**\n * Provides the accessibility implementation for a Tooltip component.\n */\nexport function useTooltip(props: AriaTooltipProps, state?: TooltipTriggerState): TooltipAria {\n",
+  "original": "export function useTooltip(props: AriaTooltipProps, state?: TooltipTriggerState): TooltipAria {\n  let domProps = filterDOMProps(props, {labelable: true});\n\n  let {hoverProps} = useHover({\n    onHoverStart: () => state?.open(true),\n    onHoverEnd: () => state?.close()\n  });\n\n  return {\n    tooltipProps: mergeProps(domProps, hoverProps, {\n      role: 'tooltip'\n    })\n  };\n}\n",
+  "stage1": null,
+  "stage2": "export function useTooltip(props: AriaTooltipProps, state?: TooltipTriggerState): TooltipAria {\n\n  const {tooltipProps, ariaLabel} = props;\n\n  const triggerState = useHover(state);\n  const triggerProps = filterDOMProps(props, triggerState);\n\n  const trigger = triggerProps.children;\n\n  return {\n    tooltipProps,\n    trigger,\n    state,\n    triggerProps,\n  };\n}"
+ },
+ {
+  "doc": "// packages/vite/src/rsc/utils.ts\n\n/**\n * This function ensures we load the version of React that's been imported with\n * the react-server condition.\n */\nexport async function importRscReact() {\n",
+  "original": "export async function importRscReact() {\n  if (globalThis.__rwjs__vite_rsc_runtime) {\n    const reactMod =\n      await globalThis.__rwjs__vite_rsc_runtime.executeUrl('react')\n    return reactMod.default\n  }\n\n  return import('react')\n}\n",
+  "stage1": null,
+  "stage2": null
+ }
+]

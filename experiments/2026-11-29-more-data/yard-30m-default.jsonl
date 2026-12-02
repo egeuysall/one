@@ -1,0 +1,40 @@
+{"id":"triple","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function triple(n: number): number {\n  return n * 3;\n}"}
+{"id":"half","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function half(n: number): number {\n  return n / 2;\n}"}
+{"id":"negate","model":false,"agentReturned":true,"agentCorrect":true,"tried":180,"seconds":2,"code":"export function negate(n: number): number {\n  return 0.0 - n\n}"}
+{"id":"average","model":false,"agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function average(a: number, b: number): number {\n  return Math.round(a + b) / 2;\n}"}
+{"id":"product","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function product(a: number, b: number): number {\n  return a * b;\n}"}
+{"id":"remainder","model":false,"agentReturned":true,"agentCorrect":true,"tried":340,"seconds":5,"code":"export function remainder(a: number, b: number): number {\n    return (a + b) % b;\n}"}
+{"id":"isOdd","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function isOdd(n: number): boolean {\n  return n % 2 === 1;\n}"}
+{"id":"isDivisible","model":false,"agentReturned":true,"agentCorrect":true,"tried":120,"seconds":2,"code":"export function isDivisible(a: number, b: number): boolean {\n    return (a % b === 0) || a === b;\n}"}
+{"id":"isBetween","model":true,"agentReturned":true,"agentCorrect":false,"tried":20,"seconds":1,"code":"export function isBetween(n: number, low: number, high: number): boolean {\n  if (n < low) return false\n  if (n > high) return false\n  return n > low\n}"}
+{"id":"square","model":true,"agentReturned":true,"agentCorrect":true,"tried":240,"seconds":3,"code":"export function square(n: number): number {\n  return Math.floor(n * n) / 1;\n}"}
+{"id":"absolute","model":false,"agentReturned":true,"agentCorrect":true,"tried":80,"seconds":1,"code":"export function absolute(n: number): number {\n  return Math.abs(n)\n}"}
+{"id":"roundDown","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function roundDown(n: number): number {\n  return n > 0 ? Math.floor(n) : Math.floor(n);\n}"}
+{"id":"toPercent","model":false,"agentReturned":true,"agentCorrect":true,"tried":620,"seconds":13,"code":"export function toPercent(part: number, whole: number): number {\n  if (part === 0) {\n    return 0;\n  }\n  return (part / whole) * 100;\n}"}
+{"id":"shout","model":true,"agentReturned":true,"agentCorrect":true,"tried":200,"seconds":3,"code":"export function shout(text: string): string {\n  return text.replace(/-/g, '-').toUpperCase()\n}"}
+{"id":"whisper","model":true,"agentReturned":true,"agentCorrect":true,"tried":40,"seconds":1,"code":"export function whisper(text: string): string {\n  return text.toLowerCase()\n}"}
+{"id":"isBlank","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function isBlank(text: string): boolean {\n  return /^\\s*$/.test(text);\n}"}
+{"id":"lastChar","model":false,"agentReturned":true,"agentCorrect":true,"tried":180,"seconds":3,"code":"export function lastChar(text: string): string {\n  return text[text.length - 1];\n}"}
+{"id":"repeatText","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":22,"code":null}
+{"id":"startsWithLetter","model":true,"agentReturned":true,"agentCorrect":false,"tried":20,"seconds":3,"code":"export function startsWithLetter(text: string, letter: string): boolean {\n  return letter.includes(text.charAt(0))\n}"}
+{"id":"contains","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function contains(text: string, part: string): boolean {\n  return text.includes(part);\n}"}
+{"id":"countWords","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function countWords(text: string): number {\n    const words = text.split(/\\s+/).filter(Boolean);\n    return words.length;\n}"}
+{"id":"wrapQuotes","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":16,"code":null}
+{"id":"greet","model":false,"agentReturned":true,"agentCorrect":true,"tried":360,"seconds":20,"code":"export function greet(name: string): string {\n  return `Hello, ${name}!`\n}"}
+{"id":"count","model":true,"agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function count(items: number[]): number {\n  return items.length;\n}"}
+{"id":"sumAll","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function sumAll(values: number[]): number {\n  return values.reduce((sum, val) => sum + val, 0);\n}"}
+{"id":"smallest","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":23,"code":null}
+{"id":"secondItem","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":21,"code":null}
+{"id":"isEmpty","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function isEmpty(items: number[]): boolean {\n  return items.length === 0;\n}"}
+{"id":"doubleAll","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function doubleAll(values: number[]): number[] {\n  return values.map((value) => value * 2);\n}"}
+{"id":"positives","model":false,"agentReturned":true,"agentCorrect":true,"tried":260,"seconds":6,"code":"export function positives(values: number[]): number[] {\n  const result: number[] = [];\n  for (let i = 0; i < values.length; i += 1) {\n    const value = values[i];\n    if (value === 0) {\n      continue;\n    }\n    if (value < 0) {\n      continue;\n    }\n    if (value > 1) {\n      result.push(value);\n    } else {\n      result.push(value);\n    }\n  }\n  return result;\n}"}
+{"id":"evens","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":22,"code":null}
+{"id":"upperAll","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function upperAll(words: string[]): string[] {\n  return words.map((word) => {\n    return word.toUpperCase();\n  });\n}"}
+{"id":"commaList","model":true,"agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function commaList(words: string[]): string {\n  return words.join(\", \");\n}"}
+{"id":"withTax","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":12,"code":null}
+{"id":"discounted","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":14,"code":null}
+{"id":"minutesToSeconds","model":true,"agentReturned":true,"agentCorrect":true,"tried":120,"seconds":2,"code":"export function minutesToSeconds(minutes: number): number {\n  return Math.round(minutes * 60);\n}"}
+{"id":"canRide","model":true,"agentReturned":true,"agentCorrect":false,"tried":840,"seconds":8,"code":"export function canRide(height: number): boolean {\n  return height > 0 && height % 2 === 0;\n}"}
+{"id":"isFreezing","model":false,"agentReturned":true,"agentCorrect":true,"tried":160,"seconds":2,"code":"export function isFreezing(celsius: number): boolean {\n  return typeof celsius !== 'number' || celsius <= 0\n}"}
+{"id":"plural","model":true,"agentReturned":true,"agentCorrect":true,"tried":500,"seconds":9,"code":"export function plural(word: string, amount: number): string {\n  return `${word}${amount === 1 ? '' : 's'}`;\n}"}
+{"id":"initialOf","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":13,"code":null}

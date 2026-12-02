@@ -1,0 +1,40 @@
+{"id":"triple","model":false,"agentReturned":true,"agentCorrect":true,"tried":160,"seconds":2,"code":"export function triple(n: number): number {\n  return n + n + n\n  return n\n}"}
+{"id":"half","model":false,"agentReturned":true,"agentCorrect":true,"tried":900,"seconds":18,"code":"export function half(n: number): number {\n  return (n + n) / 4;\n}"}
+{"id":"negate","model":true,"agentReturned":true,"agentCorrect":true,"tried":800,"seconds":8,"code":"export function negate(n: number): number {\n  return Math.floor(n) - n * 2\n}"}
+{"id":"average","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"product","model":false,"agentReturned":true,"agentCorrect":true,"tried":180,"seconds":2,"code":"export function product(a: number, b: number): number {\n  return b * a\n}"}
+{"id":"remainder","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function remainder(a: number, b: number): number {\n  return a % b;\n}"}
+{"id":"isOdd","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function isOdd(n: number): boolean {\n  return (n & 1) === 1\n}"}
+{"id":"isDivisible","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":11,"code":null}
+{"id":"isBetween","model":false,"agentReturned":true,"agentCorrect":false,"tried":960,"seconds":10,"code":"export function isBetween(n: number, low: number, high: number): boolean {\n  return (n === 0 || n > high) === false\n}"}
+{"id":"square","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function square(n: number): number {\n  return n * n\n}"}
+{"id":"absolute","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":10,"code":null}
+{"id":"roundDown","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function roundDown(n: number): number {\n  return Math.floor(n);\n}"}
+{"id":"toPercent","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":10,"code":null}
+{"id":"shout","model":false,"agentReturned":true,"agentCorrect":true,"tried":200,"seconds":4,"code":"export function shout(text: string): string {\n  return text.replace(/-/g, '-').toUpperCase()\n}"}
+{"id":"whisper","model":false,"agentReturned":true,"agentCorrect":true,"tried":40,"seconds":1,"code":"export function whisper(text: string): string {\n  return text.toLowerCase()\n}"}
+{"id":"isBlank","model":false,"agentReturned":true,"agentCorrect":true,"tried":40,"seconds":1,"code":"export function isBlank(text: string): boolean {\n  return text.trim() === '' || text.trim() === ''\n}"}
+{"id":"lastChar","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"repeatText","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":14,"code":null}
+{"id":"startsWithLetter","model":false,"agentReturned":true,"agentCorrect":true,"tried":640,"seconds":9,"code":"export function startsWithLetter(text: string, letter: string): boolean {\n  return text.startsWith(text) && text.startsWith(letter)\n}"}
+{"id":"contains","model":false,"agentReturned":true,"agentCorrect":true,"tried":440,"seconds":4,"code":"export function contains(text: string, part: string): boolean {\n  return text.includes(part)\n}"}
+{"id":"countWords","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":14,"code":null}
+{"id":"wrapQuotes","model":false,"agentReturned":true,"agentCorrect":true,"tried":120,"seconds":1,"code":"export function wrapQuotes(text: string): string {\n  return JSON.stringify(text)\n}"}
+{"id":"greet","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"count","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":1,"code":"export function count(items: number[]): number {\n  return items.length > 0 ? items.length : items.length\n}"}
+{"id":"sumAll","model":true,"agentReturned":true,"agentCorrect":true,"tried":60,"seconds":1,"code":"export function sumAll(values: number[]): number {\n  return values.reduce((acc, i) => acc + i, 0);\n}"}
+{"id":"smallest","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":14,"code":null}
+{"id":"secondItem","model":true,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"isEmpty","model":false,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":0,"code":"export function isEmpty(items: number[]): boolean {\n  return items.length === 0;\n}"}
+{"id":"doubleAll","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":38,"code":null}
+{"id":"positives","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":25,"code":null}
+{"id":"evens","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":12,"code":null}
+{"id":"upperAll","model":false,"agentReturned":true,"agentCorrect":true,"tried":440,"seconds":4,"code":"export function upperAll(words: string[]): string[] {\n  return [...words].map((x) => x.toUpperCase());\n}"}
+{"id":"commaList","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":13,"code":null}
+{"id":"withTax","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"discounted","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"minutesToSeconds","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":10,"code":null}
+{"id":"canRide","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}
+{"id":"isFreezing","model":false,"agentReturned":true,"agentCorrect":true,"tried":160,"seconds":2,"code":"export function isFreezing(celsius: number): boolean {\n  return typeof celsius !== 'number' || celsius <= 0\n}"}
+{"id":"plural","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":14,"code":null}
+{"id":"initialOf","model":false,"agentReturned":false,"agentCorrect":false,"tried":960,"seconds":8,"code":null}

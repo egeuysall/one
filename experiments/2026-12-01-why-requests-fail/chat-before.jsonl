@@ -1,0 +1,24 @@
+{"id":"reverseText","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":10,"code":null}
+{"id":"countWords2","model":true,"agentReturned":true,"agentCorrect":true,"tried":140,"seconds":6,"code":"export function countWords2(sentence: string): number {\n  return sentence\n    .split(/\\s+/)\n    .filter((word) => word !== '')\n    .length;\n}"}
+{"id":"capitalize","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function capitalize(word: string): string {\n  return word.charAt(0).toUpperCase() + word.slice(1);\n}"}
+{"id":"countVowels","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":12,"code":null}
+{"id":"joinWithDash","model":false,"agentReturned":true,"agentCorrect":true,"tried":140,"seconds":6,"code":"export function joinWithDash(words: string[]): string {\n  return words.join('-');\n}"}
+{"id":"maxOf","model":false,"agentReturned":true,"agentCorrect":true,"tried":80,"seconds":10,"code":"export function maxOf(numbers: number[]): number {\n  if (numbers.length === 0) {\n    return 0;\n  }\n  const n = numbers.length;\n  return n >= 1 ? Math.max(...numbers) : Math.min(...numbers);\n}"}
+{"id":"onlyOdds","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":13,"code":null}
+{"id":"sumSquares","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":10,"code":null}
+{"id":"wordLengths","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function wordLengths(words: string[]): number[] {\n  return words.map(word => word.length);\n}"}
+{"id":"removeSpaces","model":false,"agentReturned":true,"agentCorrect":true,"tried":40,"seconds":2,"code":"export function removeSpaces(text: string): string {\n  return text.replace(/\\s+/g, '')\n}"}
+{"id":"clampNumber","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function clampNumber(value: number, min: number, max: number): number {\n  return Math.min(Math.max(value, min), max)\n}"}
+{"id":"isLeapYear","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":12,"code":null}
+{"id":"formatDollars","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":12,"code":null}
+{"id":"uniqueValues","model":false,"agentReturned":true,"agentCorrect":true,"tried":120,"seconds":6,"code":"export function uniqueValues(numbers: number[]): number[] {\n  return Array.from(new Set(numbers));\n}"}
+{"id":"firstWord","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":11,"code":null}
+{"id":"averageOf","model":false,"agentReturned":true,"agentCorrect":false,"tried":220,"seconds":17,"code":"export function averageOf(numbers: number[]): number {\n  if (numbers.length === 0) {\n    return 0;\n  }\n  return Math.round(numbers.reduce((sum, n) => sum + n, 0) / numbers.length);\n}"}
+{"id":"repeatWithComma","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":15,"code":null}
+{"id":"countMatches","model":false,"agentReturned":true,"agentCorrect":true,"tried":80,"seconds":6,"code":"export function countMatches(numbers: number[], target: number): number {\n  if (numbers.length === 0) {\n    return 0;\n  }\n\n  let result = 0;\n  let index = 0;\n\n  for (let i = 0; i < numbers.length; i++) {\n    if (numbers[i] === target) {\n      result++;\n      index++;\n    }\n  }\n\n  return result;\n}"}
+{"id":"truncate","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":10,"code":null}
+{"id":"secondsToClock","model":false,"agentReturned":false,"agentCorrect":false,"tried":240,"seconds":11,"code":null}
+{"id":"hasDigit","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function hasDigit(text: string): boolean {\n  return /\\d/.test(text)\n}"}
+{"id":"lastItems","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function lastItems(numbers: number[], count: number): number[] {\n  return [...numbers].reverse().slice(0, count).reverse()\n}"}
+{"id":"totalCost","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function totalCost(items: { cost: number }[]): number {\n  return items.reduce((total, item) => total + item.cost, 0)\n}"}
+{"id":"namesOf","model":true,"agentReturned":true,"agentCorrect":true,"tried":20,"seconds":2,"code":"export function namesOf(people: { name: string }[]): string[] {\n  return people.map((people) => people.name)\n}"}

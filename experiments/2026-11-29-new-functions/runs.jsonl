@@ -1,0 +1,32 @@
+{"id":"cube","arm":"old","returned":false,"correct":false,"tried":120,"seconds":85,"code":null}
+{"id":"cube","arm":"new","returned":false,"correct":false,"tried":240,"seconds":156,"code":null}
+{"id":"increment","arm":"new","returned":true,"correct":true,"tried":40,"seconds":39,"code":"export function increment(n: number): number {\n  return n + 1\n}"}
+{"id":"increment","arm":"old","returned":false,"correct":false,"tried":120,"seconds":100,"code":null}
+{"id":"decrement","arm":"old","returned":true,"correct":false,"tried":20,"seconds":11,"code":"export function decrement(a: number): number {\n  return a + Math.min(a, -1);\n}"}
+{"id":"decrement","arm":"new","returned":true,"correct":true,"tried":200,"seconds":142,"code":"export function decrement(n: number): number {\n  return Number(n) - 1\n}"}
+{"id":"isZero","arm":"new","returned":true,"correct":true,"tried":20,"seconds":17,"code":"export function isZero(n: number): boolean {\n  return n === 0 || n === 0 || n === 19\n}"}
+{"id":"isZero","arm":"old","returned":true,"correct":true,"tried":20,"seconds":5,"code":"export function isZero(a: number): boolean {\n  return (a === 0 || a === 0 || a === 19)\n}"}
+{"id":"isNegative","arm":"old","returned":false,"correct":false,"tried":120,"seconds":64,"code":null}
+{"id":"isNegative","arm":"new","returned":true,"correct":true,"tried":40,"seconds":31,"code":"export function isNegative(n: number): boolean {\n  return !Number.isNaN(n) && n < 0 || n < n;\n}"}
+{"id":"difference","arm":"new","returned":true,"correct":true,"tried":160,"seconds":96,"code":"export function difference(a: number, b: number): number {\n  return a - b\n}"}
+{"id":"difference","arm":"old","returned":false,"correct":false,"tried":120,"seconds":71,"code":null}
+{"id":"isEqual","arm":"old","returned":true,"correct":true,"tried":20,"seconds":14,"code":"export function isEqual(a: number, b: number): boolean {\n  return a === b\n}"}
+{"id":"isEqual","arm":"new","returned":true,"correct":true,"tried":20,"seconds":16,"code":"export function isEqual(a: number, b: number): boolean {\n  return a === b\n}"}
+{"id":"trimText","arm":"new","returned":true,"correct":true,"tried":20,"seconds":18,"code":"export function trimText(text: string): string {\n  return text.trim().replace(/\\s+/g, ' ').trim()\n}"}
+{"id":"trimText","arm":"old","returned":true,"correct":true,"tried":20,"seconds":23,"code":"export function trimText(a: string): string {\n  return a.replace(/\\s+/g, ' ').trim()\n}"}
+{"id":"textLength","arm":"old","returned":true,"correct":true,"tried":80,"seconds":72,"code":"export function textLength(a: string): number {\n    return (a.length - a.length) + (a.length - a.length) + a.length;\n}"}
+{"id":"textLength","arm":"new","returned":true,"correct":true,"tried":20,"seconds":14,"code":"export function textLength(text: string): number {\n  return text.length\n}"}
+{"id":"firstChar","arm":"new","returned":false,"correct":false,"tried":240,"seconds":177,"code":null}
+{"id":"firstChar","arm":"old","returned":false,"correct":false,"tried":120,"seconds":102,"code":null}
+{"id":"exclaim","arm":"old","returned":false,"correct":false,"tried":120,"seconds":113,"code":null}
+{"id":"exclaim","arm":"new","returned":false,"correct":false,"tried":240,"seconds":191,"code":null}
+{"id":"joinWords","arm":"new","returned":true,"correct":true,"tried":20,"seconds":3,"code":"export function joinWords(items: string[]): string {\n  return items.join(' ')\n}"}
+{"id":"joinWords","arm":"old","returned":false,"correct":false,"tried":120,"seconds":94,"code":null}
+{"id":"largest","arm":"old","returned":false,"correct":false,"tried":120,"seconds":85,"code":null}
+{"id":"largest","arm":"new","returned":true,"correct":false,"tried":20,"seconds":16,"code":"export function largest(values: number[]): number {\n  if (values.length === 0) {\n    return 0\n  }\n  if (values.length === 1) {\n    return values[0]\n  }\n  const left = values[1]\n  return left\n}"}
+{"id":"odds","arm":"new","returned":false,"correct":false,"tried":240,"seconds":201,"code":null}
+{"id":"odds","arm":"old","returned":false,"correct":false,"tried":120,"seconds":80,"code":null}
+{"id":"hasItem","arm":"old","returned":false,"correct":false,"tried":120,"seconds":88,"code":null}
+{"id":"hasItem","arm":"new","returned":true,"correct":false,"tried":60,"seconds":48,"code":"export function hasItem(a: number[], b: number): boolean {\n  return b % 1 === b % 1 && b % 2 === 0;\n}"}
+{"id":"fullName","arm":"new","returned":false,"correct":false,"tried":240,"seconds":195,"code":null}
+{"id":"fullName","arm":"old","returned":false,"correct":false,"tried":120,"seconds":87,"code":null}

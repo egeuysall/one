@@ -1,0 +1,946 @@
+[
+ {
+  "repo": "supabase/supabase",
+  "commit": "64433ecf691cec09125965bebaeec6e9d2afd491"
+ },
+ {
+  "repo": "vercel/next.js",
+  "commit": "751305e2bc3675e93b07571dfb5a9e21f201c8bf"
+ },
+ {
+  "repo": "microsoft/vscode",
+  "commit": "aae4658c200c33aafaf3d09cb40c13a472c42af0"
+ },
+ {
+  "repo": "microsoft/TypeScript",
+  "commit": "648048e913380d5a4f3f3cb34c09f36617c72b3e"
+ },
+ {
+  "repo": "angular/angular",
+  "commit": "99535e17870888c4060674cd5f9d1c49cc46e7b7"
+ },
+ {
+  "repo": "nestjs/nest",
+  "commit": "cc26a1d34fbf12ad74c69c011101b7c43bb973d1"
+ },
+ {
+  "repo": "trpc/trpc",
+  "commit": "ebd9153308da5d49bf812d7933501c71de9432e2"
+ },
+ {
+  "repo": "prisma/prisma",
+  "commit": "ed859183b5279ff62271bf2afc0be27240d73a85"
+ },
+ {
+  "repo": "drizzle-team/drizzle-orm",
+  "commit": "3bcb6a27ec1f4f1602aeeb0af2f5aec61010d72d"
+ },
+ {
+  "repo": "TanStack/query",
+  "commit": "e7916a9e2eb695531fe3aa7bc9983e3bc734889a"
+ },
+ {
+  "repo": "TanStack/router",
+  "commit": "7d3d3cac8c8d89a117a2c9eb879593e0b73c3fbe"
+ },
+ {
+  "repo": "TanStack/table",
+  "commit": "6d48b56fa6391526b9e38214e13b46e90d5e9501"
+ },
+ {
+  "repo": "vuejs/core",
+  "commit": "6a04291c82f6e4f82864d5ac3b13970862d8bf91"
+ },
+ {
+  "repo": "sveltejs/svelte",
+  "commit": "283af53ae7be5822cd05c1745670c9cb15fde0f0"
+ },
+ {
+  "repo": "vitejs/vite",
+  "commit": "10889fad8973de24900212c2c487de433aa66763"
+ },
+ {
+  "repo": "vitest-dev/vitest",
+  "commit": "1f950e463a3c3bbec6670917603f43e345c5c761"
+ },
+ {
+  "repo": "eslint/eslint",
+  "commit": "438aa9fd57d51f9b09c3d34ad5850c5b2d676329"
+ },
+ {
+  "repo": "typescript-eslint/typescript-eslint",
+  "commit": "904973196321a8b480ae4da7414c7dfbd2dbc9ac"
+ },
+ {
+  "repo": "colinhacks/zod",
+  "commit": "d40c329910436e528d3c26cb1b9179e05abebf05"
+ },
+ {
+  "repo": "calcom/cal.com",
+  "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1"
+ },
+ {
+  "repo": "payloadcms/payload",
+  "commit": "714930c22cb151c6e6da91d09c92efbed85ab307"
+ },
+ {
+  "repo": "excalidraw/excalidraw",
+  "commit": "4a12effe9a774816dcdaf2cd9d40adf3c246c9b5"
+ },
+ {
+  "repo": "ant-design/ant-design",
+  "commit": "3117ecc1aa1f4f91a378fba6ec2fefebdc3c50d2"
+ },
+ {
+  "repo": "mui/material-ui",
+  "commit": "5855b60ccd5c4f901de0203fe6bee5f53c4a902d"
+ },
+ {
+  "repo": "shadcn-ui/ui",
+  "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7"
+ },
+ {
+  "repo": "radix-ui/primitives",
+  "commit": "eb3a2b7091293e27df8f9ba906632d8daa3d81a3"
+ },
+ {
+  "repo": "chakra-ui/chakra-ui",
+  "commit": "f8fb0c1110d6919b7261afab877bd9adccf8276a"
+ },
+ {
+  "repo": "mantinedev/mantine",
+  "commit": "49e2bcbfe10f2b231370cd7761d7e777dcca5f16"
+ },
+ {
+  "repo": "storybookjs/storybook",
+  "commit": "95d5a5bd1ea01633203cd7c5528bfae3c2f4c3a9"
+ },
+ {
+  "repo": "apollographql/apollo-client",
+  "commit": "0ff461cb235b98f9940b0e333ad7d6b5c2c71ffb"
+ },
+ {
+  "repo": "redwoodjs/graphql",
+  "commit": "a7852fb92d0e4ac2bcce1d9a755717ba6cf53ffd"
+ },
+ {
+  "repo": "remix-run/react-router",
+  "commit": "2b87b3182acd12fb94dd48f8aba21941f83bfc8f"
+ },
+ {
+  "repo": "solidjs/solid",
+  "commit": "caba92afbb7e0e3a955562bfddb33d9f7b1b3fd3"
+ },
+ {
+  "repo": "builderio/qwik",
+  "commit": "a4576f97d43772c92bc6b59e1dfb59bbc130120d"
+ },
+ {
+  "repo": "facebook/lexical",
+  "commit": "4aa11ac91a47f5b611a081122861a52fa39a6715"
+ },
+ {
+  "repo": "ueberdosis/tiptap",
+  "commit": "996c34ca91818c82a671eb4253892df94e07f399"
+ },
+ {
+  "repo": "open-telemetry/opentelemetry-js",
+  "commit": "2f3bb1de46df8b9bc620f17fefeb203bb826597b"
+ },
+ {
+  "repo": "aws/aws-cdk",
+  "commit": "db38f4142bcfbe77e53386bdfdacc4ce0fdcdfed"
+ },
+ {
+  "repo": "pulumi/pulumi-awsx",
+  "commit": "3f8aafcdf590a8d241365fee18f50cc4072b6447"
+ },
+ {
+  "repo": "backstage/backstage",
+  "commit": "a7a9d7db6d6bde33b2b72186b19ee141ff9daa5f"
+ },
+ {
+  "repo": "microsoft/playwright",
+  "commit": "f0d64ab8bfb9f6854bb26766d7b6d1beae705f0c"
+ },
+ {
+  "repo": "puppeteer/puppeteer",
+  "commit": "98faaaceef4f9992d3694eaf6b341e36e330343b"
+ },
+ {
+  "repo": "langchain-ai/langchainjs",
+  "commit": "f8879c4b43152a82ca5282306b19df1b84b3dd65"
+ },
+ {
+  "repo": "elysiajs/elysia",
+  "commit": "e212071ad4197cadcb9d95027ba8b9d1dea9dd20"
+ },
+ {
+  "repo": "fastify/fastify",
+  "commit": "a319fa2dfcfa03452a555c621afb867634946b23"
+ },
+ {
+  "repo": "sequelize/sequelize",
+  "commit": "6f4cca6a74639b5d057f3823359489b52902191e"
+ },
+ {
+  "repo": "typeorm/typeorm",
+  "commit": "e05d5e7e87a4e5b505aa2ab9d9a2b30c39cbb799"
+ },
+ {
+  "repo": "mikro-orm/mikro-orm",
+  "commit": "4034db9ead15c01f0504b28957505b6e22013e14"
+ },
+ {
+  "repo": "ReactiveX/rxjs",
+  "commit": "60d632c3878d7237f2d405d9517091899d553f6d"
+ },
+ {
+  "repo": "Effect-TS/effect",
+  "commit": "3260f0d3535bf9c711e131a8d25c626f6de44580"
+ },
+ {
+  "repo": "triggerdotdev/trigger.dev",
+  "commit": "94b5d19cca0b9658cdde553c4360db54ec864031"
+ },
+ {
+  "repo": "home-assistant/frontend",
+  "commit": "f2b2c92bddb4bce5955d93de14bb4f8e62215df3"
+ },
+ {
+  "repo": "adobe/react-spectrum",
+  "commit": "41437456ac83aa4ede752cc1496057da79a765c5"
+ },
+ {
+  "repo": "desktop/desktop",
+  "commit": "b668ecbac86e2b73a393c3ea1c45ef4044159a17"
+ },
+ {
+  "repo": "hoppscotch/hoppscotch",
+  "commit": "f690151d3f262c97305f87ddf141c6c39699b21e"
+ },
+ {
+  "repo": "refinedev/refine",
+  "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467"
+ },
+ {
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "commit": "2fedced3fab971eb3cf8d18982427fdbedf8cb69"
+ },
+ {
+  "repo": "tailwindlabs/tailwindcss",
+  "commit": "f95406ebb8d9c53d377e0ebb5467c318704c93cf"
+ },
+ {
+  "repo": "Eugeny/tabby",
+  "commit": "dc72f059410a5dd51bfd9ca40242abc9d04579ec"
+ },
+ {
+  "repo": "apache/echarts",
+  "commit": "34f4d927eafe251f26f63afd3aeefa30f2feba30"
+ },
+ {
+  "repo": "meta/docusaurus",
+  "commit": "f42dfa23cabe9be61a8e408779114bc2f424e587"
+ },
+ {
+  "repo": "marktext/marktext",
+  "commit": "95a14e5c9b3049c465eeb8b01ac94bb7678cc845"
+ },
+ {
+  "repo": "socketio/socket.io",
+  "commit": "c04ce00d380af51cec92d136cd6fb6631d8d8c41"
+ },
+ {
+  "repo": "nuxt/nuxt",
+  "commit": "398ec114b7527699b5f6993bbe568fb8d9e944a6"
+ },
+ {
+  "repo": "TryGhost/Ghost",
+  "commit": "bc3c8a7510b96b982cd29a4a6e11024583d8d432"
+ },
+ {
+  "repo": "ionic-team/ionic-framework",
+  "commit": "3bdc3dec8244e8682439d4163970940217a9be6e"
+ },
+ {
+  "repo": "cypress-io/cypress",
+  "commit": "b9aa11658bda283e3c8c022797d5a86453aa3d36"
+ },
+ {
+  "repo": "slidevjs/slidev",
+  "commit": "dd05e1d93e4fd1aa23ff68714f25886abac92be2"
+ },
+ {
+  "repo": "pixijs/pixijs",
+  "commit": "5e6694b9b23ba16d0449d3a7a2ff053d8ed9aaa5"
+ },
+ {
+  "repo": "reactive-resume/reactive-resume",
+  "commit": "ee033f02f652ce4b8cee544de7968c51e89a07e8"
+ },
+ {
+  "repo": "jestjs/jest",
+  "commit": "aa88f7cf0bfc7a3a2efbfcab97914886b22d4454"
+ },
+ {
+  "repo": "react-hook-form/react-hook-form",
+  "commit": "170a9e75bd4deb44d4c90ba7e196628ba95148d1"
+ },
+ {
+  "repo": "babel/babel",
+  "commit": "3e887fb0745da8aeaeb519a15434c189c355a2ba"
+ },
+ {
+  "repo": "FuelLabs/fuels-ts",
+  "commit": "cf60741cd11ca56a46c131bed17f0afd9dee2094"
+ },
+ {
+  "repo": "nolimits4web/swiper",
+  "commit": "34cb13c712aa3061651ce0056a73cfb29288ffa2"
+ },
+ {
+  "repo": "hexojs/hexo",
+  "commit": "36e6a73058cef7502291a69171f052b83eae42dd"
+ },
+ {
+  "repo": "appsmithorg/appsmith",
+  "commit": "fad14a434de2b110030fc02561088f2dd9608891"
+ },
+ {
+  "repo": "styled-components/styled-components",
+  "commit": "2adbccb48ed970826ca6b496ab118968d81688c0"
+ },
+ {
+  "repo": "umami-software/umami",
+  "commit": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a"
+ },
+ {
+  "repo": "vadimdemedes/ink",
+  "commit": "011b1d1eea07ef16cfd0c2c8e1e8ef45ef03f098"
+ },
+ {
+  "repo": "Kong/insomnia",
+  "commit": "1e266778a35581ef4fbc0b17e206037dd66886b1"
+ },
+ {
+  "repo": "xyflow/xyflow",
+  "commit": "9635a064f9d44cc10c460e3a0c9ca20ad0852450"
+ },
+ {
+  "repo": "ant-design/ant-design-pro",
+  "commit": "c70e0d89525933c4dab373143d486c93331392fb"
+ },
+ {
+  "repo": "lerna/lerna",
+  "commit": "b7293584bd95988039dde71b11715444f08d2af4"
+ },
+ {
+  "repo": "motiondivision/motion",
+  "commit": "6390e6d2ddde40128258aaa0499587505f008f1e"
+ },
+ {
+  "repo": "pear-devs/pear-desktop",
+  "commit": "37c3cb35519074a32822d79bba8ea2897c712afe"
+ },
+ {
+  "repo": "remix-run/remix",
+  "commit": "9345dc176cc92b025530537873b00965fe3b6cea"
+ },
+ {
+  "repo": "floating-ui/floating-ui",
+  "commit": "c3042f1f37d96dfadff1d8894daa31e120d89ed4"
+ },
+ {
+  "repo": "refined-github/refined-github",
+  "commit": "06d22eeac079e507b95604b770b936dd96e7a1e2"
+ },
+ {
+  "repo": "vercel/swr",
+  "commit": "8148ef012fd5b317d1e8ec2da4b2ca0673f63c0f"
+ },
+ {
+  "repo": "dream-num/univer",
+  "commit": "d11757b08f4115525096c7c6fad7b78cc5d3273c"
+ },
+ {
+  "repo": "codex-team/editor.js",
+  "commit": "5c6a3d414cd0b9f3055d547039d5289d41c02ea2"
+ },
+ {
+  "repo": "ianstormtaylor/slate",
+  "commit": "7e6e576f30b01a4ed83a9fd233cb1c5a64bf069c"
+ },
+ {
+  "repo": "fabricjs/fabric.js",
+  "commit": "37eaafb0a0fa9983ebdf0b387a5231febac2681a"
+ },
+ {
+  "repo": "transloadit/uppy",
+  "commit": "4a2a448e2c37656ef560ed5c8ee03a2859690877"
+ },
+ {
+  "repo": "statelyai/xstate",
+  "commit": "0a8dbb1d82e616b665dec1dfb311ae020c2f92b6"
+ },
+ {
+  "repo": "actualbudget/actual",
+  "commit": "65b7beca7658bb23c5692e92701b8ce34e6accf3"
+ },
+ {
+  "repo": "jitsi/jitsi-meet",
+  "commit": "452dc04554352aa67627a1bb865f0c736bf23e54"
+ },
+ {
+  "repo": "nrwl/nx",
+  "commit": "31dacc0f793c9267c2bea8d7e7438848cc68fadf"
+ },
+ {
+  "repo": "pmndrs/react-spring",
+  "commit": "f005007bef2c67e95abc6b2f03e3d5a9e2b3bdcd"
+ },
+ {
+  "repo": "nextauthjs/next-auth",
+  "commit": "a1a16a5a7780488c7449feece410033f445d0b31"
+ },
+ {
+  "repo": "mobxjs/mobx",
+  "commit": "8e70a7c8688dd2bda286833b2a1ed64bd3562a72"
+ },
+ {
+  "repo": "recharts/recharts",
+  "commit": "1a96515ddc6e17701f002e36797826466bbe4c8b"
+ },
+ {
+  "repo": "Molunerfinn/PicGo",
+  "commit": "bf4069bd3bdbec9b33d43e37df6bc91265415d47"
+ },
+ {
+  "repo": "nilbuild/driver.js",
+  "commit": "7c442ae7e2722585de297ffe97b6e3e99e951b45"
+ },
+ {
+  "repo": "bvaughn/react-virtualized",
+  "commit": "5b294ff47df7133fc69724fb3645f42fba76aaf8"
+ },
+ {
+  "repo": "angular/angular-cli",
+  "commit": "612cde0dfc7d6232413de38c5a26f5e55a4e21d0"
+ },
+ {
+  "repo": "marmelab/react-admin",
+  "commit": "4bb189f53ef7021f0a6081ce534bf3317f51b719"
+ },
+ {
+  "repo": "discordjs/discord.js",
+  "commit": "4f18e1534d3f434db4059ac784e059bae5136255"
+ },
+ {
+  "repo": "apify/crawlee",
+  "commit": "f22c4e72430e2e0ff99074c95e3a0c369741c7f2"
+ },
+ {
+  "repo": "BabylonJS/Babylon.js",
+  "commit": "6c9f18c9e49d5e37b81a0ce75086b4de62653dc9"
+ },
+ {
+  "repo": "Redocly/redoc",
+  "commit": "6cd4168887496fd77ef001c32ffa308da1c0b76c"
+ },
+ {
+  "repo": "NativeScript/NativeScript",
+  "commit": "5911fbe4740e816279bce2c34d2ee44bd677ad92"
+ },
+ {
+  "repo": "homebridge/homebridge",
+  "commit": "40cbf08eed3785fa272be7d147704b0368d7c059"
+ },
+ {
+  "repo": "neoclide/coc.nvim",
+  "commit": "075d4fcf6963741eea4ab4de59d70d06c9b54356"
+ },
+ {
+  "repo": "angular/components",
+  "commit": "196fd792c9812c370c531fc6562977bbf4a898fb"
+ },
+ {
+  "repo": "youzan/vant",
+  "commit": "7cc499279866e74b117593abf612567d5a2eb28d"
+ },
+ {
+  "repo": "super-productivity/super-productivity",
+  "commit": "d65f06ff335081aede0dd6fd194fd54149d81d53"
+ },
+ {
+  "repo": "wechaty/wechaty",
+  "commit": "e180a634cf8da791c8843b16062da66c7b494765"
+ },
+ {
+  "repo": "pubkey/rxdb",
+  "commit": "3ba811fa4f16eb8f8d81d8fa9b836cfd1dc03fb2"
+ },
+ {
+  "repo": "conwnet/github1s",
+  "commit": "98ddf0fbd549c398ffbd2bb6f62051d156d50394"
+ },
+ {
+  "repo": "darkreader/darkreader",
+  "commit": "49f3a55022176955e706b49ba9454a4548c54e56"
+ },
+ {
+  "repo": "react-bootstrap/react-bootstrap",
+  "commit": "d5ebc9cf46b55f9383368c494d7902e707026e20"
+ },
+ {
+  "repo": "react-grid-layout/react-grid-layout",
+  "commit": "ec4ab79c97448947b04601c2237b2861d94a0fcb"
+ },
+ {
+  "repo": "jhipster/generator-jhipster",
+  "commit": "4ec622a1d13175f4da733881764bc1a135791ecb"
+ },
+ {
+  "repo": "vueuse/vueuse",
+  "commit": "6680e578f1499c2071dcbf2c8e94dd0aa235745c"
+ },
+ {
+  "repo": "appium/appium",
+  "commit": "c02d855d9344ed1d7b83e83206bc5dc63244c331"
+ },
+ {
+  "repo": "palantir/blueprint",
+  "commit": "3f30780f4e8239e2ac6e46383928171bee13f92c"
+ },
+ {
+  "repo": "necolas/react-native-web",
+  "commit": "a5a05f92b3a158f0d95da085f72bf8773820b0d7"
+ },
+ {
+  "repo": "lit/lit",
+  "commit": "b17fb14470c69a68205c10b69451883da07f4dde"
+ },
+ {
+  "repo": "SBoudrias/Inquirer.js",
+  "commit": "e6d87821aba08496381eef9ddd64682cca792f0c"
+ },
+ {
+  "repo": "xtermjs/xterm.js",
+  "commit": "196f7bca6f8c60137c8ee7dbfdbb7859c5b2fe7b"
+ },
+ {
+  "repo": "pmndrs/jotai",
+  "commit": "8a0d618172650c1fb63db9afa1b9f6701734cda4"
+ },
+ {
+  "repo": "airbnb/visx",
+  "commit": "485c0359664ee8e612992defb16e1f035ed40b23"
+ },
+ {
+  "repo": "fullcalendar/fullcalendar",
+  "commit": "4c1aa07702f76cea681aa4d3849f0c45c20ea124"
+ },
+ {
+  "repo": "motion-canvas/motion-canvas",
+  "commit": "7b91435c301d530351dcf5ebb91dd139c002e405"
+ },
+ {
+  "repo": "KaTeX/KaTeX",
+  "commit": "9b2280dee4acb4da7d866dbaccad120b00949c27"
+ },
+ {
+  "repo": "rrweb-io/rrweb",
+  "commit": "8699b5c9949c01e6dfbc4c68ecc7ad83934b8eb9"
+ },
+ {
+  "repo": "graphql/graphql-js",
+  "commit": "32e9bf17471d67652ba418fb92835a6dbfdb25f5"
+ },
+ {
+  "repo": "resend/react-email",
+  "commit": "f468f95e531a6facc7064c0a62e46f32d06578d7"
+ },
+ {
+  "repo": "lyswhut/lx-music-mobile",
+  "commit": "c7ea485b7c4009fb708c043b4003269ddbe1b54f"
+ },
+ {
+  "repo": "compiler-explorer/compiler-explorer",
+  "commit": "203e30c4a7253942e94c9cc32ac93aad6fb65370"
+ },
+ {
+  "repo": "adonisjs/core",
+  "commit": "75708040aeeffe44c7d8c96c7c2abdb127970a41"
+ },
+ {
+  "repo": "tensorflow/tfjs",
+  "commit": "7f5309fef0a47545e34049903dbdae0f97285f7e"
+ },
+ {
+  "repo": "eggjs/egg",
+  "commit": "a2d2e2162e1e2a266117d032bd5fa6293749c250"
+ },
+ {
+  "repo": "baidu/amis",
+  "commit": "bfc107acdb9b97bdca2eb09bb4b1bffa67057d23"
+ },
+ {
+  "repo": "conventional-changelog/commitlint",
+  "commit": "622525d831c5e54819b1c6111f3f3ec54b504144"
+ },
+ {
+  "repo": "wasp-lang/wasp",
+  "commit": "c5f9d45188d19f92bcd402fe2874e91f7d570cc5"
+ },
+ {
+  "repo": "ether/etherpad",
+  "commit": "76f2f749c1458e1cf055e37ef449e00814d365d4"
+ },
+ {
+  "repo": "tusen-ai/naive-ui",
+  "commit": "ce8dc4d8b8b394fbbc7d9f00c2a02c77d8124ecc"
+ },
+ {
+  "repo": "vuejs/vitepress",
+  "commit": "40b2e090772ac11eac358d25ec92ee435fc2adbd"
+ },
+ {
+  "repo": "bluesky-social/social-app",
+  "commit": "6c9b59db286f96b831932d46e45dfc1202f092bf"
+ },
+ {
+  "repo": "mswjs/msw",
+  "commit": "0f87d4695dbd90ca661b6f42c508acf846bf5f51"
+ },
+ {
+  "repo": "verdaccio/verdaccio",
+  "commit": "37f33dc9e2809c66b179f6606bba8886160cb1d6"
+ },
+ {
+  "repo": "clauderic/dnd-kit",
+  "commit": "ccaf3d583903a5d0b68616310a24aec891ee0d69"
+ },
+ {
+  "repo": "leon-ai/leon",
+  "commit": "a866ccbf19363f187b4aedefd56fa9f6110ad24c"
+ },
+ {
+  "repo": "redis/node-redis",
+  "commit": "198c3704953f95904ae0bdc608fe23a36fedcb4b"
+ },
+ {
+  "repo": "sindresorhus/ky",
+  "commit": "3541888878c4d303a8bc2ad61815f4e048f55a5d"
+ },
+ {
+  "repo": "bvaughn/react-window",
+  "commit": "095d872c99ba6dac13e9fd79e4db664802b3c940"
+ },
+ {
+  "repo": "graphql/graphiql",
+  "commit": "7a6311da0c617e7d2759b59036442c6ef26ced3d"
+ },
+ {
+  "repo": "diegomura/react-pdf",
+  "commit": "eedd64b2e37fa1d0ea9d207ba0b13f0518e995ae"
+ },
+ {
+  "repo": "umijs/qiankun",
+  "commit": "82824c23ade5c4e011b40034c3d876317cb2547a"
+ },
+ {
+  "repo": "vercel/vercel",
+  "commit": "155eacfa16840e68ae54bc50ee72fc8e16733857"
+ },
+ {
+  "repo": "pqina/filepond",
+  "commit": "a80a7a98ce9732217789b868b5aef0f27c6990bb"
+ },
+ {
+  "repo": "javascript-obfuscator/javascript-obfuscator",
+  "commit": "2878d8d69e53a753a8bd2845f08314dbb46c4547"
+ },
+ {
+  "repo": "umijs/umi",
+  "commit": "62027f892486198c6e42c617e789139055549c73"
+ },
+ {
+  "repo": "rjsf-team/react-jsonschema-form",
+  "commit": "ae56b49f65413dd2344e55cd813ac7146fdfbbab"
+ },
+ {
+  "repo": "infinitered/reactotron",
+  "commit": "acdd7c73e7ecf9d8d79f6fcf9201a48aefaf270a"
+ },
+ {
+  "repo": "jupyterlab/jupyterlab",
+  "commit": "60acbdce09e2c7f513594dab2b1cc53544e00c30"
+ },
+ {
+  "repo": "redis/ioredis",
+  "commit": "466f6be529e754e0177fc1f47455f41996cc8a06"
+ },
+ {
+  "repo": "feathersjs/feathers",
+  "commit": "61e15794f6d98cdbb44c3a45c84469076ba416d7"
+ },
+ {
+  "repo": "VSCodeVim/Vim",
+  "commit": "3f39ee86476a58211aefa529d3e24a1067929cd8"
+ },
+ {
+  "repo": "gvergnaud/ts-pattern",
+  "commit": "05e20b6698228090ed3d86039db75a81eca2a673"
+ },
+ {
+  "repo": "google/brotli",
+  "commit": "717514a67b3f8abf53365d4471a102a60fff8ef5"
+ },
+ {
+  "repo": "botpress/botpress",
+  "commit": "2553cf21aeb8de684db9738e19bd9ad000cb36b2"
+ },
+ {
+  "repo": "Tonejs/Tone.js",
+  "commit": "b48d2990b92e8c1068ea912a43dd5fd3ac6f64c3"
+ },
+ {
+  "repo": "alibaba/hooks",
+  "commit": "d7de510172a90ea442a63b4a39420c1d3cf0c2b1"
+ },
+ {
+  "repo": "sindresorhus/got",
+  "commit": "c196ad006b5c5c21717bafb93a384e68d2f33998"
+ },
+ {
+  "repo": "ajv-validator/ajv",
+  "commit": "f177fe323420ccb23e1a79445fd470cbf80aee7c"
+ },
+ {
+  "repo": "visgl/deck.gl",
+  "commit": "52a139b494f200326dc125b179d5fc006ea8dd2c"
+ },
+ {
+  "repo": "electron-userland/electron-builder",
+  "commit": "f675d75c46793ba376033513d40e523690694449"
+ },
+ {
+  "repo": "callstack/react-native-paper",
+  "commit": "fa8fc9247f54ee9abf8d112897bf9c3b46a31d82"
+ },
+ {
+  "repo": "BuilderIO/mitosis",
+  "commit": "876734b481966bcb1a3783c8d756c09d0e5891da"
+ },
+ {
+  "repo": "kysely-org/kysely",
+  "commit": "6bec5acce360d2407d5b6d3ca5a152c6b49e4297"
+ },
+ {
+  "repo": "reduxjs/redux-devtools",
+  "commit": "b7e180dbc23d061d8bca9b9e879dbe7948944cc8"
+ },
+ {
+  "repo": "tamagui/tamagui",
+  "commit": "1d5e750ec5a17c97843613d86c916bad44ec900e"
+ },
+ {
+  "repo": "plouc/nivo",
+  "commit": "0dae2c32052a573f9f1d66ec1b453b572119b265"
+ },
+ {
+  "repo": "shikijs/shiki",
+  "commit": "de15fd2efb709ea4528d894ab857ac145f3dc277"
+ },
+ {
+  "repo": "shuding/nextra",
+  "commit": "d6e80e1dd627b781429a6ee989b15ebba688c8ea"
+ },
+ {
+  "repo": "glideapps/quicktype",
+  "commit": "c39af7d303b025280e2668a1b2d29913093593c9"
+ },
+ {
+  "repo": "tinacms/tinacms",
+  "commit": "405dbe95b9eba9657f482ce0ffed1053bc4e6522"
+ },
+ {
+  "repo": "freshframework/fresh",
+  "commit": "86d6cdeb331a719cf8b1c85bf5e43c8ffa889b3b"
+ },
+ {
+  "repo": "jackyzha0/quartz",
+  "commit": "9d7f740dee199784159d1bc26a7095cd2ad41600"
+ },
+ {
+  "repo": "crimx/ext-saladict",
+  "commit": "1673df15690842847f4c5369f8113f26d4aa2604"
+ },
+ {
+  "repo": "seerr-team/seerr",
+  "commit": "0e6b5532640530dc1277bc571a94a8fd2fdf149d"
+ },
+ {
+  "repo": "vrtmrz/obsidian-livesync",
+  "commit": "cb2acdd882c252d8308f8f14b73073b3ff7bed2e"
+ },
+ {
+  "repo": "piskelapp/piskel",
+  "commit": "13ada0e22d71712cd5b06586c9a13a48a389689e"
+ },
+ {
+  "repo": "graphile/crystal",
+  "commit": "058455965ac0301a373ff01c093f22d8511b628e"
+ },
+ {
+  "repo": "webpro-nl/knip",
+  "commit": "69fe91644b7071e65b2c9dbe10cb2c777bcead3e"
+ },
+ {
+  "repo": "antvis/G2",
+  "commit": "3c36eefd2a15dd8b8603e8b545f1eb001c9ac0b5"
+ },
+ {
+  "repo": "changesets/changesets",
+  "commit": "e7b07117723c9c24568a48a35638aa582958315e"
+ },
+ {
+  "repo": "boardgameio/boardgame.io",
+  "commit": "47adef2b46e375999931209ba7b41e9654c506e1"
+ },
+ {
+  "repo": "antvis/G6",
+  "commit": "deb6698f64fad527071a21bf4b51fd4ba40a243a"
+ },
+ {
+  "repo": "illacloud/illa-builder",
+  "commit": "a468660903e2a17b1778ba97dd17a375181a72e0"
+ },
+ {
+  "repo": "Vinzent03/obsidian-git",
+  "commit": "92242ca7a64634d69d884bcaadc403feb397158b"
+ },
+ {
+  "repo": "jacomyal/sigma.js",
+  "commit": "fe51921feb6ea2f601b18364e004295ec5b3af9a"
+ },
+ {
+  "repo": "gristlabs/grist-core",
+  "commit": "b6eb2f03fe4e9c04d4b17a68c041d429474a92bb"
+ },
+ {
+  "repo": "keplergl/kepler.gl",
+  "commit": "66e2b593ab9f86073b73476419b866eeeeac031e"
+ },
+ {
+  "repo": "ant-design/ant-design-mobile",
+  "commit": "6b73acf340a02e1d0d94476c040e4f9007452dc0"
+ },
+ {
+  "repo": "Milkdown/milkdown",
+  "commit": "f5fdc790a6ed596061892a1671217e959b256e93"
+ },
+ {
+  "repo": "didi/LogicFlow",
+  "commit": "d60a2161cdbe6a4e6ea6e77e146b4d328d9c7560"
+ },
+ {
+  "repo": "Vanessa219/vditor",
+  "commit": "0732967e1bd16de7716399b6926bf75ad9bfc5d8"
+ },
+ {
+  "repo": "captbaritone/webamp",
+  "commit": "435cc18a0774369168027c556e0e6c79523e318b"
+ },
+ {
+  "repo": "voxel51/fiftyone",
+  "commit": "ba7162b57857c24c23972197320e6328c6db6b70"
+ },
+ {
+  "repo": "openai/openai-node",
+  "commit": "093adfc4ee7524d495d959155cf6d52bce59eb8f"
+ },
+ {
+  "repo": "dotansimha/graphql-code-generator",
+  "commit": "9ed9eb69dd993a85f7f914138ff5aa81d0875f58"
+ },
+ {
+  "repo": "reduxjs/redux-toolkit",
+  "commit": "78e9a12f1176e2eace65731f76f9ef7168e881cb"
+ },
+ {
+  "repo": "software-mansion/react-native-reanimated",
+  "commit": "1ca1270a31109cc7c5d031082020073b3729e3a7"
+ },
+ {
+  "repo": "47ng/nuqs",
+  "commit": "15e373956c6e3532c08364bcf7ece48014d48ed8"
+ },
+ {
+  "repo": "akveo/react-native-ui-kitten",
+  "commit": "e73dce62f946e39c946ba4006dbd6c082d393161"
+ },
+ {
+  "repo": "Turfjs/turf",
+  "commit": "5d7d28c1952072d571af0c773c7f10ba31b6b8b3"
+ },
+ {
+  "repo": "katspaugh/wavesurfer.js",
+  "commit": "252798567ca23a4f0bdcc919e7a21a189b0b50d5"
+ },
+ {
+  "repo": "vanilla-extract-css/vanilla-extract",
+  "commit": "4cb87c1388d136f60e7d87a62ec680f4633355c3"
+ },
+ {
+  "repo": "raineorshine/npm-check-updates",
+  "commit": "770a0f1db1d0d30c6e97e43d3a275562da9e9a84"
+ },
+ {
+  "repo": "cyclejs/cyclejs",
+  "commit": "5ece2a48c3659538208da3dc8d43a142bc0d91a7"
+ },
+ {
+  "repo": "microsoft/vscode-extension-samples",
+  "commit": "ea85cf9019d7d777b666445e6988a712096e0cd9"
+ },
+ {
+  "repo": "mongodb/node-mongodb-native",
+  "commit": "62bc8079ace396f7bb59b7ffa071eb90c172304a"
+ },
+ {
+  "repo": "cordiverse/cordis",
+  "commit": "1d10b98a208cd53cd1fc328161b2ed796f4b8892"
+ },
+ {
+  "repo": "keystonejs/keystone",
+  "commit": "7aa631c669ce7c158547c0582a565af72a348b34"
+ },
+ {
+  "repo": "webdriverio/webdriverio",
+  "commit": "9d3ce76b896481029dea94c030df459c8c45d16a"
+ },
+ {
+  "repo": "yang991178/fluent-reader",
+  "commit": "5912070309759eff37204a5046caba3c780fa4c0"
+ },
+ {
+  "repo": "voidcosmos/npkill",
+  "commit": "ca908483869c51ccf81dcde05a717c165b053785"
+ },
+ {
+  "repo": "pastelsky/bundlephobia",
+  "commit": "7c954e3ff2394f85f72ed4f749e8bc4284a655ae"
+ },
+ {
+  "repo": "aws-amplify/amplify-js",
+  "commit": "25ceae18b194312291b19288d029bd290679acdf"
+ },
+ {
+  "repo": "react-page/react-page",
+  "commit": "7a1039347284ce4f654b78b23ed82ccc3502c64c"
+ },
+ {
+  "repo": "chrismaltby/gb-studio",
+  "commit": "3baf9df5ebf9684339558e16ab583ec2140b0c0e"
+ }
+]
