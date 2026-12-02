@@ -1,3 +1,4 @@
+# release workflow for one
 # Builds a release of one and publishes it, so `install.sh` and `brew upgrade` pick it up.
 #   - Run it by hand (Actions > release > Run workflow), choosing patch, minor or major: the version is the live one plus that bump.
 #   - Or push a tag like v0.2.0: that exact version is released.
