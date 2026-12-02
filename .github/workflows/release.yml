@@ -1,5 +1,6 @@
 # release workflow for one
 # Builds a release of one and publishes it, so `install.sh` and `brew upgrade` pick it up.
+#   - A push to main that changes code releases a patch version by itself.
 #   - Run it by hand (Actions > release > Run workflow), choosing patch, minor or major: the version is the live one plus that bump.
 #   - Or push a tag like v0.2.0: that exact version is released.
 # It builds the Swift model runner, adds the model files kept in R2 (models/v1.tar.gz), packs everything with scripts/release.sh,
@@ -16,6 +17,9 @@ on:
         options: [patch, minor, major]
         default: patch
   push:
+    branches: [main]
+    # Docs, experiment records, the site, the worker and this workflow do not change what is installed.
+    paths-ignore: ["experiments/**", "docs/**", "**.md", "site/**", "worker/**", ".github/**"]
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
 
 concurrency: release
