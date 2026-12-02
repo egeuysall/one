@@ -100,3 +100,20 @@ test.skipIf(!image)("bypass runs the command and the director sees the result; p
   await make().send("say hi with echo");
   expect(seen.join("\n")).toContain("did not approve");
 }, 60_000);
+
+/** A director that never stops running commands: it runs out of rounds without a closing answer. */
+const endless = (): Provider => {
+  let round = 0;
+  return { name: "fake", model: "fake", async generate() {
+    return { toolCalls: [{ id: String(round), toolId: "run_command", arguments: { command: `echo step ${round++}` } } as ToolCall] };
+  } };
+};
+
+test.skipIf(!image)("a director that runs out of rounds after running commands still shows what they printed, as a success", async () => {
+  use({ permissions: "bypass" });
+  const root = temp();
+  const r = await new Pilot({ root, memory: new Memory(root, temp()), run: async () => ({ ok: true, output: "" }), director: endless(), commands: tools, load: async () => [] }).send("keep going");
+  expect(r.answer).toContain("step 0");
+  expect(r.answer).toContain("without a closing answer");
+  expect(r.answer).not.toContain("nothing was built");
+}, 60_000);

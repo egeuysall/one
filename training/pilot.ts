@@ -713,6 +713,21 @@ export class Pilot {
     const seconds = Math.round((performance.now() - started) / 1000);
     // Nothing to build and the director answered in words ("hi", a question): show what it said, not a complaint.
     if (!jobs.length && run.text && !run.error) return { ok: true, answer: run.text };
+    // It ran commands and built nothing: the commands were the work. Show what they did, even if the director ran out of
+    // rounds before it could sum up. That is not a failure of the request.
+    const commandsRun = [...ran].filter(([, out]) => out !== "planned");
+    if (!jobs.length && !built.length && !failed.size && commandsRun.length) {
+      const worked = commandsRun.filter(([, out]) => out.startsWith("exit 0"));
+      const cut = run.error && /max steps/i.test(run.error);
+      return {
+        ok: worked.length > 0,
+        answer: [
+          ...(run.text ? [run.text] : commandsRun.map(([cmd, out]) => `$ ${cmd}\n${out.split("\n").slice(0, 15).join("\n")}`)),
+          ...(cut ? [`the director stopped after ${run.modelCalls} rounds without a closing answer. that is what the commands printed.`] : run.error ? [`the director stopped early: ${run.error}`] : []),
+          `${seconds}s total, ${Math.round(run.modelSeconds)}s of it the director (${run.modelCalls} call(s)).`,
+        ].join("\n"),
+      };
+    }
     return {
       ok: built.length > 0 && failed.size === 0,
       answer: [

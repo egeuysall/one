@@ -270,7 +270,7 @@ export async function direct(task: string, build: (input: unknown, signal: Abort
     ],
     // Calls run one at a time: they edit the same files. The SDK's cache is off for the same reason.
     optimizations: { schemaCompiler: true, contextCompiler: { enabled: true, tokenBudget: 600 }, resultCompiler: { enabled: true, maxInlineBytes: 2_000, conciseResponse: false } },
-    policy: { allowedTools: [TOOL.id, ...(options.tools ?? []).map((t) => t.id)], maxSteps: options.tools?.length ? 5 : 3, maxToolCalls: 16 },
+    policy: { allowedTools: [TOOL.id, ...(options.tools ?? []).map((t) => t.id)], maxSteps: options.tools?.length ? 14 : 3, maxToolCalls: 30 },
   });
   let error: string | undefined;
   try {
