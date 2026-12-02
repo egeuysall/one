@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>one</title>
+<meta name="description" content="a coding agent on your machine. a small model trained from scratch writes every function, and every change is checked before it is written.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d97757'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <header><a class="mark enter" href="/" style="--delay:0ms">one</a></header>
+  <main>
+    <section>
+      <h1 class="enter" style="--delay:40ms">a coding agent for your terminal.</h1>
+      <p class="enter" style="--delay:105ms">a planner model on our server turns your request into small functions. our own code model, trained from scratch, writes every one on your machine. nothing is written until the examples hold and the project still type checks.</p>
+    </section>
+
+    <section class="enter" style="--delay:170ms">
+      <h2>install</h2>
+      <button class="install-copy" type="button" id="cmd" title="click to copy" aria-label="copy install command"><span class="sh-p">$ </span><span class="sh-n">curl</span> <span class="sh-f">-fsSL</span> <span class="sh-s">https://one.egeuysal.com/install.sh</span> <span class="sh-o">|</span> <span class="sh-n">sh</span></button>
+      <button class="install-copy" type="button" id="brew" title="click to copy" aria-label="copy brew command"><span class="sh-p">$ </span><span class="sh-n">brew</span> install <span class="sh-s">egeuysall/one/ai</span></button>
+      <p class="note">macos on apple silicon. needs bun, and docker or orbstack for the checks.</p>
+    </section>
+
+    <section class="enter" style="--delay:235ms">
+      <h2>features</h2>
+      <ul>
+        <li>say what you want in english. a hosted planner model turns it into small functions with examples. it sees your request, never your files.</li>
+        <li>our own model, trained from scratch, writes every function on your machine. it tries many ways and keeps what passes.</li>
+        <li>every change is checked in a local sandbox before it is written. a change that breaks the types is held back.</li>
+        <li><code>bypass</code> runs, <code>ask</code> checks with you, <code>plan</code> writes a PLAN.md and touches nothing.</li>
+        <li>it runs your own commands (ibx, bri, git) when a request needs them. memory is per person and project.</li>
+      </ul>
+    </section>
+
+    <section class="enter" style="--delay:300ms">
+      <h2>try it</h2>
+      <p class="note">a demo. type <code>one</code> and it writes a function.</p>
+      <form class="prompt" id="inline" autocomplete="off">
+        <label for="inline-line">$</label>
+        <input id="inline-line" placeholder="one" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="try a one cli command">
+      </form>
+    </section>
+  </main>
+  <footer class="enter" style="--delay:365ms"><a href="https://github.com/egeuysall/one">github</a></footer>
+</div>
+<aside class="panel" id="panel" aria-label="one cli workspace" aria-hidden="true" inert data-open="false" data-ready="false">
+  <div class="resizer" id="resizer" role="separator" aria-label="resize terminal" aria-orientation="vertical" tabindex="0"></div>
+  <div class="panel-head"><div style="display:flex;height:100%;align-items:stretch;gap:1.25rem"><span class="tab">terminal</span></div><button class="ghost" type="button" id="close" aria-label="close terminal">close</button></div>
+  <div class="transcript" id="transcript" aria-live="polite"><p class="meta">one · a demo. only one is available here: type one</p><div id="entries"></div></div>
+  <form class="panel-foot" id="form" autocomplete="off">
+    <div class="prompt"><label for="line">$</label><input id="line" placeholder="one" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="cli command"></div>
+    <p><kbd>enter</kbd> run <kbd>↑</kbd> history <kbd>esc</kbd> close <kbd>ctrl</kbd><kbd>l</kbd> clear</p>
+  </form>
+</aside>
+<script>
+const $ = (id) => document.getElementById(id);
+const copy = async (el, text) => {
+  const html = el.innerHTML;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+  if (!ok) { // older browsers, or a page without clipboard access: copy through a hidden field
+    const field = document.createElement("textarea"); field.value = text; field.setAttribute("readonly", ""); field.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(field); field.select();
+    try { ok = document.execCommand("copy"); } catch {}
+    field.remove();
+  }
+  el.textContent = ok ? "copied" : text;
+  setTimeout(() => (el.innerHTML = html), 1400);
+};
+$("cmd").addEventListener("click", () => copy($("cmd"), "curl -fsSL https://one.egeuysal.com/install.sh | sh"));
+$("brew").addEventListener("click", () => copy($("brew"), "brew install egeuysall/one/ai"));
+
+const MIN_PANEL = 360, MIN_PAGE = 320, KEY = "one:panel-width:v1";
+const panel = $("panel"), entries = $("entries"), transcript = $("transcript"), line = $("line");
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const clamp = (w) => Math.round(Math.min(Math.max(w, MIN_PANEL), Math.max(MIN_PANEL, innerWidth - MIN_PAGE)));
+let width = 0, saved = false, open = false, busy = false, cursor = -1, draft = "";
+const history = []; const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+try { const w = Number(localStorage.getItem(KEY)); saved = Number.isFinite(w) && w > 0; width = clamp(saved ? w : innerWidth / 2); } catch { width = clamp(innerWidth / 2); }
+
+function sync() {
+  document.documentElement.style.setProperty("--panel-width", width + "px");
+  document.body.style.marginRight = open && innerWidth > 640 ? width + "px" : "0px";
+}
+function setOpen(next) {
+  open = next; panel.dataset.open = String(next); panel.setAttribute("aria-hidden", String(!next)); panel.inert = !next; sync();
+  if (next) setTimeout(() => line.focus({ preventScroll: true }), 50);
+}
+setTimeout(() => (panel.dataset.ready = "true"), 50);
+addEventListener("resize", () => { if (innerWidth <= 640) return sync(); width = saved ? clamp(width) : Math.round(innerWidth / 2); sync(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && open) setOpen(false); });
+$("close").addEventListener("click", () => setOpen(false));
+const rz = $("resizer");
+const save = () => { document.body.classList.remove("resizing"); try { localStorage.setItem(KEY, String(width)); } catch {} };
+rz.addEventListener("pointerdown", (e) => { if (innerWidth <= 640) return; e.preventDefault(); rz.setPointerCapture(e.pointerId); document.body.classList.add("resizing"); });
+rz.addEventListener("pointermove", (e) => { if (rz.hasPointerCapture(e.pointerId)) { width = clamp(innerWidth - e.clientX); saved = true; sync(); } });
+rz.addEventListener("pointerup", (e) => { if (rz.hasPointerCapture(e.pointerId)) rz.releasePointerCapture(e.pointerId); save(); });
+rz.addEventListener("keydown", (e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); width = clamp(width + (e.key === "ArrowLeft" ? 24 : -24)); saved = true; sync(); save(); });
+sync();
+
+const OUT = [
+  ['<span class="dim">director is planning</span>', 600],
+  ['<span class="acc">●</span> director asks for <span class="name">isLeapYear(year: number): boolean</span>', 700],
+  ['<span class="dim">  ⎿ isLeapYear(2000) => true</span>', 140],
+  ['<span class="dim">  ⎿ isLeapYear(1900) => false</span>', 140],
+  ['<span class="dim">  ⎿ isLeapYear(2024) => true</span>', 140],
+  ['<span class="dim">  ⎿ isLeapYear(2023) => false</span>', 140],
+  ['<span class="acc">●</span> writing it, 48 ways at once', 500],
+  ['<span class="dim">  ⎿ a version passed all 4 examples</span>', 900],
+  ['<span class="ok">✓</span> checks pass, no new type errors', 300],
+  ['<span class="ok">✓</span> wrote <span class="name">src/dates.ts</span>', 200],
+];
+const wait = (ms) => (reduce ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
+
+function entry(command) {
+  const el = document.createElement("div"); el.className = "entry";
+  el.innerHTML = `<p class="cmd"></p><pre></pre>`; el.querySelector(".cmd").textContent = command;
+  entries.appendChild(el); while (entries.children.length > 14) entries.firstChild.remove();
+  const pre = el.querySelector("pre");
+  return (html) => { const span = document.createElement("span"); span.style.display = "block"; span.innerHTML = html; pre.appendChild(span); transcript.scrollTop = transcript.scrollHeight; };
+}
+
+/** The only command here is `one`. It plays a function being written. Nothing runs anywhere. */
+async function run(raw) {
+  const text = raw.trim();
+  if (!text || busy) return;
+  history.push(text); if (history.length > 100) history.shift(); cursor = -1;
+  setOpen(true);
+  const lower = text.toLowerCase();
+  if (lower === "clear") { entries.innerHTML = ""; return; }
+  if (lower === "exit") return setOpen(false);
+  const out = entry(text);
+  const cmd = text.split(/\s+/)[0];
+  if (cmd !== "one") return out(`<span class="bad">${esc(cmd)}: command not found. this demo only has one. type one.</span>`);
+  busy = true;
+  for (const [html, delay] of OUT) { await wait(delay); out(html); }
+  busy = false;
+}
+$("form").addEventListener("submit", (e) => { e.preventDefault(); const t = line.value; line.value = ""; run(t); });
+$("inline").addEventListener("submit", (e) => { e.preventDefault(); const f = $("inline-line"); const t = f.value || "one"; f.value = ""; run(t); });
+line.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "l") { e.preventDefault(); entries.innerHTML = ""; return; }
+  if (e.key !== "ArrowUp" && e.key !== "ArrowDown" || !history.length) return;
+  e.preventDefault();
+  if (e.key === "ArrowUp") { if (cursor === -1) draft = line.value; cursor = Math.min(history.length - 1, cursor + 1); }
+  else if (cursor >= 0) cursor -= 1; else return;
+  line.value = cursor < 0 ? draft : history[history.length - 1 - cursor];
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>one terminal</title>
+<link rel="stylesheet" href="/assets/xterm.css">
+<style>
+  :root { color-scheme: dark; --bg: #050505; --fg: #f5f5f5; --muted: #8a8a8a; --line: #1f1f1f; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); }
+  body { display: flex; flex-direction: column; font: 13px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  header b { color: var(--fg); font-weight: 600; }
+  #state::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--muted); }
+  #state[data-s="live"]::before { background: #6fcf97; }
+  #state[data-s="off"]::before { background: #eb5757; }
+  main { flex: 1; min-height: 0; padding: 8px 8px 0 16px; }
+  #term { height: 100%; touch-action: none; }
+  .xterm-viewport { background: transparent !important; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  nav button { flex: 1 0 auto; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  nav button:active { background: var(--line); }
+  nav button:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+  @media (min-width: 900px) { nav { display: none; } }
+</style>
+</head>
+<body>
+<header><span></span><span id="state" data-s="wait">connecting</span></header>
+<main><div id="term"></div></main>
+<nav aria-label="Keys">
+  <button data-scroll="-1" aria-label="scroll up">pg &uarr;</button><button data-scroll="1" aria-label="scroll down">pg &darr;</button>
+  <button data-k="&#27;">esc</button><button data-k="&#27;[Z">mode</button>
+  <button data-k="&#27;[A" aria-label="up">&uarr;</button><button data-k="&#27;[B" aria-label="down">&darr;</button>
+  <button data-k="&#27;[D" aria-label="left">&larr;</button><button data-k="&#27;[C" aria-label="right">&rarr;</button>
+  <button data-k="y">y</button><button data-k="n">n</button>
+  <button data-k="&#3;">ctrl c</button><button data-k="&#13;">enter</button>
+</nav>
+<script src="/assets/xterm.js"></script>
+<script src="/assets/addon-fit.js"></script>
+<script>
+(() => {
+  const token = new URLSearchParams(location.search).get("t") || "";
+  const term = new Terminal({
+    fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace', fontSize: 14, cursorBlink: true, scrollback: 3000,
+    theme: { background: "#050505", foreground: "#f5f5f5", cursor: "#f5f5f5" },
+  });
+  const fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(document.getElementById("term"));
+  fit.fit();
+  const state = document.getElementById("state");
+  const say = (s, text) => { state.dataset.s = s; state.textContent = text; };
+  const ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws?t=${encodeURIComponent(token)}&c=${term.cols}&r=${term.rows}`);
+  const send = (o) => { if (ws.readyState === 1) ws.send(JSON.stringify(o)); };
+  const resize = () => { fit.fit(); send({ cols: term.cols, rows: term.rows }); };
+  ws.onopen = () => { say("live", "connected"); resize(); term.focus(); };
+  ws.onmessage = (e) => {
+    if (typeof e.data === "string" && e.data.startsWith("{")) {
+      try { const m = JSON.parse(e.data); if (m.ended) return say("off", "one ended. reload to start again"); } catch {}
+    }
+    term.write(e.data);
+  };
+  ws.onclose = () => { if (state.dataset.s === "live" || state.dataset.s === "wait") say("off", "disconnected. reload to start again"); };
+  term.onData((d) => send({ i: d }));
+  addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(document.querySelector("main"));
+  document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.scroll) { term.scrollPages(Number(b.dataset.scroll)); return; }
+    send({ i: b.dataset.k }); term.scrollToBottom(); term.focus();
+  }));
+  // A finger drag scrolls the history. xterm does not do this on its own on a phone.
+  const host = document.getElementById("term");
+  let lastY = null, carry = 0;
+  host.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { lastY = e.touches[0].clientY; carry = 0; } }, { passive: true });
+  host.addEventListener("touchmove", (e) => {
+    if (lastY === null || e.touches.length !== 1) return;
+    const y = e.touches[0].clientY;
+    const cell = (host.querySelector(".xterm-screen")?.clientHeight || 600) / term.rows;
+    carry += (lastY - y) / cell;
+    lastY = y;
+    const n = Math.trunc(carry);
+    if (n) { term.scrollLines(n); carry -= n; }
+    e.preventDefault();
+  }, { passive: false });
+  host.addEventListener("touchend", () => { lastY = null; });
+})();
+</script>
+</body>
+</html>

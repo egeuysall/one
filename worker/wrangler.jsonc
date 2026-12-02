@@ -1,0 +1,17 @@
+{
+  "name": "one",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "../site", "binding": "ASSETS", "run_worker_first": ["/v1/*", "/one-version.json", "/one-darwin-arm64.tar.gz"] },
+  "ai": { "binding": "AI" },
+  "r2_buckets": [{ "binding": "RELEASES", "bucket_name": "one-releases" }],
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "9c3f85f3fbf046f2ba8a78d4c4cd3155" }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Writer"] }, { "tag": "v2", "deleted_classes": ["Writer"] }],
+  "vars": {
+    "MODEL": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "PER_INSTALL_DAILY": "300",
+    "PER_IP_DAILY": "600",
+    "GLOBAL_DAILY": "20000"
+  },
+  "routes": [{ "pattern": "one.egeuysal.com", "custom_domain": true }]
+}

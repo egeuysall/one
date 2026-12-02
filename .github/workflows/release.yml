@@ -1,0 +1,134 @@
+# Builds a release of one and publishes it, so `install.sh` and `brew upgrade` pick it up.
+#   - Run it by hand (Actions > release > Run workflow), choosing patch, minor or major: the version is the live one plus that bump.
+#   - Or push a tag like v0.2.0: that exact version is released.
+# It builds the Swift model runner, adds the model files kept in R2 (models/v1.tar.gz), packs everything with scripts/release.sh,
+# smoke-tests the tarball, uploads it to R2 (served at one.egeuysal.com), then updates the Homebrew tap.
+# Secrets: CLOUDFLARE_API_TOKEN (R2 edit), CLOUDFLARE_ACCOUNT_ID, TAP_TOKEN (push access to egeuysall/homebrew-one).
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: version bump on top of the live release
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+concurrency: release
+
+permissions:
+  contents: write
+
+env:
+  SITE: https://one.egeuysal.com
+  BUCKET: one-releases
+  MODELS: models/v1.tar.gz
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  release:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - name: version
+        id: v
+        run: |
+          set -eu
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            live="$(curl -fsSL "$SITE/one-version.json" | sed -n 's/.*"version"[^"]*"\([0-9][^"]*\)".*/\1/p')"
+            [ -n "$live" ] || { echo "could not read the live version" >&2; exit 1; }
+            major="${live%%.*}"; rest="${live#*.}"; minor="${rest%%.*}"; patch="${rest#*.}"
+            case "${{ inputs.bump }}" in
+              major) major=$((major + 1)); minor=0; patch=0 ;;
+              minor) minor=$((minor + 1)); patch=0 ;;
+              *) patch=$((patch + 1)) ;;
+            esac
+            version="$major.$minor.$patch"
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "releasing $version"
+
+      - name: install
+        run: bun install --frozen-lockfile
+
+      - name: build the model runner
+        run: |
+          mkdir -p .work/bin
+          swiftc -O training/swift/*.swift -o .work/bin/lm
+
+      - name: fetch the model files
+        run: |
+          bunx wrangler@4 r2 object get "$BUCKET/$MODELS" --file models.tar.gz --remote
+          tar -xzf models.tar.gz
+          rm models.tar.gz
+
+      - name: pack
+        run: ONE_VERSION="${{ steps.v.outputs.version }}" sh scripts/release.sh
+
+      - name: smoke test the tarball
+        run: |
+          set -eu
+          dir="$(mktemp -d)"
+          tar -xzf dist/one-darwin-arm64.tar.gz -C "$dir"
+          cd "$dir"
+          bun install --frozen-lockfile >/dev/null
+          bun packages/cli/src/cli.tsx --help | grep -q Usage
+          bun packages/cli/src/cli.tsx doctor
+
+      - name: upload to R2
+        run: |
+          set -eu
+          v="${{ steps.v.outputs.version }}"
+          bunx wrangler@4 r2 object put "$BUCKET/releases/$v/one-darwin-arm64.tar.gz" --file dist/one-darwin-arm64.tar.gz --remote
+          bunx wrangler@4 r2 object put "$BUCKET/one-darwin-arm64.tar.gz" --file dist/one-darwin-arm64.tar.gz --remote
+          bunx wrangler@4 r2 object put "$BUCKET/one-version.json" --file dist/one-version.json --content-type application/json --remote
+
+      - name: check what the site serves
+        run: |
+          set -eu
+          want="$(sed -n 's/.*"sha256"[^"]*"\([0-9a-f]\{64\}\)".*/\1/p' dist/one-version.json)"
+          got="$(curl -fsSL "$SITE/one-darwin-arm64.tar.gz" | shasum -a 256 | cut -d ' ' -f 1)"
+          [ "$want" = "$got" ] || { echo "the site serves a different file than the one uploaded" >&2; exit 1; }
+          curl -fsSL "$SITE/one-version.json" | grep -q "${{ steps.v.outputs.version }}"
+
+      - name: update the Homebrew tap
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          set -eu
+          v="${{ steps.v.outputs.version }}"
+          sha="$(sed -n 's/.*"sha256"[^"]*"\([0-9a-f]\{64\}\)".*/\1/p' dist/one-version.json)"
+          git clone "https://x-access-token:${TAP_TOKEN}@github.com/egeuysall/homebrew-one.git" tap
+          cd tap
+          cp ../packaging/homebrew/ai.rb Formula/ai.rb
+          sed -i '' -E "s/^  version \".*\"/  version \"$v\"/; s/^  sha256 \".*\"/  sha256 \"$sha\"/" Formula/ai.rb
+          grep -q "version \"$v\"" Formula/ai.rb && grep -q "sha256 \"$sha\"" Formula/ai.rb
+          git config user.name "one release"
+          git config user.email "actions@users.noreply.github.com"
+          git add Formula/ai.rb
+          git commit -m "ai $v"
+          git push origin HEAD:main
+
+      - name: tag and release notes
+        if: github.ref_type != 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v${{ steps.v.outputs.version }}" dist/one-version.json dist/install.sh --target "$GITHUB_SHA" --generate-notes --title "one ${{ steps.v.outputs.version }}"
+
+      - name: release notes for a pushed tag
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/one-version.json dist/install.sh --generate-notes --title "one ${{ steps.v.outputs.version }}"
