@@ -4,3 +4,6 @@ export * from "./model.ts";
 export * from "./arms.ts";
 export * from "./loop.ts";
 export * from "./constrained.ts";
+export * from "./stage.ts";
+export * from "./memory.ts";
+export * from "./agent.ts";

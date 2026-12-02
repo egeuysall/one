@@ -79,6 +79,8 @@ export type ExecResult = { exitCode: number; stdout: string; stderr: string; tim
 export class Sandbox {
   private destroyed = false;
   private constructor(readonly id: string) {}
+  /** True once destroyed, including by a command that ran out of time. */
+  get gone(): boolean { return this.destroyed; }
 
   static async start(image: string): Promise<Sandbox> {
     const box = new Sandbox(await docker(createArgs(image)));

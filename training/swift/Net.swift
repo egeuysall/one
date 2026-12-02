@@ -2,7 +2,18 @@
 import Foundation
 import MetalPerformanceShadersGraph
 
-let V = 8192, D = 256, HEADS = 4, FF = 680
+let V = 8192
+/// The base model's size. `10m` is the one trained so far; the compiled design only exists at that size.
+var D = 256, HEADS = 4, FF = 680, LAYERS = 11
+let SIZES: [String: (d: Int, ff: Int, layers: Int)] = ["10m": (256, 680, 11), "30m": (384, 1024, 17), "100m": (640, 1704, 19)]
+/// Heads are always 64 wide.
+func setSize(_ d: Int, _ ff: Int, _ layers: Int) { D = d; HEADS = d / 64; FF = ff; LAYERS = layers }
+/// A weights file says its own size.
+func setSize(of weights: [String: [Float]]) {
+    guard let embed = weights["embed"], let up = weights["l0.ff.up"] else { return }
+    let d = embed.count / V
+    setSize(d, up.count / d, weights.keys.filter { $0.hasPrefix("l") && $0.hasSuffix(".n1") && !$0.hasPrefix("latent") }.count)
+}
 let CTX = 768, TGT = 256, NODES = 8, NODE_LEN = 96, LATENTS = 4, SLOTS = 64
 
 enum Kind: String { case base, compiled }
@@ -126,7 +137,7 @@ struct Forward {
         var ctx: MPSGraphTensor? = nil
         var perNode: MPSGraphTensor? = nil
         if kind == .base {
-            for l in 0..<11 { h = n.selfBlock("l\(l)", h, B: B, T: T, causal: true, rotary: true, layers: 11) }
+            for l in 0..<LAYERS { h = n.selfBlock("l\(l)", h, B: B, T: T, causal: true, rotary: true, layers: LAYERS) }
         } else {
             let NB = B * NODES
             let cx = g.placeholder(shape: ns([NB, NODE_LEN]), dataType: .int32, name: "context")

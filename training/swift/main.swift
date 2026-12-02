@@ -38,9 +38,24 @@ func load(_ path: String) -> [String: [Float]] {
     for e in header {
         let name = e[0] as! String, n = e[1] as! Int
         var a = [Float](repeating: 0, count: n)
-        a.withUnsafeMutableBytes { _ = d.copyBytes(to: $0, from: at..<(at + n * 4)) }
-        at += n * 4; out[name] = a
+        if e.count == 4 {
+            // 8-bit (training/quantize.ts): one float32 scale per row or column, then n int8 values.
+            let channels = e[2] as! Int, byRow = (e[3] as! String) == "row", per = n / channels
+            var scales = [Float](repeating: 0, count: channels)
+            scales.withUnsafeMutableBytes { _ = d.copyBytes(to: $0, from: at..<(at + channels * 4)) }
+            at += channels * 4
+            d.withUnsafeBytes { raw in
+                let ints = raw.baseAddress!.advanced(by: at).assumingMemoryBound(to: Int8.self)
+                for i in 0..<n { a[i] = Float(ints[i]) * scales[byRow ? i / per : i % channels] }
+            }
+            at += n
+        } else {
+            a.withUnsafeMutableBytes { _ = d.copyBytes(to: $0, from: at..<(at + n * 4)) }
+            at += n * 4
+        }
+        out[name] = a
     }
+    setSize(of: out)
     return out
 }
 
@@ -177,6 +192,8 @@ final class Runner {
 }
 
 let command = args.first ?? "help"
+guard let size = SIZES[flag("size", "10m")] else { print("sizes: \(SIZES.keys.sorted().joined(separator: " "))"); exit(1) }
+setSize(size.d, size.ff, size.layers)
 let kind = Kind(rawValue: flag("model", "base"))!
 let dataDir = flag("data", ".work/data")
 let defaultBatch = 12
@@ -228,7 +245,7 @@ case "selftest":
 case "bench", "train":
     let tokens = Tokens(dataDir + "/train.bin")
     let B = Int(flag("batch", "\(defaultBatch)"))!
-    let T = kind == .base ? CTX + TGT : TGT
+    let T = kind == .base ? Int(flag("seq", "\(CTX + TGT)"))! : TGT
     let total = Int(flag("steps", "30"))!
     let out = flag("out", ".work/ckpt/\(kind.rawValue)")
     try! FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
@@ -403,13 +420,29 @@ case "probe":
     try! JSONSerialization.data(withJSONObject: results, options: [.sortedKeys]).write(to: URL(fileURLWithPath: flag("out", "probe.json")))
 
 case "generate":
-    // Greedy completion with the base model. Input: JSON [[tokenIds]]. Output: JSON of continuations.
+    // Completion. Input: JSON [[tokenIds]]. Output: JSON of continuations.
+    // Greedy unless --temperature is above 0. Then each token is drawn from the 40 likeliest; the first row stays greedy.
+    let temperature = Float(flag("temperature", "0"))!
+    var sampler = RNG(UInt64(flag("seed", "1"))!)
     let weights = load(flag("weights", ""))
     let prompts = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: flag("prompts", "")))) as! [[Int]]
-    let T = 512, maxNew = Int(flag("max", "200"))!, B = min(20, prompts.count)
+    let maxNew = Int(flag("max", "200"))!, B = min(20, prompts.count)
+    // The fast CPU path is the default. `--engine graph` is the original, kept to check that they agree.
+    if flag("engine", "fast") == "fast" {
+        let braces = flag("braces", "").isEmpty ? [] : (try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: flag("braces", "")))) as! [Int])
+        let out = fastGenerate(weights: weights, prompts: prompts, maxNew: maxNew, temperature: temperature, seed: UInt64(flag("seed", "1"))!, braces: braces)
+        try! JSONSerialization.data(withJSONObject: out).write(to: URL(fileURLWithPath: flag("out", "gen.json")))
+        break
+    }
+    // Only as long as needed, in steps of 64. Attention is causal, so unused room after the text changes nothing
+    // but costs time. 512 is the most the model supports.
+    let longest = min(prompts.map { $0.count }.max() ?? 0, 512 - maxNew)
+    let T = min(512, (longest + maxNew + 63) / 64 * 64)
     let f = Forward(.base, B: B, T: T, weights: weights)
     let g = f.net.g
+    let K = 40
     let best = g.reductionArgMaximum(with: f.logits, axis: 2, name: nil)
+    let top = g.topK(f.logits, axis: 2, k: K, name: nil)
     var outputs: [[Int]] = []
     var at = 0
     while at < prompts.count {
@@ -421,9 +454,22 @@ case "generate":
             autoreleasepool {
                 var flat = [Int32]()
                 for s in seqs { flat += s.map { Int32($0) } + [Int32](repeating: 0, count: T - s.count) }
-                let ids = readInts(g.run(with: queue, feeds: [f.tokens: feed(flat, [B, T], .int32)], targetTensors: [best], targetOperations: nil)[best]!)
+                let sampling = temperature > 0
+                let wanted = sampling ? [best, top[0], top[1]] : [best]
+                let r = g.run(with: queue, feeds: [f.tokens: feed(flat, [B, T], .int32)], targetTensors: wanted, targetOperations: nil)
+                let ids = readInts(r[best]!)
+                let values = sampling ? floats(r[top[0]]!) : [], indices = sampling ? readInts(r[top[1]]!) : []
                 for i in 0..<B {
-                    let nextId = Int(ids[i * T + seqs[i].count - 1])
+                    var nextId = Int(ids[i * T + seqs[i].count - 1])
+                    if sampling && at + i > 0 && !finished[i] {
+                        let from = (i * T + seqs[i].count - 1) * K
+                        let peak = values[from]
+                        let weights = (0..<K).map { exp((values[from + $0] - peak) / temperature) }
+                        var left = sampler.unit() * weights.reduce(0, +)
+                        var pick = 0
+                        while pick < K - 1 && left >= weights[pick] { left -= weights[pick]; pick += 1 }
+                        nextId = Int(indices[from + pick])
+                    }
                     if nextId == V - 1 { finished[i] = true }
                     seqs[i].append(finished[i] ? V - 1 : nextId)
                 }
@@ -435,6 +481,12 @@ case "generate":
     }
     try! JSONSerialization.data(withJSONObject: outputs).write(to: URL(fileURLWithPath: flag("out", "gen.json")))
 
+case "score":
+    // Input: JSON [{"ids": [tokenIds], "tail": n}]. Output: JSON of mean log probabilities of each tail.
+    let items = try! JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: flag("prompts", "")))) as! [[String: Any]]
+    let scored = fastScore(weights: load(flag("weights", "")), prompts: items.map { $0["ids"] as! [Int] }, tails: items.map { $0["tail"] as! Int })
+    try! JSONSerialization.data(withJSONObject: scored).write(to: URL(fileURLWithPath: flag("out", "score.json")))
+
 default:
-    print("commands: selftest | bench | train | finetune | eval | probe | generate")
+    print("commands: selftest | bench | train | finetune | eval | probe | generate | score")
 }

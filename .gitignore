@@ -4,3 +4,12 @@ runs/
 .env*
 !.env.example
 *.tsbuildinfo
+sandbox/
+server/build/
+dist/
+VERSION
+/packages/**/*.js
+/training/**/*.js
+/scripts/*.js
+/worker/**/*.js
+/tasks/**/*.js
