@@ -60,6 +60,8 @@ Nothing starts until you connect it with `/mcp <server>`. Connected tools help t
 | `ONE_DIRECTOR_URL` | address of the hosted director, default `https://one.egeuysal.com/v1` |
 | `ONE_DIRECTOR_MODEL` | the Ollama model when `ONE_DIRECTOR=ollama` |
 | `ONE_SDK_DIR` | build the SDK from a folder instead of `@runto/core` |
+| `ONE_HANG_MS` | how long one version may run on your examples before it counts as hung. Default 500 (1500 when only your own code is checked). Raise it if your code is slow to load |
+| `ONE_LOG_SOLVED` | a file path. Each search that worked is added to it, on this machine only, as data for a later fine-tune. Off by default |
 
 The old `VYKE_` and `ACTS_` prefixes still work.
 

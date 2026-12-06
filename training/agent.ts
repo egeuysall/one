@@ -1,12 +1,12 @@
 // The agent loop around the from-scratch model. Plain code decides what to do; the model only proposes code.
 // propose (model, many samples) -> run against the user's examples (offline sandbox) -> type check -> report.
 // The model never reads English instructions, runs tools, or sees test results.
-import { existsSync, mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, posix, resolve } from "node:path";
 import ts from "typescript";
 import { readFileSafe } from "../packages/actions/src/pathGuard.ts";
-import { SKIPPED_DIRS } from "../packages/config/src/index.ts";
+import { env, SKIPPED_DIRS } from "../packages/config/src/index.ts";
 import { Sandbox } from "../packages/harness/src/sandbox.ts";
 import { IMAGE } from "../packages/eval/src/task.ts";
 import { readCommand } from "./apply.ts";
@@ -107,9 +107,18 @@ export function localImports(dir: string, file: string, content?: string): Map<s
 /** One sandbox kept for a whole search. Starting one per batch cost more than the checks in it. */
 export type Warm = { box?: Sandbox };
 
+/**
+ * How long one version may take on all the examples before it is taken to hang. A version that ends takes about 7 ms,
+ * so a long limit is spent almost entirely waiting on endless loops: 1500 ms was most of the time of a failing search.
+ * A single version (the code the user already has) gets the long limit, and ONE_HANG_MS sets both for slow project
+ * code. See experiments/2026-12-04-performance.
+ */
+const hangMs = (versions: number) => Math.max(50, Number(env("HANG_MS")) || (versions > 1 ? 500 : 1500));
+
 /** How many examples each version of the file satisfies. All of it runs inside one offline container. */
 export async function runExamples(files: Map<string, string>, file: string, name: string, versions: string[], examples: Example[], warm?: Warm): Promise<number[]> {
   const dir = mkdtempSync(join(tmpdir(), "tsact-agent-"));
+  const limit = hangMs(versions.length);
   const nonce = crypto.randomUUID();
   const write = (path: string, text: string) => { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), text); };
   const kept = warm?.box && !warm.box.gone ? warm.box : undefined;
@@ -119,20 +128,20 @@ export async function runExamples(files: Map<string, string>, file: string, name
   });
   try {
     for (const [path, text] of files) write(path, text);
+    const checks = examples.map((e) => `try { if (Bun.deepEquals(await (${e.call}), (${e.expected}), true)) passed++; } catch {}`).join("\n");
     versions.forEach((version, i) => {
       const candidate = join(posix.dirname(file), `__candidate_${i}.ts`);
       write(candidate, `${version}\nexport { ${name} as __target };\n`);
-      const checks = examples.map((e) => `try { if (Bun.deepEquals(await (${e.call}), (${e.expected}), true)) passed++; } catch {}`).join("\n");
       write(`__check_${i}.ts`, `import { __target as ${name} } from "./${candidate}";\nlet passed = 0;\n${checks}\nconsole.log("${nonce} " + passed);\nprocess.exit(0);\n`);
     });
     // One at a time. Four at once was tried and was slower.
     write("__run.ts", `for (let i = 0; i < ${versions.length}; i++) {
-  const r = Bun.spawnSync(["bun", "__check_" + i + ".ts"], { timeout: 1500, stdout: "pipe", stderr: "ignore", maxBuffer: 20000 });
+  const r = Bun.spawnSync(["bun", "__check_" + i + ".ts"], { timeout: ${limit}, stdout: "pipe", stderr: "ignore", maxBuffer: 20000 });
   const line = r.stdout.toString().trim().split("\\n").pop() ?? "";
   console.log(i + " " + line);
 }\n`);
     await box.copyIn(dir);
-    const result = await box.exec(["bun", "__run.ts"], 20_000 + 1600 * versions.length);
+    const result = await box.exec(["bun", "__run.ts"], 20_000 + (limit + 100) * versions.length);
     const scores = versions.map(() => 0);
     for (const line of result.stdout.split("\n")) {
       const [i, token, passed] = line.split(" ");
@@ -287,10 +296,23 @@ export type Outcome = {
 /** `allowMiss`: for examples that someone else wrote (the director). A wrong example can make the right code fail it. */
 type SolveOptions = { onStep?: (s: Step) => void; signal?: AbortSignal; rounds?: number; seed?: number; source?: string; ways?: Source[]; allowMiss?: boolean };
 
+/**
+ * With ONE_LOG_SOLVED=<file>, each search that worked is added to that file on this machine, as data for a later
+ * fine-tune. Off unless set. Nothing is sent anywhere. Versions whose numbers plain code chose are left out.
+ */
+function logSolved(target: Target, examples: Example[], code: string): void {
+  const file = env("LOG_SOLVED");
+  if (!file || tuned.has(code)) return;
+  try { appendFileSync(file, `${JSON.stringify({ head: target.head, doc: target.doc, examples, code })}\n`, { mode: 0o600 }); }
+  catch { /* a log that cannot be written must not fail the search */ }
+}
+
 export async function solve(dir: string, target: Target, examples: Example[], options: SolveOptions = {}): Promise<Outcome> {
   const warm: Warm = {};
   try {
-    return await search(dir, target, examples, options, warm);
+    const outcome = await search(dir, target, examples, options, warm);
+    if (outcome.code) logSolved(target, examples, outcome.code);
+    return outcome;
   } finally {
     await warm.box?.destroy();
   }

@@ -1,0 +1,35 @@
+extras: {"shared":true}
+weights: /Users/egeuysal/Developer/one/.work/ckpt/100m/stage3/weights-q8.bin
+squareOf           correct  520 tried 5.4s
+tripleOf           correct  320 tried 3s
+isNegative         correct   20 tried 0.6s
+isOddNumber        wrong     60 tried 0.7s
+largerOf           correct   20 tried 0.6s
+absoluteGap        correct   80 tried 1s
+averageOfTwo       correct  180 tried 2.3s
+clampToTen         correct   20 tried 0.7s
+digitCount         nothing  960 tried 8.5s
+firstChar          correct  300 tried 4.2s
+shout              nothing  960 tried 10.9s
+isEmptyText        correct   60 tried 0.9s
+countSpaces        correct   20 tried 1.1s
+reverseText        nothing  960 tried 12.7s
+isPalindromeWord   nothing  960 tried 11.3s
+wordCountOf        correct  180 tried 2.7s
+repeatTwice        correct  100 tried 1.6s
+endsWithQuestion   nothing  960 tried 10.9s
+sumAll             correct   20 tried 0.7s
+smallestOf         correct  620 tried 10.6s
+onlyEvens          correct  140 tried 3.6s
+doubledList        correct   20 tried 1.4s
+countAbove         correct  620 tried 14.1s
+containsNumber     wrong    120 tried 2.1s
+longestText        nothing  960 tried 14.4s
+lengthsOf          correct   20 tried 1.4s
+gradeFor           nothing  960 tried 11.1s
+shippingCost       nothing  960 tried 11.6s
+plural             correct  140 tried 3.6s
+initialsOf         nothing  960 tried 14.2s
+
+hang500-shared: correct 19, wrong 2, nothing 9 of 30
+time 168s in all, p50 3.6s, p95 14.2s. tried 12220, run in the sandbox 8562

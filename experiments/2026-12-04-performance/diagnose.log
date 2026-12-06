@@ -1,0 +1,12 @@
+digitCount         closed 217 (with bound copies), self-calling 1, best 4 of 5
+shout              closed 205 (with bound copies), self-calling 1, best 0 of 5
+reverseText        closed 199 (with bound copies), self-calling 1, best 2 of 5
+isPalindromeWord   closed 200 (with bound copies), self-calling 7, best 3 of 5
+endsWithQuestion   closed 199 (with bound copies), self-calling 2, best 4 of 5
+longestText        closed 195 (with bound copies), self-calling 0, best 3 of 5
+gradeFor           closed 217 (with bound copies), self-calling 6, best 2 of 5
+shippingCost       closed 213 (with bound copies), self-calling 1, best 3 of 5
+initialsOf         closed 212 (with bound copies), self-calling 1, best 1 of 5
+
+asked 2160, versions 1857, self-calling 20
+generation 38.1s (one batch at a time), sandbox 32.3s for 1749 runs (18ms each)

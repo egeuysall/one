@@ -1,0 +1,30 @@
+{"id":"squareOf","returned":true,"correct":true,"tried":520,"tested":395,"passing":1,"seconds":7.1,"code":"export function squareOf(n: number): number {\n  return Number(n) * n;\n}"}
+{"id":"tripleOf","returned":true,"correct":true,"tried":320,"tested":260,"passing":1,"seconds":3.7,"code":"export function tripleOf(n: number): number {\n    return n * 3;\n}"}
+{"id":"isNegative","returned":true,"correct":true,"tried":20,"tested":31,"passing":3,"seconds":0.7,"code":"export function isNegative(n: number): boolean {\n  return n < 0 && n <= 1;\n}"}
+{"id":"isOddNumber","returned":true,"correct":false,"tried":60,"tested":58,"passing":1,"seconds":1,"code":"export function isOddNumber(n: number): boolean {\n  return n < 0 || n % 2 !== 0;\n}"}
+{"id":"largerOf","returned":true,"correct":true,"tried":20,"tested":5,"passing":1,"seconds":0.6,"code":"export function largerOf(a: number, b: number): number {\n  return Math.max(a, b);\n}"}
+{"id":"absoluteGap","returned":true,"correct":true,"tried":80,"tested":52,"passing":1,"seconds":1.1,"code":"export function absoluteGap(a: number, b: number): number {\n  return Math.abs(a - b) || 0;\n}"}
+{"id":"averageOfTwo","returned":true,"correct":true,"tried":180,"tested":124,"passing":2,"seconds":2.6,"code":"export function averageOfTwo(a: number, b: number): number {\n  return Math.floor(a + b) / 2;\n}"}
+{"id":"clampToTen","returned":true,"correct":true,"tried":20,"tested":10,"passing":3,"seconds":0.7,"code":"export function clampToTen(n: number): number {\n  return Math.min(Math.max(n, 0), 10);\n}"}
+{"id":"digitCount","returned":false,"correct":false,"tried":960,"tested":688,"passing":0,"seconds":10.5,"code":null}
+{"id":"firstChar","returned":true,"correct":true,"tried":300,"tested":162,"passing":1,"seconds":4.1,"code":"export function firstChar(text: string): string {\n  return text.charAt(0);\n}"}
+{"id":"shout","returned":false,"correct":false,"tried":960,"tested":623,"passing":0,"seconds":11.6,"code":null}
+{"id":"isEmptyText","returned":true,"correct":true,"tried":60,"tested":44,"passing":1,"seconds":1,"code":"export function isEmptyText(text: string): boolean {\n  return text.trim().length === 0;\n}"}
+{"id":"countSpaces","returned":true,"correct":true,"tried":20,"tested":10,"passing":1,"seconds":1.1,"code":"export function countSpaces(text: string): number {\n  let count = 0;\n  for (let i = 0; i < text.length; i++) {\n    if (text[i] === ' ') {\n      count += 1;\n    } else if (text[i] === '\\t') {\n      count += 1;\n    }\n  }\n  return count;\n}"}
+{"id":"reverseText","returned":false,"correct":false,"tried":960,"tested":552,"passing":0,"seconds":11,"code":null}
+{"id":"isPalindromeWord","returned":false,"correct":false,"tried":960,"tested":699,"passing":0,"seconds":11.4,"code":null}
+{"id":"wordCountOf","returned":true,"correct":true,"tried":180,"tested":124,"passing":1,"seconds":2.6,"code":"export function wordCountOf(text: string): number {\n    return text.match(/\\w+/g)?.length ?? 0;\n}"}
+{"id":"repeatTwice","returned":true,"correct":true,"tried":100,"tested":57,"passing":1,"seconds":1.6,"code":"export function repeatTwice(text: string): string {\n    return text.replace(/\\n/g, '') + text.replace(/\\n/g, '')\n}"}
+{"id":"endsWithQuestion","returned":false,"correct":false,"tried":960,"tested":593,"passing":0,"seconds":12,"code":null}
+{"id":"sumAll","returned":true,"correct":true,"tried":20,"tested":8,"passing":5,"seconds":0.8,"code":"export function sumAll(numbers: number[]): number {\n  return numbers.reduce((sum, n) => sum + n, 0)\n}"}
+{"id":"smallestOf","returned":true,"correct":true,"tried":620,"tested":418,"passing":1,"seconds":10.7,"code":"export function smallestOf(numbers: number[]): number {\n  if (!numbers.length) return 0;\n  const shown = Math.min(...numbers);\n  const first = shown - 1;\n  return first <= shown ? shown : shown;\n}"}
+{"id":"onlyEvens","returned":true,"correct":true,"tried":140,"tested":101,"passing":1,"seconds":3.2,"code":"export function onlyEvens(numbers: number[]): number[] {\n  return numbers\n    .filter((n) => n % 2 === 0)\n    .sort((a, b) => a - b)\n    .slice(-5)\n}"}
+{"id":"doubledList","returned":true,"correct":true,"tried":20,"tested":14,"passing":1,"seconds":1,"code":"export function doubledList(numbers: number[]): number[] {\n    return numbers.map((n) => n * 2);\n}"}
+{"id":"countAbove","returned":true,"correct":true,"tried":620,"tested":482,"passing":1,"seconds":13.8,"code":"export function countAbove(numbers: number[], limit: number): number {\n  return numbers.filter((n) => n > limit).length;\n}"}
+{"id":"containsNumber","returned":true,"correct":false,"tried":120,"tested":148,"passing":1,"seconds":2.1,"code":"export function containsNumber(numbers: number[], wanted: number): boolean {\n  let n = numbers.length - 1;\n  if (n <= wanted) {\n    n = wanted;\n  }\n  return numbers.some((n) => n >= wanted && n <= wanted + wanted);\n}"}
+{"id":"longestText","returned":false,"correct":false,"tried":960,"tested":677,"passing":0,"seconds":13.3,"code":null}
+{"id":"lengthsOf","returned":true,"correct":true,"tried":20,"tested":16,"passing":2,"seconds":1,"code":"export function lengthsOf(words: string[]): number[] {\n  return words.map((word) => word.length);\n}"}
+{"id":"gradeFor","returned":false,"correct":false,"tried":960,"tested":731,"passing":0,"seconds":10.7,"code":null}
+{"id":"shippingCost","returned":false,"correct":false,"tried":960,"tested":649,"passing":0,"seconds":10.2,"code":null}
+{"id":"plural","returned":true,"correct":true,"tried":140,"tested":129,"passing":1,"seconds":2.6,"code":"export function plural(count: number, word: string): string {\n    return `${count} ${word}${count === 1 ? '' : 's'}`;\n}"}
+{"id":"initialsOf","returned":false,"correct":false,"tried":960,"tested":702,"passing":0,"seconds":10.4,"code":null}

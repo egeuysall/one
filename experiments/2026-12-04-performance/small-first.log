@@ -1,0 +1,35 @@
+extras: {}
+weights: /Users/egeuysal/Developer/one/.work/ckpt/100m/stage3/weights-q8.bin
+squareOf           correct  260 tried 4.7s
+tripleOf           correct   60 tried 1.1s
+isNegative         correct   20 tried 0.8s
+isOddNumber        wrong     80 tried 1.2s
+largerOf           correct   20 tried 0.6s
+absoluteGap        correct   80 tried 1.2s
+averageOfTwo       correct  220 tried 4.2s
+clampToTen         correct   20 tried 0.7s
+digitCount         nothing 1100 tried 20s
+firstChar          correct   40 tried 1s
+shout              nothing 1100 tried 12.2s
+isEmptyText        correct   40 tried 0.9s
+countSpaces        correct   20 tried 1.2s
+reverseText        nothing 1100 tried 19.1s
+isPalindromeWord   nothing 1100 tried 20.1s
+wordCountOf        correct   60 tried 1.1s
+repeatTwice        correct  200 tried 4.2s
+endsWithQuestion   nothing 1100 tried 13.3s
+sumAll             correct   20 tried 0.8s
+smallestOf         nothing 1100 tried 30.6s
+onlyEvens          correct  220 tried 3.3s
+doubledList        correct   20 tried 1s
+countAbove         correct  360 tried 13.7s
+containsNumber     correct   60 tried 1.3s
+longestText        nothing 1100 tried 21.7s
+lengthsOf          correct   20 tried 1.6s
+gradeFor           nothing 1100 tried 12s
+shippingCost       nothing 1100 tried 13.6s
+plural             correct  100 tried 1.7s
+initialsOf         nothing 1100 tried 15s
+
+small-first: correct 19, wrong 1, nothing 10 of 30
+time 224s in all, p50 3.3s, p95 21.7s. tried 12920, run in the sandbox 8848

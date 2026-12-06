@@ -21,6 +21,8 @@ export function writerPath(override = env("WRITER_WEIGHTS"), has: (path: string)
 /** The older and repair models are still 10M. The writer follows the model the user picked, each time it is asked. */
 export const WEIGHTS = {
   get writer() { return writerPath(); },
+  /** The 30M model whatever the user picked, for a search that tries the faster model first. */
+  get small() { return writerPath(undefined, existsSync, "small"); },
   base: ckpt("base/weights.bin"),
   repair: ckpt("repair/weights.bin"),
 };
