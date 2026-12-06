@@ -5,7 +5,7 @@ const store = new Map<string, string>();
 const kv = { get: async (k: string) => store.get(k) ?? null, put: async (k: string, v: string) => void store.set(k, v) } as unknown as KVNamespace;
 const calls: unknown[] = [];
 const env = (over: Partial<Env> = {}): Env => ({
-  AI: { run: async (model, input) => { calls.push({ model, input }); return { response: null, tool_calls: [{ name: "build_function", arguments: { signature: "f(): number" } }], usage: { prompt_tokens: 3, completion_tokens: 2 } }; } },
+  AI: { run: async (model, input, options) => { calls.push({ model, input, options }); return { response: null, tool_calls: [{ name: "build_function", arguments: { signature: "f(): number" } }], usage: { prompt_tokens: 3, completion_tokens: 2 } }; } },
   LIMITS: kv, RELEASES: { get: async () => null } as unknown as R2Bucket, ASSETS: { fetch: async () => new Response("site") },
   MODEL: "@cf/test/model", PER_INSTALL_DAILY: "2", PER_IP_DAILY: "50", GLOBAL_DAILY: "50", ...over,
 });
@@ -21,7 +21,7 @@ test("a request is answered in the OpenAI shape, with the server's model and tok
   const body = (await r.json()) as { choices: { message: { tool_calls: { function: { name: string; arguments: string } }[] } }[] };
   expect(body.choices[0]!.message.tool_calls[0]!.function.name).toBe("build_function");
   expect(JSON.parse(body.choices[0]!.message.tool_calls[0]!.function.arguments)).toEqual({ signature: "f(): number" });
-  expect(calls[0]).toMatchObject({ model: "@cf/test/model", input: { max_tokens: 1600 } });
+  expect(calls[0]).toMatchObject({ model: "@cf/test/model", input: { max_tokens: 1600 }, options: { extraHeaders: { "x-session-affinity": ID } } });
 });
 
 test("bad requests are refused before the model is called", async () => {

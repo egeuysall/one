@@ -5,7 +5,7 @@
 // Abuse limits: a body cap, a token cap, a per install and per address daily count, and a global daily count.
 
 export interface Env {
-  AI: { run(model: string, input: Record<string, unknown>): Promise<unknown> };
+  AI: { run(model: string, input: Record<string, unknown>, options?: { extraHeaders?: Record<string, string> }): Promise<unknown> };
   LIMITS: KVNamespace;
   RELEASES: R2Bucket;
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -57,9 +57,11 @@ function openai(result: unknown, model: string): unknown {
 }
 
 /** The director call. */
-async function chat(body: ReturnType<typeof clean>, env: Env): Promise<Response> {
+async function chat(body: ReturnType<typeof clean>, env: Env, session: string): Promise<Response> {
   try {
-    return json(openai(await env.AI.run(env.MODEL, body as unknown as Record<string, unknown>), env.MODEL));
+    // The same id for one install's requests sends them to the same model instance, so Workers AI can reuse the
+    // part they share (the instructions and the tool) where the model supports prefix caching.
+    return json(openai(await env.AI.run(env.MODEL, body as unknown as Record<string, unknown>, { extraHeaders: { "x-session-affinity": session } }), env.MODEL));
   } catch (e) {
     console.error("director failed", e instanceof Error ? e.message : e);
     return fail(502, "the model failed. try again");
@@ -84,7 +86,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
     if (!(await count(env.LIMITS, "all", Number(env.GLOBAL_DAILY)))) return fail(429, "the hosted director is at its daily limit", limited);
     if (!(await count(env.LIMITS, `ip:${ip}`, Number(env.PER_IP_DAILY)))) return fail(429, "daily limit for this address", limited);
     if (!(await count(env.LIMITS, `id:${id}`, Number(env.PER_INSTALL_DAILY)))) return fail(429, "daily limit for this install", limited);
-    return chat(body, env);
+    return chat(body, env, id);
   }
 
   if (url.pathname === "/one-version.json" || url.pathname === "/one-darwin-arm64.tar.gz") {
