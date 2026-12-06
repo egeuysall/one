@@ -134,6 +134,8 @@ export class Pilot {
   /** Which file the user meant, when a name is in several. */
   private readonly chosen = new Map<string, string>();
   private question: { name: string; files: string[]; request: string } | undefined;
+  /** What the director last answered in words instead of building ("which one?"), so the next request can answer it. */
+  private asked: { request: string; said: string; at: string } | undefined;
   constructor(readonly options: PilotOptions) {}
 
   /** True while changes wait for the user's yes or no. */
@@ -599,7 +601,11 @@ export class Pilot {
     });
     const into = pointed.find((m) => m.kind === "file" ? /\.tsx?$/.test(m.path) && !/\.(d|test|spec)\.tsx?$/.test(m.path) : true)?.path ?? namedFile(wanted);
     const asked_ = wanted.replace(/(^|\s)@(?=\S)/g, "$1");
-    const task = focus.length ? `${asked_}\n\nThe user pointed at: ${focus.join(" | ")}. Put new functions there.` : asked_;
+    const pointedAt = focus.length ? `${asked_}\n\nThe user pointed at: ${focus.join(" | ")}. Put new functions there.` : asked_;
+    // Every build starts a new conversation with the director, so a question it asked would be forgotten ("all of them").
+    // Only while that request is still in this project's remembered history: /clear and /forget end it.
+    const earlier = this.asked && this.options.memory.turns.some((x) => x.at >= this.asked!.at) ? this.asked : undefined;
+    const task = earlier ? `${pointedAt}\n\nEarlier the user asked: "${earlier.request}". You answered: "${earlier.said}". If this message answers that, build what it chose.` : pointedAt;
     // Tools from MCP servers the user connected. They only gather facts for the plan. Plan mode calls none.
     const mcp = this.options.mcp;
     const extra: ExtraTool[] = (mcp?.directorTools() ?? []).map((d) => ({
@@ -677,6 +683,13 @@ export class Pilot {
     const brief = [skillBrief(this.skills), this.remembered(), toolBrief(tools)].filter(Boolean).join("\n\n");
     const options = { ...(this.options.director ? { provider: this.options.director } : {}), ...(t.signal ? { signal: t.signal } : {}), known, ...(brief ? { instructions: brief } : {}), ...(extra.length ? { tools: extra } : {}), onThinking: () => t.onEvent({ type: "thinking", what: "director is planning (first time loads the model)" }) };
     const run = await direct(task, tool, options);
+    // Sometimes the director sends nothing at all for a big request ("chess"). One more try, told to pick plain pieces.
+    if (!jobs.length && !run.text && !run.error && !ran.size && !planned.length && !t.signal?.aborted) {
+      const again = await direct(`${task}\n\nCall build_function now for three to six plain pieces of this: rules and checks on numbers, text or lists. Do not answer in words alone.`, tool, options);
+      run.modelSeconds += again.modelSeconds; run.modelCalls += again.modelCalls;
+      if (!run.text && again.text) run.text = again.text;
+      if (again.error && !run.error) run.error = again.error;
+    }
     // A small model often asks for only the first function of several. One more look, while the first ones are written.
     if (jobs.length && MULTI_PART.test(wanted) && !t.signal?.aborted) {
       const more = await direct(`${task}\n\nThese are already asked for: ${jobs.map((j) => j.name).join(", ")}. Ask only for functions the request needs that are not in that list. If nothing is missing, ask for nothing.`, tool, options);
@@ -711,6 +724,8 @@ export class Pilot {
       if (outcome.answer.includes(BY_NUMBERS)) byNumbers.push(job.name);
     }
     const seconds = Math.round((performance.now() - started) / 1000);
+    // Only a real question is kept: a plain "ok" or "hi" is not something the next message answers.
+    this.asked = !jobs.length && run.text && !run.error && run.text.includes("?") ? { request: wanted, said: run.text.slice(0, 800), at: new Date().toISOString() } : undefined;
     // Nothing to build and the director answered in words ("hi", a question): show what it said, not a complaint.
     if (!jobs.length && run.text && !run.error) return { ok: true, answer: run.text };
     // It ran commands and built nothing: the commands were the work. Show what they did, even if the director ran out of

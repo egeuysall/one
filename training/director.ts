@@ -31,6 +31,7 @@ For each function give:
 - signature: like  isEven(n: number): boolean  . Only number, string, boolean and arrays of them. No objects.
 - description: one short sentence saying what it returns.
 - examples: 6 to 10 cases that a lazy or half-right function would get wrong. The code model is checked only against these, and it will use any shortcut they allow. So include: values just below, at and just above every limit; for numbers an odd one, an even one, zero, a negative and a decimal when they make sense; for text an empty one, one word and several words; for lists an empty one and several items. "call" is a call with literal values, like isEven(4). "result" is the exact value it returns, written as TypeScript, like true or 12 or "a b".
+Prefer whole numbers in examples. A result that needs rounding (money, percentages, division) is only allowed if the description says exactly how to round, for example "rounded to 2 decimals"; otherwise the code model cannot know and will fail. Avoid decimals that a float cannot hold exactly.
 Work out every result carefully: a wrong result makes the function wrong.
 If a request is rejected, fix what the message says and send it again.`;
 

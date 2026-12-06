@@ -131,6 +131,33 @@ describe.skipIf(!image)("build (needs the sandbox and the built SDK)", () => {
     expect(turn.changes.find((c) => c.path === "one.test.ts")?.after).not.toContain("double(7)");
   }, 60_000);
 
+  test("a question the director asked is shown to it again with the answer", async () => {
+    const seen: string[] = [];
+    let round = 0;
+    const provider: Provider = { name: "fake", model: "fake", async generate(request) {
+      seen.push(request.messages.map((m) => m.content).join("\n") + (request.instructions ?? ""));
+      round++;
+      if (round === 1) return { text: "which one: pricing or stock?" };
+      return round === 2 ? { toolCalls: [{ id: "a", toolId: "build_function", arguments: double }] } : { text: "done" };
+    } };
+    const pilot = make(temp(), provider);
+    const first = await pilot.send("build selling platform");
+    expect(first.answer).toContain("which one");
+    const second = await pilot.send("build all of them");
+    expect(seen[1]).toContain("all of them");
+    expect(seen[1]).toContain("which one: pricing or stock?");
+    expect(second.answer).toContain("built 1: double");
+    pilot.dispose();
+  }, 60_000);
+
+  test("asks once more when the director sends nothing", async () => {
+    // Round 1 is empty, round 2 asks for a function.
+    const pilot = make(temp(), script([[], [double]]));
+    const turn = await pilot.send("build chess");
+    expect(turn.answer).toContain("built 1: double");
+    pilot.dispose();
+  }, 60_000);
+
   test("will not rebuild a function that exists", async () => {
     const root = temp();
     writeFileSync(join(root, "a.ts"), "export function double(n: number): number {\n  return n + n;\n}\n");
